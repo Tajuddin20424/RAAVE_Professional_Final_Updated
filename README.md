@@ -77,4 +77,4 @@ If you already cloned the repository without downloading the media, run `git lfs
 
 ## Deployment
 
-This is a static website and can be served by any static hosting provider. Publish the project root without changing the relative paths to `assets/`. Configure `home.html` as the landing page if the host expects an `index.html` entry point.
+This is a static website and can be served by any static hosting provider. Publish the project root without changing the relative paths to `assets/`. The root `index.html` serves the main landing page; `home.html` is also available directly.
