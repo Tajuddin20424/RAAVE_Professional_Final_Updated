@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Legal &amp; Privacy | RAAVE</title>
+    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Browser Tab Logo / Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Browser favicon.png">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== LEGAL & PRIVACY PAGE (RAAVE design: kalo + sonali) ===== -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <style>
+            body.legal-page {
+                margin: 0;
+                background: #080808;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                overflow-x: hidden;
+            }
+            .legal-page *, .legal-page *::before, .legal-page *::after { box-sizing: border-box; }
+            .lg-sans { font-family: "Inter", "Segoe UI", Arial, sans-serif; }
+
+            /* ---------- UPORER BAR: title bame, tab dane ---------- */
+            .lg-topbar {
+                margin-top: 110px;
+                display: flex;
+                align-items: stretch;
+                justify-content: space-between;
+                border-top: 1px solid rgba(209, 165, 116, 0.16);
+                border-bottom: 1px solid rgba(209, 165, 116, 0.16);
+                background: #080808;
+            }
+            .lg-title {
+                margin: 0;
+                display: flex;
+                align-items: center;
+                padding: 0 0 0 4.4%;
+                font-size: clamp(24px, 2vw, 30px);
+                font-weight: 400;
+                letter-spacing: 0.5px;
+            }
+            .lg-tabs { display: flex; }
+            .lg-tab {
+                position: relative;
+                display: flex;
+                align-items: center;
+                padding: 34px 30px;
+                border: 0;
+                border-left: 1px solid rgba(209, 165, 116, 0.16);
+                background: transparent;
+                color: #cfcac2;
+                font-family: "Inter", "Segoe UI", Arial, sans-serif;
+                font-size: 15px;
+                cursor: pointer;
+                transition: color .3s ease, background .3s ease;
+            }
+            .lg-tab::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -1px;
+                height: 2px;
+                background: #d1a574;
+                transform: scaleX(0);
+                transition: transform .35s ease;
+            }
+            .lg-tab:hover { color: #ffffff; background: rgba(209, 165, 116, 0.04); }
+            .lg-tab[aria-selected="true"] { color: #d1a574; }
+            .lg-tab[aria-selected="true"]::after { transform: scaleX(1); }
+
+            /* ---------- BODY: lekha bame, suchi dane ---------- */
+            .lg-body {
+                display: grid;
+                grid-template-columns: minmax(0, 66%) minmax(0, 34%);
+            }
+            .lg-content {
+                padding: 48px 4.4% 90px;
+                background: #0e0e0e;
+            }
+            .lg-panel[hidden] { display: none; }
+            .lg-panel-head {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                gap: 20px;
+                padding-bottom: 26px;
+                margin-bottom: 30px;
+                border-bottom: 1px solid rgba(209, 165, 116, 0.18);
+            }
+            .lg-panel-head h2 {
+                margin: 0;
+                font-size: clamp(24px, 1.9vw, 30px);
+                font-weight: 400;
+            }
+            .lg-pdf {
+                flex: 0 0 auto;
+                padding: 0;
+                border: 0;
+                background: none;
+                color: #ffffff;
+                font-family: "Inter", "Segoe UI", Arial, sans-serif;
+                font-size: 15px;
+                text-decoration: underline;
+                text-underline-offset: 5px;
+                text-decoration-color: rgba(209, 165, 116, 0.6);
+                cursor: pointer;
+                transition: color .3s ease;
+            }
+            .lg-pdf:hover { color: #d1a574; }
+            .lg-intro p,
+            .lg-box p,
+            .lg-box li {
+                color: #bdbdbd;
+                font-family: "Inter", "Segoe UI", Arial, sans-serif;
+                font-size: 16px;
+                line-height: 1.85;
+            }
+            .lg-intro p { margin: 0 0 18px; }
+            .lg-intro strong, .lg-box strong { color: #ffffff; font-weight: 500; }
+            .lg-content a.lg-link {
+                color: #d1a574;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            .lg-section { scroll-margin-top: 120px; }
+            .lg-section h3 {
+                margin: 52px 0 22px;
+                font-size: clamp(22px, 1.7vw, 27px);
+                font-weight: 400;
+                line-height: 1.3;
+            }
+            .lg-section h3 span { color: #d1a574; margin-right: 6px; }
+            .lg-box {
+                padding: 30px 32px;
+                background: #121212;
+                border: 1px solid rgba(209, 165, 116, 0.14);
+                border-radius: 6px;
+            }
+            .lg-box p { margin: 0 0 14px; }
+            .lg-box p:last-child { margin-bottom: 0; }
+            .lg-box ul { margin: 0 0 14px; padding-left: 20px; }
+            .lg-box li { margin-bottom: 8px; }
+            .lg-box li::marker { color: #d1a574; }
+            .lg-fill {
+                color: #d1a574;
+                background: rgba(209, 165, 116, 0.1);
+                padding: 1px 6px;
+                border-radius: 3px;
+            }
+            .lg-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                height: 50px;
+                margin-top: 6px;
+                padding: 0 34px;
+                border: 0;
+                border-radius: 999px;
+                background: linear-gradient(90deg, #644f32 0%, #806440 35%, #9a7a4c 65%, #b58d59 100%);
+                color: #ffffff;
+                font-family: "Inter", "Segoe UI", Arial, sans-serif;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: filter .3s ease;
+            }
+            .lg-btn:hover { filter: brightness(1.15); }
+
+            /* ---------- DAN PASHER SUCHI (scroll e atke thake) ---------- */
+            .lg-aside { padding: 40px 3.2% 60px; }
+            .lg-toc {
+                position: sticky;
+                top: 110px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+            .lg-toc li { border-bottom: 1px solid rgba(209, 165, 116, 0.16); }
+            .lg-toc a {
+                display: block;
+                padding: 16px 4px;
+                color: #e9e4dc;
+                font-family: "Inter", "Segoe UI", Arial, sans-serif;
+                font-size: 16px;
+                line-height: 1.4;
+                transition: color .3s ease, padding-left .3s ease;
+            }
+            .lg-toc a:hover { color: #d1a574; padding-left: 10px; }
+            .lg-toc a.is-active { color: #d1a574; padding-left: 10px; }
+
+            /* ---------- PRINT (Download PDF) ---------- */
+            @media print {
+                .raave-header, .footer, .lg-topbar, .lg-aside, .lg-pdf, .rx-overlay, .rv-ck-overlay { display: none !important; }
+                body.legal-page, .lg-content, .lg-box { background: #fff !important; color: #000 !important; }
+                .lg-body { display: block !important; }
+                .lg-intro p, .lg-box p, .lg-box li, .lg-section h3, .lg-panel-head h2 { color: #000 !important; }
+            }
+
+            /* ---------- TABLET / MOBILE ---------- */
+            @media (max-width: 1000px) {
+                .lg-topbar { flex-direction: column; margin-top: 90px; }
+                .lg-title { padding: 24px 20px; }
+                .lg-tabs { overflow-x: auto; border-top: 1px solid rgba(209, 165, 116, 0.16); }
+                .lg-tab { flex: 1 0 auto; padding: 18px 20px; }
+                .lg-tab:first-child { border-left: 0; }
+                .lg-body { grid-template-columns: 1fr; }
+                .lg-aside { order: -1; padding: 24px 20px 0; }
+                .lg-toc { position: static; }
+                .lg-toc a { padding: 12px 2px; font-size: 15px; }
+                .lg-content { padding: 36px 20px 70px; }
+                .lg-box { padding: 22px 20px; }
+            }
+        </style>
+
+    </head>
+
+<body class="legal-page">
+    <header class="raave-header">
+        <div class="header-inner">
+            <!-- LEFT SIDE -->
+            <div class="header-left">
+                <button class="header-link" id="menuButton" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>Menu</span>
+                </button>
+                <!-- <button class="header-link" id="searchButton" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button> -->
+                <a class="header-link" href="midnight__authoraty.html">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+            </div>
+            <!-- =============================================
+         CENTER LOGO - logo1.png
+    ============================================== -->
+            <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+            </a>
+            <!-- RIGHT SIDE -->
+            <div class="header-right">
+                <button aria-label="Wishlist" class="header-icon" type="button">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button aria-label="Shopping Bag" class="header-icon" type="button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+                <a class="login-link" href="login.html">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Log In</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    <!-- =========================================================
+         LEGAL &amp; PRIVACY
+         [ ] er lekha gulo (thikana, registration, hosting, desh) nijer tottho diye bodlan
+    ========================================================= -->
+    <main class="lg-main">
+        <div class="lg-topbar">
+            <h1 class="lg-title" id="lgTitle">Legal Notice</h1>
+            <div class="lg-tabs" role="tablist" aria-label="Legal documents">
+                <button class="lg-tab" id="tab-privacy" role="tab" type="button" data-tab="privacy" aria-controls="panel-privacy" aria-selected="true">Global Privacy Policy</button>
+                <button class="lg-tab" id="tab-cookies" role="tab" type="button" data-tab="cookies" aria-controls="panel-cookies" aria-selected="false">Cookie Policy</button>
+                <button class="lg-tab" id="tab-legal-notice" role="tab" type="button" data-tab="legal-notice" aria-controls="panel-legal-notice" aria-selected="false">Legal Notice</button>
+            </div>
+        </div>
+        <div class="lg-body">
+            <div class="lg-content">
+                <article class="lg-panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy">
+                    <div class="lg-panel-head"><h2>Global Privacy Policy</h2><button class="lg-pdf" type="button" data-print>Download PDF</button></div>
+                    <div class="lg-intro">
+                        <p>This Global Privacy Policy (the "<strong>Policy</strong>") explains how <strong>RAAVE Life</strong> ("<strong>RAAVE</strong>", "We", "Our" or "Us"), with its registered office at <span class="lg-fill">[Registered address]</span>, collects, uses, shares and protects personal information about its clients and prospects.</p>
+                        <p>This Policy applies when you visit the RAAVE website, create an account, request a private appointment or invitation, place an order, contact our Client Care team, or follow us on social media.</p>
+                        <p>If you have any question about this Policy, you can contact us at any time at <a class="lg-link" href="mailto:raave.life@gmail.com">raave.life@gmail.com</a>.</p>
+                    </div>
+                    <section class="lg-section" id="privacy-1">
+                        <h3><span>1.</span> What type of personal information do we collect?</h3>
+                        <div class="lg-box"><p>Depending on how you interact with RAAVE, we may collect the following categories of personal information:</p><ul><li><strong>Identification and contact details</strong>, such as your name, e-mail address, phone number and city, when you create an account, submit a request or contact us.</li><li><strong>Preferences and requests</strong>, such as the size, colour and pieces you are interested in, your lifestyle answers in the Private Access form, and your preferred contact method and appointment time.</li><li><strong>Order and service information</strong>, such as your requests, appointments, wishlist and care services.</li><li><strong>Technical information</strong>, such as your device and browser type, pages visited and the date and time of your visit, collected through cookies (see section 4).</li></ul><p>We only collect the information we need for the purposes described in this Policy.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-2">
+                        <h3><span>2.</span> How do we use your personal information?</h3>
+                        <div class="lg-box"><p>We use your personal information to:</p><ul><li>respond to your requests, invitations and appointment bookings;</li><li>manage your RAAVE account, wishlist and orders;</li><li>provide Client Care and product care services;</li><li>send you news about RAAVE collections and private events, only if you have agreed to receive them;</li><li>improve our website and personalise your experience, according to your cookie choices;</li><li>protect our website and clients against fraud, and meet our legal obligations.</li></ul></div>
+                    </section>
+                    <section class="lg-section" id="privacy-3">
+                        <h3><span>3.</span> Who do we share your personal information with?</h3>
+                        <div class="lg-box"><p>RAAVE does not sell your personal information. We only share it, when needed, with:</p><ul><li>trusted service providers who help us run the website, send e-mails (for example our form and e-mail service), host our data or deliver orders, under strict confidentiality;</li><li>public authorities, when the law requires it.</li></ul><p>These partners may only use your information to provide their service to RAAVE.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-4">
+                        <h3><span>4.</span> Tracking tools and use of cookies</h3>
+                        <div class="lg-box"><p>Our website uses cookies and similar technologies. Some are necessary for the website to work, others help us measure our audience or personalise your experience.</p><p>You can accept or refuse non-essential cookies at any time. For full details, please read our Cookie Policy.</p><button class="lg-btn" type="button" data-open-cookies>Manage Cookie Preferences</button></div>
+                    </section>
+                    <section class="lg-section" id="privacy-5">
+                        <h3><span>5.</span> Transferring your personal information</h3>
+                        <div class="lg-box"><p>Some of our service providers may be located in another country. When your information is transferred outside your country, we make sure it remains protected with appropriate safeguards, as required by applicable law.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-6">
+                        <h3><span>6.</span> Retention period</h3>
+                        <div class="lg-box"><p>We keep your personal information only as long as needed for the purpose it was collected:</p><ul><li>account information: as long as your account is active;</li><li>requests and appointments: up to 3 years after our last contact with you;</li><li>cookies: no longer than 13 months.</li></ul><p>After this period, your information is deleted or made anonymous.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-7">
+                        <h3><span>7.</span> Your rights</h3>
+                        <div class="lg-box"><p>Depending on the law that applies to you, you may have the right to:</p><ul><li>access the personal information we hold about you;</li><li>correct inaccurate information;</li><li>ask us to delete your information;</li><li>object to, or limit, how we use it;</li><li>withdraw your consent at any time, including for marketing e-mails;</li><li>receive your information in a portable format.</li></ul><p>To use any of these rights, contact us at <a class="lg-link" href="mailto:raave.life@gmail.com">raave.life@gmail.com</a>. We may ask you to confirm your identity before answering.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-8">
+                        <h3><span>8.</span> Protecting your personal information</h3>
+                        <div class="lg-box"><p>We take appropriate technical and organisational measures to protect your personal information against loss, misuse, unauthorised access or disclosure. Access is limited to the people who need it to serve you.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-9">
+                        <h3><span>9.</span> Children</h3>
+                        <div class="lg-box"><p>The RAAVE website is not intended for children under 18. We do not knowingly collect personal information from children. If you believe a child has shared information with us, please contact us so we can delete it.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-10">
+                        <h3><span>10.</span> Third party sites</h3>
+                        <div class="lg-box"><p>Our website contains links to other websites and social networks, such as Instagram, Facebook, YouTube and LinkedIn. RAAVE is not responsible for their content or privacy practices. We invite you to read their own privacy policies.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-11">
+                        <h3><span>11.</span> Changes to this policy</h3>
+                        <div class="lg-box"><p>We may update this Policy from time to time. The latest version is always available on this page. Last updated: <span class="lg-fill">[Date]</span>.</p></div>
+                    </section>
+                    <section class="lg-section" id="privacy-12">
+                        <h3><span>12.</span> Contact us</h3>
+                        <div class="lg-box"><p>For any question about this Policy or your personal information, please contact our Client Care team:</p><ul><li>E-mail: <a class="lg-link" href="mailto:raave.life@gmail.com">raave.life@gmail.com</a></li><li>Address: <span class="lg-fill">[Registered address]</span></li></ul><a class="lg-btn" href="raave_website10.html">Contact Client Care</a></div>
+                    </section>
+                </article>
+                <article class="lg-panel" id="panel-cookies" role="tabpanel" aria-labelledby="tab-cookies" hidden>
+                    <div class="lg-panel-head"><h2>Cookie Policy</h2><button class="lg-pdf" type="button" data-print>Download PDF</button></div>
+                    <div class="lg-intro">
+                        <p>This Cookie Policy explains what cookies are, which cookies the RAAVE website uses, and how you can choose which ones you accept.</p>
+                    </div>
+                    <section class="lg-section" id="cookies-1">
+                        <h3><span>1.</span> What is a cookie?</h3>
+                        <div class="lg-box"><p>A cookie is a small text file saved on your computer, tablet or phone when you visit a website. It lets the website recognise your device during its period of validity, which never exceeds 13 months.</p></div>
+                    </section>
+                    <section class="lg-section" id="cookies-2">
+                        <h3><span>2.</span> Functional cookies (non-optional)</h3>
+                        <div class="lg-box"><p>These cookies are needed for the website to work properly. They remember things like your menu position, your selected size, your wishlist and your account session, and help keep the website secure. They cannot be turned off.</p></div>
+                    </section>
+                    <section class="lg-section" id="cookies-3">
+                        <h3><span>3.</span> Statistical analysis cookies</h3>
+                        <div class="lg-box"><p>These cookies help us understand how visitors use the website, for example the number of visitors, the pages viewed and the time spent on each page, so we can improve it.</p></div>
+                    </section>
+                    <section class="lg-section" id="cookies-4">
+                        <h3><span>4.</span> Cookies to personalise the RAAVE experience</h3>
+                        <div class="lg-box"><p>These cookies let us suggest pieces, services and content that match your preferences, online and during private appointments.</p></div>
+                    </section>
+                    <section class="lg-section" id="cookies-5">
+                        <h3><span>5.</span> Advertising and social media cookies</h3>
+                        <div class="lg-box"><p>These cookies help show RAAVE content on other websites and social networks, matched to your interests, and measure how well our campaigns work. If you refuse them, you may still see advertising, but it will be less relevant to you.</p></div>
+                    </section>
+                    <section class="lg-section" id="cookies-6">
+                        <h3><span>6.</span> Managing your preferences</h3>
+                        <div class="lg-box"><p>You can change your choices at any time with the button below, or from the <strong>Cookies</strong> link at the bottom of every page. You can also delete cookies from your browser settings.</p><button class="lg-btn" type="button" data-open-cookies>Manage Cookie Preferences</button></div>
+                    </section>
+                </article>
+                <article class="lg-panel" id="panel-legal-notice" role="tabpanel" aria-labelledby="tab-legal-notice" hidden>
+                    <div class="lg-panel-head"><h2>Legal Notice</h2><button class="lg-pdf" type="button" data-print>Download PDF</button></div>
+                    <div class="lg-intro">
+                        <p>Welcome to the RAAVE website. By using this website, you accept the terms of this Legal Notice. Please read it carefully.</p>
+                    </div>
+                    <section class="lg-section" id="legal-notice-1">
+                        <h3><span>1.</span> Website publisher</h3>
+                        <div class="lg-box"><ul><li>Company name: <strong>RAAVE Life</strong></li><li>Registered address: <span class="lg-fill">[Registered address]</span></li><li>Trade licence / registration number: <span class="lg-fill">[Registration number]</span></li><li>E-mail: <a class="lg-link" href="mailto:raave.life@gmail.com">raave.life@gmail.com</a></li></ul></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-2">
+                        <h3><span>2.</span> Website design and development</h3>
+                        <div class="lg-box"><p>Designed &amp; developed by <a class="lg-link" href="https://www.linkedin.com/in/md-tajuddin-08134022b/" target="_blank" rel="noopener noreferrer">Md. Tajuddin</a>.</p></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-3">
+                        <h3><span>3.</span> Hosting</h3>
+                        <div class="lg-box"><p>This website is hosted by <span class="lg-fill">[Hosting provider name and address]</span>.</p></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-4">
+                        <h3><span>4.</span> Intellectual property</h3>
+                        <div class="lg-box"><p>The RAAVE name and logo, and all the texts, photographs, images, videos and designs on this website, belong to RAAVE or are used with permission. You may not copy, reproduce or use them, in whole or in part, without our written consent.</p></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-5">
+                        <h3><span>5.</span> Use of the website</h3>
+                        <div class="lg-box"><p>You agree to use this website only for lawful purposes and not to try to damage it, access it without permission or disturb its operation.</p></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-6">
+                        <h3><span>6.</span> Liability</h3>
+                        <div class="lg-box"><p>We do our best to keep the information on this website accurate and up to date, but it may contain errors or be unavailable at times. Colours and details of the pieces may look slightly different depending on your screen.</p></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-7">
+                        <h3><span>7.</span> Personal information and cookies</h3>
+                        <div class="lg-box"><p>How we handle your personal information is explained in our Global Privacy Policy, and our use of cookies in our Cookie Policy.</p></div>
+                    </section>
+                    <section class="lg-section" id="legal-notice-8">
+                        <h3><span>8.</span> Applicable law</h3>
+                        <div class="lg-box"><p>This Legal Notice is governed by the laws of <span class="lg-fill">[Country]</span>. Any dispute will be brought before the competent courts of <span class="lg-fill">[City / Country]</span>.</p></div>
+                    </section>
+                </article>
+            </div>
+            <aside class="lg-aside" aria-label="Contents">
+                <ol class="lg-toc" data-toc="privacy">
+                    <li><a href="#privacy-1">1. What type of personal information do we collect?</a></li>
+                    <li><a href="#privacy-2">2. How do we use your personal information?</a></li>
+                    <li><a href="#privacy-3">3. Who do we share your personal information with?</a></li>
+                    <li><a href="#privacy-4">4. Tracking tools and use of cookies</a></li>
+                    <li><a href="#privacy-5">5. Transferring your personal information</a></li>
+                    <li><a href="#privacy-6">6. Retention period</a></li>
+                    <li><a href="#privacy-7">7. Your rights</a></li>
+                    <li><a href="#privacy-8">8. Protecting your personal information</a></li>
+                    <li><a href="#privacy-9">9. Children</a></li>
+                    <li><a href="#privacy-10">10. Third party sites</a></li>
+                    <li><a href="#privacy-11">11. Changes to this policy</a></li>
+                    <li><a href="#privacy-12">12. Contact us</a></li>
+                </ol>
+                <ol class="lg-toc" data-toc="cookies" hidden>
+                    <li><a href="#cookies-1">1. What is a cookie?</a></li>
+                    <li><a href="#cookies-2">2. Functional cookies (non-optional)</a></li>
+                    <li><a href="#cookies-3">3. Statistical analysis cookies</a></li>
+                    <li><a href="#cookies-4">4. Cookies to personalise the RAAVE experience</a></li>
+                    <li><a href="#cookies-5">5. Advertising and social media cookies</a></li>
+                    <li><a href="#cookies-6">6. Managing your preferences</a></li>
+                </ol>
+                <ol class="lg-toc" data-toc="legal-notice" hidden>
+                    <li><a href="#legal-notice-1">1. Website publisher</a></li>
+                    <li><a href="#legal-notice-2">2. Website design and development</a></li>
+                    <li><a href="#legal-notice-3">3. Hosting</a></li>
+                    <li><a href="#legal-notice-4">4. Intellectual property</a></li>
+                    <li><a href="#legal-notice-5">5. Use of the website</a></li>
+                    <li><a href="#legal-notice-6">6. Liability</a></li>
+                    <li><a href="#legal-notice-7">7. Personal information and cookies</a></li>
+                    <li><a href="#legal-notice-8">8. Applicable law</a></li>
+                </ol>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        /* LEGAL: tab bodlano (#privacy / #cookies / #legal-notice), dan pasher suchi, Download PDF */
+        (function () {
+            var tabs = document.querySelectorAll(".lg-tab");
+            var ids = Array.prototype.map.call(tabs, function (t) { return t.getAttribute("data-tab"); });
+            function show(id, scroll) {
+                if (ids.indexOf(id) < 0) id = ids[0];
+                tabs.forEach(function (t) { t.setAttribute("aria-selected", t.getAttribute("data-tab") === id ? "true" : "false"); });
+                document.querySelectorAll(".lg-panel").forEach(function (p) { p.hidden = p.id !== "panel-" + id; });
+                document.querySelectorAll(".lg-toc").forEach(function (t) { t.hidden = t.getAttribute("data-toc") !== id; });
+                if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            tabs.forEach(function (t) {
+                t.addEventListener("click", function () {
+                    var id = t.getAttribute("data-tab");
+                    history.replaceState(null, "", "#" + id);
+                    show(id, true);
+                });
+            });
+            /* link e #privacy-4 er moto thakle oi tab khule oi jaygay jay */
+            var hash = (location.hash || "").slice(1);
+            var tabId = ids.filter(function (i) { return hash === i || hash.indexOf(i + "-") === 0; })[0];
+            show(tabId || ids[0], false);
+            if (hash && hash !== tabId) {
+                var el = document.getElementById(hash);
+                if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 300);
+            }
+
+            /* suchi te click -> smooth scroll; scroll korle oi part sonali */
+            document.querySelectorAll(".lg-toc a").forEach(function (a) {
+                a.addEventListener("click", function (e) {
+                    var el = document.getElementById(a.getAttribute("href").slice(1));
+                    if (!el) return;
+                    e.preventDefault();
+                    el.scrollIntoView({ behavior: "smooth" });
+                });
+            });
+            function mark() {
+                var toc = document.querySelector(".lg-toc:not([hidden])");
+                if (!toc) return;
+                var cur = null;
+                toc.querySelectorAll("a").forEach(function (a) {
+                    var el = document.getElementById(a.getAttribute("href").slice(1));
+                    if (el && el.getBoundingClientRect().top < 160) cur = a;
+                });
+                toc.querySelectorAll("a").forEach(function (a) { a.classList.toggle("is-active", a === cur); });
+            }
+            window.addEventListener("scroll", mark, { passive: true });
+            mark();
+
+            document.querySelectorAll("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+            document.querySelectorAll("[data-open-cookies]").forEach(function (b) {
+                b.addEventListener("click", function () { if (window.raaveOpenCookies) window.raaveOpenCookies(); });
+            });
+        })();
+    </script>
+
+    <footer class="footer" id="footer">
+        <!-- TOP DECORATION -->
+        <div class="footer-top-line">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+        </div>
+        <div class="footer-grid">
+            <!-- =================================================
+         HELP
+    ================================================== -->
+            <div class="footer-column">
+                <h3>HELP</h3>
+                <p class="footer-help-text">
+                    You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                </p>
+                <a href="Ravve_website4.html">
+                    <i class="fa-regular fa-circle-question"></i>
+                    Faq's
+                </a>
+                <a href="raave_website9.html">
+                    <i class="fa-solid fa-cube"></i>
+                    Product care
+                </a>
+                <a href="raave_website10.html">
+                    <i class="fa-solid fa-headphones"></i>
+                    Client Care
+                </a>
+            </div>
+            <!-- =================================================
+         SERVICE
+    ================================================== -->
+            <div class="footer-column">
+                <h3>SERVICE</h3>
+                <a href="raave_website2.html">
+                    <i class="fa-regular fa-user"></i>
+                    Private Consultation
+                </a>
+                <a href="raave_website8.html">
+                    <i class="fa-solid fa-gift"></i>
+                    Art Of Gifting
+                </a>
+                <a href="raave_website3.html">
+                    <i class="fa-solid fa-key"></i>
+                    Private Access
+                </a>
+            </div>
+            <!-- =================================================
+         ABOUT US
+    ================================================== -->
+            <div class="footer-column">
+                <!-- <h3>
+                    <u>
+                        ABOUT US
+                    </u>
+                </h3> -->
+                <h3>
+                    <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                        <u>ABOUT US</u>
+                    </a>
+                </h3>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-map"></i>
+                    Our Story
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-solid fa-lines-leaning"></i>
+                    Behind the Brand
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-newspaper"></i>
+                    Journal
+                </a>
+            </div>
+            <!-- =================================================
+         EMAIL SIGN UP
+    ================================================== -->
+            <div class="footer-column email-column">
+                <h3>EMAIL SIGN UP</h3>
+                <!-- <p>
+                    <u>
+                        Sign up
+                    </u>
+                    for Raave emails and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p> -->
+                <p>
+                    <a href="email1.html" class="footer-hover-link">Sign up</a>
+                    for Raave
+                    <a href="email1.html" class="footer-hover-link">emails</a>
+                    and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p>
+                <button aria-controls="followSocial"
+                        aria-expanded="false"
+                        class="follow-toggle"
+                        id="followToggle"
+                        type="button">Follow Us</button>
+            </div>
+        </div>
+        <div class="footer-social" id="followSocial" hidden>
+            <button aria-label="Close Follow Us" class="follow-close" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a aria-label="Instagram"
+                   href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a aria-label="Facebook"
+                   href="https://www.facebook.com/profile.php?id=61585353377336"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a aria-label="YouTube"
+                   href="https://www.youtube.com/@CustomizeYourLifestyle"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a aria-label="LinkedIn"
+                   href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        <!-- =================================================
+     FOOTER BOTTOM
+    ================================================== -->
+        <div class="footer-bottom">
+            <!-- <p>© International English</p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+            <p>
+                <i class="fa-solid fa-globe"></i>
+                International (English)
+            </p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p>
+            <div>
+                <a href="home.html#footer">Sitemap</a>
+                <a href="home.html#footer">Legal &amp; Privacy</a>
+                <a href="home.html#footer">Cookies</a>
+            </div>
+        </div>
+        <!-- Developer Credit -->
+        <div class="developer-credit">
+            <span>Designed &amp; Developed by</span>
+            <a class="developer-name"
+               href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+               rel="noopener noreferrer"
+               target="_blank">Md. Tajuddin</a>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/raave-final-fixes.js" defer></script>
+        <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+    </body>
+
+</html>

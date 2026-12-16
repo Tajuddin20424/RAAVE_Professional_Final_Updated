@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Identification | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                font-family: "Times New Roman", Tinos, Times, serif;
+                color: #151515;
+                font-synthesis: none;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: #fff;
+            }
+
+            .identification {
+                width: min(100%, 960px);
+                margin: 0 auto;
+                padding: 76px 52px 100px;
+            }
+
+            .top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 24px;
+            }
+
+            h1 {
+                font-size: 25px;
+                font-weight: 400;
+                margin: 0;
+            }
+
+            .close {
+                display: grid;
+                place-items: center;
+                border: 0;
+                background: #f3f4f6;
+                border-radius: 50%;
+                width: 52px;
+                height: 52px;
+                color: #465064;
+                font-size: 28px;
+                cursor: pointer;
+            }
+
+            .intro {
+                font-size: 21px;
+                margin: 0 0 34px;
+            }
+
+            .google,
+            .create {
+                width: 100%;
+                min-height: 69px;
+                border: 2px solid #e4e7ec;
+                border-radius: 40px;
+                background: #fff;
+                font-size: 21px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .google svg {
+                width: 32px;
+                height: 32px;
+            }
+
+            .or {
+                text-align: center;
+                margin: 37px 0 38px;
+                font-size: 20px;
+            }
+
+            .required {
+                text-align: right;
+                color: #374151;
+                font-size: 18px;
+                margin-bottom: 22px;
+            }
+
+            .field {
+                margin-bottom: 18px;
+            }
+
+            .field label {
+                display: block;
+                color: #374151;
+                font-size: 18px;
+                margin-bottom: 10px;
+            }
+
+            .field input {
+                width: 100%;
+                height: 67px;
+                border: 1.5px solid #d4d9e1;
+                border-radius: 10px;
+                padding: 0 24px;
+                font-size: 18px;
+                outline: none;
+            }
+
+            .field input:focus {
+                border-color: #a98453;
+                box-shadow: 0 0 0 3px #a9845320;
+            }
+
+            .field input::placeholder {
+                color: #a2adbf;
+            }
+
+            .password-wrap {
+                position: relative;
+            }
+
+            .password-wrap input {
+                padding-right: 70px;
+            }
+
+            .eye {
+                position: absolute;
+                right: 19px;
+                top: 50%;
+                transform: translateY(-50%);
+                border: 0;
+                background: none;
+                color: #667085;
+                cursor: pointer;
+                padding: 8px;
+            }
+
+            .forgot {
+                display: inline-block;
+                color: #374151;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                font-size: 18px;
+                margin: 0 0 64px;
+            }
+
+            .sign-in {
+                width: 100%;
+                height: 69px;
+                border: 0;
+                border-radius: 38px;
+                background: linear-gradient(105deg, #56432a 0%, #a78352 65%, #c7a16b 100%);
+                box-shadow: inset 0 4px 4px #ffffff55, inset 0 -4px 5px #32210c55;
+                color: white;
+                font-size: 18px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+
+            .sign-in:hover {
+                filter: brightness(1.08);
+            }
+
+            .register {
+                margin-top: 51px;
+            }
+
+            .register h2 {
+                font-size: 23px;
+                margin: 0 0 17px;
+            }
+
+            .register p {
+                font-size: 18px;
+                color: #666;
+                line-height: 1.55;
+                margin: 0 0 50px;
+            }
+
+            .create {
+                margin-bottom: 51px;
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .benefits-title {
+                font-size: 18px;
+                margin: 0 0 22px;
+            }
+
+            .benefits {
+                padding: 0 0 0 36px;
+                list-style: none;
+            }
+
+            .benefits li {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                min-height: 57px;
+                font-size: 18px;
+                border-bottom: 1px solid #c7c7c7;
+            }
+
+            .benefits li:last-child {
+                border-bottom: 0;
+            }
+
+            .benefits svg {
+                width: 24px;
+                height: 24px;
+                flex: none;
+                stroke: #161616;
+                stroke-width: 1.7;
+                fill: none;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .message {
+                margin: 16px 0 0;
+                font-size: 15px;
+                color: #76552b;
+                min-height: 20px;
+            }
+
+            @media (max-width: 600px) {
+                .identification {
+                    padding: 30px 20px 65px;
+                }
+
+                .top {
+                    margin-bottom: 25px;
+                }
+
+                h1 {
+                    font-size: 22px;
+                }
+
+                .close {
+                    width: 42px;
+                    height: 42px;
+                }
+
+                .intro {
+                    font-size: 17px;
+                    margin-bottom: 26px;
+                }
+
+                .google,
+                .create {
+                    min-height: 57px;
+                    font-size: 16px;
+                    gap: 10px;
+                }
+
+                .google svg {
+                    width: 25px;
+                    height: 25px;
+                }
+
+                .or {
+                    margin: 27px 0;
+                }
+
+                .required {
+                    font-size: 14px;
+                    margin-bottom: 18px;
+                }
+
+                .field label {
+                    font-size: 15px;
+                }
+
+                .field input {
+                    height: 55px;
+                    font-size: 16px;
+                    padding: 0 15px;
+                }
+
+                .forgot {
+                    font-size: 15px;
+                    margin-bottom: 38px;
+                }
+
+                .sign-in {
+                    height: 58px;
+                }
+
+                .register {
+                    margin-top: 42px;
+                }
+
+                .register h2 {
+                    font-size: 20px;
+                }
+
+                .register p {
+                    font-size: 15px;
+                    margin-bottom: 28px;
+                }
+
+                .create {
+                    margin-bottom: 36px;
+                }
+
+                .benefits-title {
+                    font-size: 16px;
+                }
+
+                .benefits {
+                    padding-left: 8px;
+                }
+
+                .benefits li {
+                    font-size: 14px;
+                    gap: 10px;
+                    min-height: 57px;
+                }
+
+                .benefits svg {
+                    width: 21px;
+                    height: 21px;
+                }
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                button {
+                    transition: filter .2s, background .2s;
+                }
+            }
+
+            button:focus-visible,
+            a:focus-visible {
+                outline: 3px solid #b58e5a;
+                outline-offset: 3px;
+            }
+        </style>
+        <!-- ===== DARK THEME: onno page er moto kalo + sada + sonali ===== -->
+        <style>
+            /* =========================================================
+               DARK THEME (onno page er moto: kalo + sada + sonali)
+               Shudhu ei page er jonno (login.html).
+               Upore'r sada design er upor kaj kore, sei code bodlano hoyni.
+               Rong:
+                 background  #080808   (onno sob page)
+                 card / ghor #0d0b09
+                 sonali      #c89a5d   (hover #ddb477)
+                 sada lekha  #ffffff / #f3efe9
+                 halka lekha #c4bfba
+                 border      rgba(200,154,93, 0.22 - 0.45)
+            ========================================================= */
+            :root {
+                color: #f3efe9;
+                /* scrollbar, input browser nijei kalo theme e ankbe */
+                color-scheme: dark;
+            }
+
+            body {
+                background: #080808;
+            }
+
+            /* title */
+            h1,
+            .register h2 {
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-weight: 400;
+            }
+
+            /* x close button */
+            .close {
+                background: #0d0b09;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                color: #c89a5d;
+                transition: background .2s, color .2s;
+            }
+            .close:hover {
+                background: #c89a5d;
+                color: #080808;
+            }
+
+            /* lekha */
+            .intro,
+            .or {
+                color: #f3efe9;
+            }
+            .required,
+            .field label {
+                color: #c4bfba;
+            }
+            .register p {
+                color: #c4bfba;
+            }
+
+            /* Google + Create account button */
+            .google,
+            .create {
+                background: #0d0b09;
+                border-color: rgba(200, 154, 93, 0.45);
+                color: #f3efe9;
+            }
+            .google:hover,
+            .create:hover {
+                border-color: #c89a5d;
+                background: #15120e;
+            }
+
+            /* input */
+            .field input {
+                background: #0d0b09;
+                color: #ffffff;
+                border-color: rgba(200, 154, 93, 0.45);
+            }
+            .field input:focus {
+                border-color: #c89a5d;
+                box-shadow: 0 0 0 3px rgba(200, 154, 93, 0.18);
+            }
+            .field input::placeholder {
+                color: #8f8a84;
+            }
+
+            /* Chrome autofill e sada background na ashe */
+            .field input:-webkit-autofill,
+            .field input:-webkit-autofill:hover,
+            .field input:-webkit-autofill:focus {
+                -webkit-text-fill-color: #ffffff;
+                -webkit-box-shadow: 0 0 0 1000px #0d0b09 inset;
+                caret-color: #ffffff;
+            }
+
+            /* password chokh icon */
+            .eye {
+                color: #c89a5d;
+            }
+
+            /* Forgot password link */
+            .forgot {
+                color: #c89a5d;
+            }
+            .forgot:hover {
+                color: #ddb477;
+            }
+
+            /* Sign In button: aager sonali gradient-i thakbe */
+
+            /* message */
+            .message {
+                color: #c89a5d;
+            }
+
+            /* sublidhar talika (icon + lekha) */
+            .benefits li {
+                color: #f3efe9;
+                border-bottom-color: rgba(200, 154, 93, 0.22);
+            }
+            .benefits svg {
+                stroke: #c89a5d;
+            }
+        </style>
+    </head>
+    <body>
+        <main class="identification">
+            <div class="top">
+                <h1>Identification</h1>
+                <button class="close"
+                        type="button"
+                        aria-label="Close"
+                        onclick="if(history.length>1)history.back();else location.href='home.html'">×</button>
+            </div>
+            <p class="intro">I already have an account</p>
+            <button class="google" type="button" id="google">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.27 5.48-4.79 7.18l7.73 6C44.39 38.03 46.98 31.88 46.98 24.55z" />
+                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.51 2.56 10.78l7.97-6.19z" />
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6C30.03 37.65 27.26 38.5 24 38.5c-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z" />
+                </svg>Sign In with Google
+            </button>
+            <div class="or">Or</div>
+            <div class="required">Mandatory fields*</div>
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="login">Login*</label>
+                    <input id="login"
+                           name="login"
+                           type="text"
+                           autocomplete="username"
+                           placeholder="Enter your login or email"
+                           required>
+                </div>
+                <div class="field">
+                    <label for="password">Password*</label>
+                    <div class="password-wrap">
+                        <input id="password"
+                               name="password"
+                               type="password"
+                               autocomplete="current-password"
+                               placeholder="••••••••"
+                               required>
+                        <button class="eye"
+                                id="togglePassword"
+                                type="button"
+                                aria-label="Show password"
+                                aria-pressed="false">
+                            <svg width="25"
+                                 height="25"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <a class="forgot" href="forgot-password.html">Forgot your password?</a>
+                <button class="sign-in" type="submit">Sign In</button>
+                <p class="message" id="message" role="status" aria-live="polite"></p>
+            </form>
+            <section class="register">
+                <h2>I don't have an account</h2>
+                <p>Enjoy added benefits and a richer experience by creating a personal account</p>
+                <a class="create" href="email1.html">Create My Raave account</a>
+                <!-- talika shuru (aage <ul> ta chilo na, tai icon onek boro dekhato) -->
+                <ul class="benefits">
+                <li>
+                    <svg viewBox="0 0 24 24">
+                        <path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10M7.5 4.5l9 5" />
+                    </svg>Access your order history
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="5" width="20" height="16" rx="1" />
+                        <path d="M2 9h20M7 5V3h5v2" />
+                    </svg>Manage your personal information
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24">
+                        <rect x="2" y="4" width="20" height="16" rx="1" />
+                        <path d="m2 6 10 8 10-8M2 20l7-8m13 8-7-8" />
+                    </svg>Receive Raave digital communications
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+                    </svg>Register your wishlist
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script>
+            const pass = document.getElementById('password');
+            const toggle = document.getElementById('togglePassword');
+            const message = document.getElementById('message');
+
+            toggle.addEventListener('click', () => {
+                const show = pass.type === 'password';
+                pass.type = show ? 'text' : 'password';
+                toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                toggle.setAttribute('aria-pressed', String(show));
+            });
+
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const login = document.getElementById('login');
+
+                if (!login.value.trim() || !pass.value) {
+                    message.textContent = 'Please enter your login and password.';
+                    return;
+                }
+
+                message.textContent = 'Sign-in requires connection to your authentication backend.';
+            });
+
+            document.getElementById('google').addEventListener('click', () => {
+                message.textContent = 'Google Sign-In requires OAuth configuration.';
+            });
+    </script>
+    <!-- DRAWER MODE + PAGE ANIMATION
+         - Page ta dan-pasher half panel (iframe) e khulle: nijer close
+           lukano, onno page er link pura window e khule, Esc e bondho.
+         - login.html <-> email1.html jaoyar somoy stylish slide + fade:
+           samne gele (Create account) dan theke ashe,
+           pichone gele (Log in here) bam theke ashe. -->
+    <style>
+        /* drawer er nijer close button ache, tai page er close lukano */
+        html.in-drawer .close { display: none; }
+
+        /* FONT: input / button o page er font (Times New Roman) nibe */
+        input, button, select, textarea { font-family: inherit; }
+
+        @keyframes rvInRight { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+        @keyframes rvInLeft  { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+        html.rv-in-right body { animation: rvInRight 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        html.rv-in-left body  { animation: rvInLeft 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        html.rv-out-left body,
+        html.rv-out-right body {
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        html.rv-out-left body  { transform: translateX(-40px); }
+        html.rv-out-right body { transform: translateX(40px); }
+        @media (prefers-reduced-motion: reduce) {
+            html[class*="rv-"] body { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+        }
+    </style>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var inDrawer = window.self !== window.top;
+            if (inDrawer) root.classList.add("in-drawer");
+
+            /* ---- Ashar animation (ager page theke direction) ---- */
+            var dir = null;
+            try { dir = sessionStorage.getItem("rv-dir"); sessionStorage.removeItem("rv-dir"); } catch (e) {}
+            if (dir === "back") root.classList.add("rv-in-left");
+            else if (dir === "forward" || inDrawer) root.classList.add("rv-in-right");
+            /* animation shesh hole class soriye dewa (body te transform na thake) */
+            document.addEventListener("animationend", function (e) {
+                if (e.target === document.body) root.classList.remove("rv-in-left", "rv-in-right");
+            });
+
+            /* ei page gulo ekhanei (drawer er vitore) khulbe */
+            var inside = ["login.html", "email1.html", "forgot-password.html"];
+
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest && e.target.closest("a[href]");
+                if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                var href = a.getAttribute("href") || "";
+                if (href.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(href)) return;
+                var file = href.split(/[?#]/)[0].split("/").pop();
+
+                if (inside.indexOf(file) === -1) {
+                    /* onno page (home, about...) drawer theke pura window e */
+                    if (inDrawer) a.target = "_top";
+                    return;
+                }
+
+                /* ---- Jaoyar animation, tarpor notun page ---- */
+                e.preventDefault();
+                var back = file === "login.html";
+                try { sessionStorage.setItem("rv-dir", back ? "back" : "forward"); } catch (err) {}
+                root.classList.remove("rv-in-left", "rv-in-right");
+                root.classList.add(back ? "rv-out-right" : "rv-out-left");
+                var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+                setTimeout(function () { location.href = href; }, reduce ? 0 : 280);
+            }, true);
+
+            /* browser er Back e ferot ashle page lukano thakbe na */
+            window.addEventListener("pageshow", function (e) {
+                if (e.persisted) root.classList.remove("rv-out-left", "rv-out-right");
+            });
+
+            /* Esc chaple drawer bondho */
+            if (inDrawer) {
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") window.parent.postMessage("raave-drawer-close", "*");
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

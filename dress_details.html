@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Dress Details | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <!-- Dress Details CSS -->
+        <link href="assets/css/dress_details.css" rel="stylesheet" />
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <link href="assets/css/dress-backdrop.css" rel="stylesheet" />
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== DRESS DETAILS: FIGMA LAYOUT =====
+             Figma (1440px) er moto: boro chobir vitore thumbnail,
+             dan pashe Dress Id / Size / Color / Quantity / button,
+             Gifting + Product Care, nicher 3 column, Recently Viewed.
+             Shob lekha Times New Roman, font size Figma er moto.
+             Navbar, menu, footer ar shob JS connection age er motoi. -->
+        <style>
+            body.dress-details-page {
+                --dd-gold: #d1a574;
+                background: #0b0b0b;
+            }
+
+            /* ---------- page width: 1440 e dui pashe 80px ---------- */
+            body.dress-details-page main.dd-wrap {
+                max-width: 1440px;
+                padding: 138px 80px 0 !important;
+            }
+
+            /* ---------- product: chobi 627 | faka 104 | info 548 ---------- */
+            body.dress-details-page .product {
+                grid-template-columns: minmax(0, 627fr) minmax(0, 548fr);
+                column-gap: clamp(40px, 7.2vw, 104px);
+                align-items: start;
+            }
+
+            /* ---------- gallery: thumbnail gulo boro chobir vitore ---------- */
+            body.dress-details-page .gallery {
+                display: block;
+                position: relative;
+            }
+            body.dress-details-page .main-photo {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 627 / 872;
+                background: #101010;
+            }
+            body.dress-details-page .gallery .main-photo img {
+                object-fit: cover !important;
+                object-position: center top !important;
+                max-height: none;
+            }
+            body.dress-details-page .thumbs {
+                position: absolute;
+                z-index: 2;
+                top: 4.47%;
+                left: 4.78%;
+                width: 21.4%;
+                display: flex;
+                flex-direction: column;
+                gap: clamp(8px, 1vw, 14px);
+            }
+            body.dress-details-page .thumb {
+                width: 100%;
+                height: auto;
+                flex: none;
+                aspect-ratio: 134 / 164;
+                opacity: 1;
+                border: 1px solid rgba(209, 165, 116, 0.55);
+                background: transparent;
+            }
+            body.dress-details-page .thumb:hover,
+            body.dress-details-page .thumb.active {
+                border-color: var(--dd-gold);
+            }
+            body.dress-details-page .gallery .thumb img {
+                object-fit: cover !important;
+                background: transparent;
+            }
+
+            /* ---------- info ---------- */
+            body.dress-details-page .info {
+                padding: 0;
+            }
+            body.dress-details-page .info .dress-id {
+                display: block;
+                margin: 0;
+                color: #ffffff;
+                font-size: 20px;
+                line-height: 24px;
+                letter-spacing: 0;
+            }
+            body.dress-details-page .info h1 {
+                max-width: none;
+                margin: 26px 0 0;
+                color: #ffffff;
+                font-size: 32px;
+                font-weight: 400;
+                line-height: 38px;
+                letter-spacing: 0;
+            }
+            body.dress-details-page .info .line {
+                display: none;
+            }
+            body.dress-details-page .product-option {
+                margin: 0;
+            }
+            body.dress-details-page .info .line + .product-option {
+                margin-top: 32px;
+            }
+            body.dress-details-page .product-option + .product-option {
+                margin-top: 26px;
+            }
+            body.dress-details-page .info label,
+            body.dress-details-page .size-guide-btn {
+                display: block;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                background: none;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: 400;
+                line-height: 22px;
+                letter-spacing: 0;
+                text-transform: none;
+                text-decoration: none;
+            }
+            body.dress-details-page .size-guide-btn:hover {
+                color: var(--dd-gold);
+            }
+            body.dress-details-page .option-heading {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+                margin: 0;
+            }
+
+            /* size box: 94 x 42, sonali border */
+            body.dress-details-page .sizes {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 33px;
+                margin-top: 19px;
+            }
+            body.dress-details-page .sizes button {
+                width: 94px;
+                height: 42px;
+                min-width: 0;
+                padding: 0;
+                border: 1px solid var(--dd-gold);
+                border-radius: 0;
+                background: transparent;
+                color: #ffffff;
+                font-size: 18px;
+                letter-spacing: 0;
+                transition: background 0.25s ease, color 0.25s ease;
+            }
+            body.dress-details-page .sizes button:hover {
+                background: rgba(209, 165, 116, 0.12);
+            }
+            body.dress-details-page .sizes button.on {
+                background: rgba(209, 165, 116, 0.2);
+                color: #ffffff;
+            }
+
+            /* color: 40px gol, majhe 20px */
+            body.dress-details-page .colors {
+                display: flex;
+                gap: 20px;
+                margin-top: 20px;
+            }
+            body.dress-details-page .colors button {
+                width: 40px;
+                height: 40px;
+                padding: 0;
+                border: 0;
+                border-radius: 50%;
+                outline: 0;
+                box-shadow: none;
+                transform: none;
+                transition: box-shadow 0.25s ease;
+            }
+            body.dress-details-page .colors button.white { background: #ffffff; }
+            body.dress-details-page .colors button.gold { background: var(--dd-gold); }
+            body.dress-details-page .colors button.active {
+                transform: none;
+                box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 4px var(--dd-gold);
+            }
+            body.dress-details-page .selected-color {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                white-space: nowrap;
+            }
+
+            /* quantity: 282 x 42, 3 ghor */
+            body.dress-details-page .qty {
+                width: 282px;
+                height: 42px;
+                margin-top: 20px;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                border: 1px solid var(--dd-gold);
+                border-radius: 0;
+                background: transparent;
+            }
+            body.dress-details-page .qty button,
+            body.dress-details-page .qty span {
+                width: auto;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                color: #ffffff;
+                font-size: 32px;
+                font-weight: 700;
+                line-height: 1;
+            }
+            body.dress-details-page .qty span {
+                border-left: 1px solid var(--dd-gold);
+                border-right: 1px solid var(--dd-gold);
+            }
+            body.dress-details-page .qty button:hover {
+                color: var(--dd-gold);
+            }
+
+            /* Contact an advisor: pura chora, sonali gradient */
+            body.dress-details-page .cart {
+                width: 100%;
+                height: 54px;
+                margin-top: 24px;
+                padding: 0 20px;
+                border: 0;
+                border-radius: 6px;
+                background: linear-gradient(90deg, #644f32 0%, #806440 35%, #9a7a4c 65%, #b58d59 100%);
+                box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), 0 4px 10px rgba(0, 0, 0, 0.35);
+                color: #ffffff;
+                font-size: 20px;
+                font-weight: 700;
+                letter-spacing: 0;
+                text-transform: none;
+                transition: filter 0.25s ease, transform 0.25s ease;
+            }
+            body.dress-details-page .cart:hover {
+                filter: brightness(1.1);
+                transform: translateY(-1px);
+            }
+
+            /* description */
+            body.dress-details-page .desc {
+                max-width: none;
+                margin: 34px 0 0;
+                color: #ffffff;
+                font-size: 18px;
+                line-height: 22px;
+                letter-spacing: 0;
+            }
+            body.dress-details-page .desc .read-more {
+                color: #ffffff;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                cursor: pointer;
+            }
+
+            /* Gifting / Product Care */
+            body.dress-details-page .accord {
+                margin-top: 40px;
+                border: 0;
+            }
+            body.dress-details-page .accordion-item {
+                border: 0;
+                border-bottom: 1px solid #232323;
+            }
+            body.dress-details-page .accordion-item + .accordion-item {
+                margin-top: 39px;
+            }
+            body.dress-details-page .accordion-button {
+                width: 100%;
+                padding: 0 0 6px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border: 0;
+                background: none;
+                color: #ffffff;
+                font-size: 32px;
+                font-weight: 400;
+                line-height: 38px;
+                letter-spacing: 0;
+                text-transform: none;
+            }
+            /* JS + / − likhe, kintu Figma te nicher dike arrow (chevron) */
+            body.dress-details-page .accordion-icon {
+                width: 16px;
+                height: 16px;
+                position: relative;
+                font-size: 0;
+                color: transparent;
+            }
+            body.dress-details-page .accordion-icon::before {
+                content: "";
+                position: absolute;
+                left: 3px;
+                top: 1px;
+                width: 9px;
+                height: 9px;
+                border-right: 2px solid #ffffff;
+                border-bottom: 2px solid #ffffff;
+                transform: rotate(45deg);
+                transition: transform 0.3s ease, top 0.3s ease;
+            }
+            body.dress-details-page .accordion-item.active .accordion-icon::before {
+                top: 6px;
+                transform: rotate(-135deg);
+            }
+            body.dress-details-page .accordion-content p {
+                padding: 6px 0 16px;
+                color: #b6b6b6;
+                font-size: 18px;
+                line-height: 26px;
+            }
+
+            /* ---------- DETAILS / DESIGNED FOR / FABRIC & CARE ---------- */
+            body.dress-details-page .facts {
+                margin-top: 100px;
+                padding: 0;
+                display: grid;
+                grid-template-columns: 33.2% 25% 1fr;
+                gap: 0;
+                border: 0;
+            }
+            body.dress-details-page .facts h3 {
+                margin: 0 0 23px;
+                color: #ffffff;
+                font-size: 24px;
+                font-weight: 400;
+                line-height: 28px;
+                letter-spacing: 0;
+                text-transform: uppercase;
+            }
+            body.dress-details-page .facts .details-list {
+                max-width: 290px;
+                margin: 0;
+                padding-left: 27px;
+                list-style: disc;
+            }
+            body.dress-details-page .facts .details-list li {
+                margin: 0 0 7px;
+                color: #b6b6b6;
+                font-size: 18px;
+                line-height: 27px;
+            }
+            body.dress-details-page .facts .details-list li::marker {
+                color: #b6b6b6;
+                font-size: 14px;
+            }
+            body.dress-details-page .facts .fact-column:nth-child(3) .details-list {
+                max-width: 220px;
+            }
+            body.dress-details-page .facts .occasion-list {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+            body.dress-details-page .facts .occasion-list li {
+                margin: 0 0 32px;
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                color: #b6b6b6;
+                font-size: 18px;
+                line-height: 27px;
+            }
+            body.dress-details-page .facts .occasion-list i {
+                width: 20px;
+                color: var(--dd-gold);
+                font-size: 18px;
+            }
+
+            /* ---------- Recently Viewed ---------- */
+            body.dress-details-page .recent {
+                margin-top: 80px;
+                padding: 0 0 72px;
+            }
+            body.dress-details-page .recent-heading {
+                margin: 0 0 52px;
+                text-align: left;
+            }
+            body.dress-details-page .recent-heading > span {
+                display: none;
+            }
+            body.dress-details-page .recent h2 {
+                margin: 0;
+                color: #ffffff;
+                font-size: 56px;
+                font-weight: 400;
+                line-height: 64px;
+                letter-spacing: 2px;
+            }
+            body.dress-details-page .recent-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 24px;
+            }
+            body.dress-details-page .recent-image {
+                height: auto;
+                aspect-ratio: 409 / 665;
+                overflow: hidden;
+            }
+            /* Figma: protita card er nijer halka background */
+            body.dress-details-page .recent-image.recent-bg-121 { background: #bdad9d !important; }
+            body.dress-details-page .recent-image.recent-bg-122 { background: #ebebeb !important; }
+            body.dress-details-page .recent-image.recent-bg-123 { background: #f5f5f3 !important; }
+            body.dress-details-page .recent-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center bottom;
+            }
+            body.dress-details-page .recent-card h3 {
+                margin: 24px 0 0;
+                color: #ffffff;
+                font-size: 24px;
+                font-weight: 400;
+                line-height: 28px;
+                letter-spacing: 0;
+                text-align: center;
+            }
+
+            /* ---------- tablet ---------- */
+            @media (max-width: 1100px) {
+                body.dress-details-page main.dd-wrap {
+                    padding: 120px 40px 0 !important;
+                }
+                body.dress-details-page .sizes {
+                    gap: 16px;
+                }
+                body.dress-details-page .recent h2 {
+                    font-size: 46px;
+                    line-height: 54px;
+                }
+            }
+
+            @media (max-width: 900px) {
+                body.dress-details-page .product {
+                    grid-template-columns: 1fr;
+                    row-gap: 40px;
+                }
+                body.dress-details-page .gallery,
+                body.dress-details-page .info {
+                    width: 100%;
+                    max-width: 627px;
+                    margin: 0 auto;
+                }
+                body.dress-details-page .main-photo {
+                    height: auto;
+                }
+                body.dress-details-page .facts {
+                    grid-template-columns: 1fr 1fr;
+                    row-gap: 40px;
+                }
+                body.dress-details-page .recent-image {
+                    height: auto;
+                }
+            }
+
+            /* ---------- mobile ---------- */
+            @media (max-width: 600px) {
+                body.dress-details-page main.dd-wrap {
+                    padding: 96px 16px 0 !important;
+                }
+                body.dress-details-page .gallery .main-photo img {
+                    max-height: none;
+                }
+                body.dress-details-page .info .dress-id {
+                    font-size: 17px;
+                }
+                body.dress-details-page .info h1 {
+                    margin-top: 14px;
+                    font-size: 26px;
+                    line-height: 32px;
+                }
+                body.dress-details-page .product-option:first-of-type,
+                body.dress-details-page .product-option + .product-option {
+                    margin-top: 24px;
+                }
+                body.dress-details-page .sizes {
+                    gap: 10px;
+                }
+                body.dress-details-page .sizes button {
+                    width: calc((100% - 30px) / 4);
+                }
+                body.dress-details-page .qty {
+                    width: 100%;
+                    max-width: 282px;
+                }
+                body.dress-details-page .desc {
+                    margin-top: 28px;
+                    font-size: 16px;
+                    line-height: 22px;
+                }
+                body.dress-details-page .accord {
+                    margin-top: 30px;
+                }
+                body.dress-details-page .accordion-item + .accordion-item {
+                    margin-top: 28px;
+                }
+                body.dress-details-page .accordion-button {
+                    font-size: 26px;
+                    line-height: 32px;
+                }
+                body.dress-details-page .facts {
+                    margin-top: 60px;
+                    grid-template-columns: 1fr;
+                    row-gap: 32px;
+                }
+                body.dress-details-page .facts h3 {
+                    margin-bottom: 18px;
+                    font-size: 21px;
+                }
+                body.dress-details-page .facts .details-list,
+                body.dress-details-page .facts .fact-column:nth-child(3) .details-list {
+                    max-width: none;
+                }
+                body.dress-details-page .facts .details-list li,
+                body.dress-details-page .facts .occasion-list li {
+                    font-size: 16px;
+                    line-height: 24px;
+                }
+                body.dress-details-page .facts .occasion-list li {
+                    margin-bottom: 14px;
+                }
+                body.dress-details-page .recent {
+                    margin-top: 56px;
+                    padding-bottom: 48px;
+                }
+                body.dress-details-page .recent-heading {
+                    margin-bottom: 24px;
+                }
+                body.dress-details-page .recent h2 {
+                    font-size: 34px;
+                    line-height: 40px;
+                }
+                body.dress-details-page .recent-grid {
+                    gap: 8px;
+                }
+                body.dress-details-page .recent-card h3 {
+                    margin-top: 10px;
+                    font-size: 15px;
+                    line-height: 20px;
+                }
+            }
+        </style>
+        <!-- ===== DRESS ID + LOVE + SIZE GUIDE =====
+             - Dress ID: choto sonali label | No. 123, dan pashe gol love button
+             - Size Guide: lukano panel, click e khule (footer "Follow Us" er moto) -->
+        <style>
+            /* ---------- Dress ID row ---------- */
+            body.dress-details-page .dd-id-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px;
+            }
+            body.dress-details-page .info .dd-id-row .dress-id {
+                display: inline-flex;
+                align-items: center;
+                gap: 14px;
+                margin: 0;
+                padding: 9px 18px;
+                border: 1px solid rgba(209, 165, 116, 0.45);
+                background: rgba(209, 165, 116, 0.06);
+                font-size: 0;
+                line-height: 1;
+            }
+            body.dress-details-page .dd-id-label {
+                color: var(--dd-gold, #d1a574);
+                font-size: 12px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+            }
+            body.dress-details-page .dd-id-no {
+                padding-left: 14px;
+                border-left: 1px solid rgba(209, 165, 116, 0.45);
+                color: #ffffff;
+                font-size: 17px;
+                letter-spacing: 1.5px;
+            }
+
+            /* love button: gol, sonali border; click e bhora sonali */
+            body.dress-details-page .dd-id-wish {
+                position: static;
+                width: 44px;
+                height: 44px;
+                flex: 0 0 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(209, 165, 116, 0.55);
+                border-radius: 50%;
+                background: transparent;
+                color: #ffffff;
+                cursor: pointer;
+                transition: color .3s ease, border-color .3s ease, background .3s ease, transform .3s ease;
+            }
+            body.dress-details-page .dd-id-wish svg {
+                width: 20px;
+                height: 20px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.6;
+                stroke-linejoin: round;
+                transition: fill .3s ease;
+            }
+            body.dress-details-page .dd-id-wish:hover {
+                color: var(--dd-gold, #d1a574);
+                border-color: var(--dd-gold, #d1a574);
+                transform: scale(1.06);
+            }
+            body.dress-details-page .dd-id-wish.active {
+                color: var(--dd-gold, #d1a574);
+                border-color: var(--dd-gold, #d1a574);
+                background: rgba(209, 165, 116, 0.1);
+            }
+            body.dress-details-page .dd-id-wish.active svg {
+                fill: currentColor;
+            }
+
+            /* ---------- Size Guide button ---------- */
+            body.dress-details-page .size-guide-btn {
+                cursor: pointer;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                text-decoration-color: rgba(255, 255, 255, 0.45);
+                transition: color .3s ease;
+            }
+            body.dress-details-page .size-guide-btn[aria-expanded="true"] {
+                color: var(--dd-gold, #d1a574);
+                text-decoration-color: var(--dd-gold, #d1a574);
+            }
+
+            @media (max-width: 600px) {
+                body.dress-details-page .info .dd-id-row .dress-id {
+                    padding: 8px 14px;
+                    gap: 10px;
+                }
+                body.dress-details-page .dd-id-no {
+                    padding-left: 10px;
+                    font-size: 15px;
+                }
+                body.dress-details-page .dd-id-wish {
+                    width: 40px;
+                    height: 40px;
+                    flex-basis: 40px;
+                }
+            }
+        </style>
+        <!-- ===== SIZE: LOUIS VUITTON ER MOTO =====
+             Page e: "Size" + "Size Guide", niche pura chora button "Please select a size  >".
+             Click -> dan pash theke drawer: size list (32 - 46), Size Guide, Contact an advisor. -->
+        <style>
+            /* ---------- page er size button ---------- */
+            body.dress-details-page .dd-size-select {
+                width: 100%;
+                height: 54px;
+                margin-top: 16px;
+                padding: 0 18px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border: 1px solid var(--dd-gold, #d1a574);
+                border-radius: 0;
+                background: transparent;
+                color: #ffffff;
+                font-family: inherit;
+                font-size: 18px;
+                cursor: pointer;
+                transition: background .25s ease;
+            }
+            body.dress-details-page .dd-size-select:hover {
+                background: rgba(209, 165, 116, 0.08);
+            }
+            body.dress-details-page .dd-size-select svg,
+            body.dress-details-page .dd-drawer-back::before {
+                width: 18px;
+                height: 18px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.6;
+            }
+            body.dress-details-page .dd-size-select.has-size #sizeSelectText {
+                letter-spacing: .5px;
+            }
+
+            /* ---------- drawer ---------- */
+            .dd-drawer-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 6000;
+                background: rgba(0, 0, 0, .6);
+                opacity: 0;
+                transition: opacity .35s ease;
+            }
+            .dd-drawer-overlay.open { opacity: 1; }
+            .dd-drawer-overlay[hidden] { display: none; }
+
+            .dd-drawer {
+                position: fixed;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 6001;
+                width: max(50vw, 480px);       /* page er ordek (Log In drawer er moto) */
+                max-width: 100vw;
+                display: flex;
+                flex-direction: column;
+                background: #0b0b0b;
+                border-left: 1px solid rgba(209, 165, 116, .35);
+                box-shadow: -20px 0 60px rgba(0, 0, 0, .6);
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                transform: translateX(100%);
+                transition: transform .4s cubic-bezier(.22, .8, .3, 1);
+            }
+            .dd-drawer.open { transform: none; }
+            .dd-drawer[hidden] { display: none; }
+
+            .dd-drawer-view {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+                padding: 0 32px 28px;
+            }
+            .dd-drawer-view[hidden] { display: none; }
+
+            .dd-drawer-head {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+                margin: 0 -32px;
+                padding: 26px 32px 22px;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                background: #0b0b0b;
+                border-bottom: 1px solid rgba(209, 165, 116, .25);
+            }
+            .dd-drawer-head h2 {
+                flex: 1;
+                margin: 0;
+                font-size: 22px;
+                font-weight: 400;
+                letter-spacing: .5px;
+            }
+            .dd-drawer-close,
+            .dd-drawer-back {
+                width: 36px;
+                height: 36px;
+                flex: 0 0 36px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(209, 165, 116, .45);
+                border-radius: 50%;
+                background: transparent;
+                color: #ffffff;
+                cursor: pointer;
+                transition: color .3s ease, border-color .3s ease, transform .3s ease;
+            }
+            .dd-drawer-close::before {
+                content: "\00d7";
+                font-size: 24px;
+                line-height: 1;
+            }
+            .dd-drawer-back::before {
+                content: "\2039";
+                font-size: 26px;
+                line-height: .8;
+            }
+            .dd-drawer-close:hover { color: #d1a574; border-color: #d1a574; transform: rotate(90deg); }
+            .dd-drawer-back:hover { color: #d1a574; border-color: #d1a574; }
+
+            .dd-drawer-sub {
+                margin: 20px 0 6px;
+                color: #9a9a9a;
+                font-size: 15px;
+            }
+
+            /* size list: ek line e ek size */
+            .dd-size-list {
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+            .dd-size-list button {
+                width: 100%;
+                padding: 17px 4px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                border: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, .1);
+                background: transparent;
+                color: #ffffff;
+                font-family: inherit;
+                font-size: 18px;
+                text-align: left;
+                cursor: pointer;
+                transition: color .25s ease, padding-left .25s ease, background .25s ease;
+            }
+            .dd-size-list button small {
+                color: #8d8d8d;
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+            .dd-size-list button:hover {
+                padding-left: 12px;
+                color: #d1a574;
+            }
+            .dd-size-list button[aria-checked="true"] {
+                color: #d1a574;
+                background: rgba(209, 165, 116, .07);
+                padding-left: 12px;
+            }
+            .dd-size-list button[aria-checked="true"] small::after {
+                content: "  \2713";
+                color: #d1a574;
+            }
+
+            .dd-drawer-foot {
+                margin-top: auto;
+                padding-top: 26px;
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+            }
+            .dd-drawer-link {
+                padding: 0;
+                border: 0;
+                background: none;
+                color: #ffffff;
+                font-family: inherit;
+                font-size: 16px;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                text-decoration-color: rgba(255, 255, 255, .4);
+                cursor: pointer;
+                transition: color .25s ease;
+            }
+            .dd-drawer-link:hover { color: #d1a574; text-decoration-color: #d1a574; }
+
+            /* size guide */
+            .dd-guide-tabs {
+                margin: 22px 0 18px;
+                display: flex;
+                border-bottom: 1px solid rgba(255, 255, 255, .12);
+            }
+            .dd-guide-tabs button {
+                flex: 1;
+                padding: 12px 6px;
+                border: 0;
+                border-bottom: 2px solid transparent;
+                margin-bottom: -1px;
+                background: none;
+                color: #9a9a9a;
+                font-family: inherit;
+                font-size: 15px;
+                letter-spacing: .5px;
+                cursor: pointer;
+                transition: color .25s ease, border-color .25s ease;
+            }
+            .dd-guide-tabs button.active,
+            .dd-guide-tabs button:hover { color: #ffffff; }
+            .dd-guide-tabs button.active { border-bottom-color: #d1a574; }
+            .dd-guide-panel[hidden] { display: none; }
+
+            .dd-guide-table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 15px;
+            }
+            .dd-guide-table th,
+            .dd-guide-table td {
+                padding: 11px 4px;
+                border-bottom: 1px solid rgba(255, 255, 255, .08);
+                font-weight: 400;
+                text-align: center;
+            }
+            .dd-guide-table thead th {
+                color: #d1a574;
+                font-size: 12px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                border-bottom-color: rgba(209, 165, 116, .4);
+            }
+            .dd-guide-table tbody tr.is-selected {
+                background: rgba(209, 165, 116, .1);
+                color: #d1a574;
+            }
+
+            .dd-unit-switch {
+                margin: 0 0 14px;
+                display: inline-flex;
+                border: 1px solid rgba(209, 165, 116, .45);
+            }
+            .dd-unit-switch button {
+                padding: 7px 16px;
+                border: 0;
+                background: none;
+                color: #bdbdbd;
+                font-family: inherit;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            .dd-unit-switch button.active {
+                background: #d1a574;
+                color: #0b0b0b;
+            }
+
+            .dd-measure-how {
+                margin-top: 22px;
+            }
+            .dd-measure-how h3 {
+                margin: 0 0 10px;
+                font-size: 17px;
+                font-weight: 400;
+                color: #d1a574;
+            }
+            .dd-measure-how p,
+            .dd-guide-note {
+                margin: 0 0 8px;
+                color: #a9a9a9;
+                font-size: 14px;
+                line-height: 1.55;
+            }
+            .dd-measure-how strong { color: #ffffff; font-weight: 400; }
+            .dd-guide-note { margin-top: 18px; }
+
+            body.dd-drawer-lock { overflow: hidden; }
+
+            /* chora drawer e lekha khub lomba na hoy */
+            .dd-drawer-view {
+                padding-left: clamp(32px, 4vw, 64px);
+                padding-right: clamp(32px, 4vw, 64px);
+            }
+            .dd-drawer-head {
+                margin-left: calc(-1 * clamp(32px, 4vw, 64px));
+                margin-right: calc(-1 * clamp(32px, 4vw, 64px));
+                padding-left: clamp(32px, 4vw, 64px);
+                padding-right: clamp(32px, 4vw, 64px);
+            }
+            .dd-how-intro { max-width: 620px; }
+            .dd-how-figure { width: min(280px, 70%); }
+
+            @media (max-width: 768px) {
+                .dd-drawer { width: 100vw; }
+            }
+
+            @media (max-width: 600px) {
+                body.dress-details-page .dd-size-select {
+                    height: 50px;
+                    font-size: 16px;
+                }
+                .dd-drawer-view { padding: 0 20px 22px; }
+                .dd-drawer-head { margin: 0 -20px; padding: 20px; }
+                .dd-guide-table { font-size: 14px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .dd-drawer, .dd-drawer-overlay { transition: none; }
+            }
+        </style>
+        <!-- ===== SIZE GUIDE: HOW TO MEASURE (chobi soho) ===== -->
+        <style>
+            .dd-how {
+                margin: 24px 0 8px;
+                padding-bottom: 22px;
+                border-bottom: 1px solid rgba(255, 255, 255, .1);
+            }
+            .dd-how h3 {
+                margin: 0 0 12px;
+                color: #ffffff;
+                font-size: 18px;
+                font-weight: 400;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+            }
+            .dd-how-intro {
+                margin: 0;
+                color: #a9a9a9;
+                font-size: 15px;
+                line-height: 1.6;
+            }
+            .dd-how-figure {
+                display: block;
+                width: min(240px, 70%);
+                height: auto;
+                margin: 22px auto 10px;
+            }
+            .dd-how-figure .dd-fig-body {
+                fill: none;
+                stroke: #f2f2f2;
+                stroke-width: 1.4;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .dd-how-figure .dd-fig-line {
+                stroke: #c99a5b;
+                stroke-width: 1.1;
+                stroke-dasharray: 3 3;
+            }
+            .dd-how-figure .dd-fig-dot { fill: #c99a5b; }
+            .dd-how-figure .dd-fig-num {
+                fill: #f2f2f2;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 16px;
+            }
+            .dd-how-list {
+                margin: 8px 0 0;
+                padding: 0;
+                list-style: none;
+            }
+            .dd-how-list li {
+                margin: 0 0 12px;
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                color: #a9a9a9;
+                font-size: 14px;
+                line-height: 1.55;
+            }
+            .dd-how-list li span {
+                width: 24px;
+                height: 24px;
+                flex: 0 0 24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid #c99a5b;
+                border-radius: 50%;
+                color: #c99a5b;
+                font-size: 13px;
+            }
+            .dd-how-list strong {
+                display: block;
+                color: #ffffff;
+                font-weight: 400;
+                font-size: 15px;
+            }
+        </style>
+        <!-- ===== LV ER MOTO: COLOR (Gold, Emerald, Burgundy) - CLICK KORLE OI COLOR ER DRESS ER CHOBI ===== -->
+        <style>
+            body.dress-details-page .colors button.emerald { background: radial-gradient(circle at 35% 30%, #2f7a5e 0%, #0f4a37 55%, #0a3326 100%); }
+            body.dress-details-page .colors button.burgundy { background: radial-gradient(circle at 35% 30%, #b8323f 0%, #7a1022 55%, #560a17 100%); }
+            body.dress-details-page .colors button { cursor: pointer; transition: box-shadow 0.25s ease, transform 0.25s ease; }
+            body.dress-details-page .colors button:hover { transform: scale(1.08); }
+            body.dress-details-page .colors button.active { transform: none; }
+            /* "Select Your Color | Gold" - je color select, tar nam sonali */
+            body.dress-details-page .dd-color-name {
+                margin-left: 10px;
+                padding-left: 10px;
+                border-left: 1px solid rgba(209, 165, 116, 0.45);
+                color: var(--dd-gold, #d1a574);
+                transition: opacity .3s ease;
+            }
+            /* notun dress (kata PNG): pichone ager chobir arch background */
+            /* chobi bodlanor somoy: halka fade + zoom (professional) */
+            body.dress-details-page .gallery .main-photo img,
+            body.dress-details-page .gallery .thumb img { transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1, .36, 1); }
+            body.dress-details-page .gallery.dd-swapping .main-photo img { opacity: 0; transform: scale(1.03); }
+            body.dress-details-page .gallery.dd-swapping .thumb img { opacity: 0; }
+            body.dress-details-page .gallery .main-photo,
+            body.dress-details-page .gallery .thumb { transition: background-color .35s ease; }
+        </style>
+        <!-- ===== "PLEASE SELECT A SIZE": GOL (pill) SHAPE - halka border, mouse nile pura sonali ===== -->
+        <style>
+            body.dress-details-page .dd-size-select {
+                border-radius: 999px !important;
+                padding: 0 24px !important;
+                border: 1px solid rgba(209, 165, 116, 0.28) !important;
+                background: rgba(255, 255, 255, 0.015) !important;
+                transition: border-color .35s ease, background .35s ease, box-shadow .35s ease !important;
+            }
+            body.dress-details-page .dd-size-select:hover,
+            body.dress-details-page .dd-size-select:focus-visible {
+                border-color: #d1a574 !important;
+                background: rgba(209, 165, 116, 0.08) !important;
+                box-shadow: 0 0 0 1px rgba(209, 165, 116, 0.35), 0 6px 22px rgba(209, 165, 116, 0.12) !important;
+                outline: none;
+            }
+            body.dress-details-page .dd-size-select svg { transition: transform .35s ease; }
+            body.dress-details-page .dd-size-select:hover svg { transform: translateX(3px); }
+        </style>
+        <!-- ===== SELECT KORA COLOR ER GOL RING: oi color er-i ring ===== -->
+        <style>
+            body.dress-details-page .colors button.gold.active { box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 4.5px #d1a574 !important; }
+            body.dress-details-page .colors button.emerald.active { box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 4.5px #1f6b51 !important; }
+            body.dress-details-page .colors button.burgundy.active { box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 4.5px #a3202f !important; }
+            /* color er nam o oi color e */
+            body.dress-details-page .dd-color-name { transition: color .35s ease, border-color .35s ease; }
+            body.dress-details-page .dd-color-name.is-emerald { color: #2e9a72; border-left-color: rgba(46, 154, 114, 0.55); }
+            body.dress-details-page .dd-color-name.is-burgundy { color: #c8394c; border-left-color: rgba(200, 57, 76, 0.55); }
+        </style>
+        <!-- ===== LOUIS VUITTON ER MOTO LAYOUT =====
+             Bame: oi color er shob chobi ekta-r niche ekta (scroll korle dekha jay).
+             Dane: info panel scroll korleo upore atke thake (sticky). -->
+        <style>
+            /* purono boro chobi + bhitorer choto chobi lukano (JS er jonno DOM e thake) */
+            body.dress-details-page .gallery .thumbs,
+            body.dress-details-page .gallery .main-photo {
+                display: none !important;
+            }
+
+            /* chobi gulo ekta-r niche ekta */
+            body.dress-details-page .dd-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            body.dress-details-page .dd-stack-item {
+                width: 100%;
+                aspect-ratio: 627 / 872;
+                overflow: hidden;
+                background: #101010;
+            }
+            body.dress-details-page .dd-stack-item img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+                object-position: center top;
+                transition: opacity .35s ease, transform .6s ease;
+            }
+            /* robe (kalo background er chobi): puro dress dekhabe, kata jabe na */
+            body.dress-details-page .gallery.dd-contain .dd-stack-item {
+                background: #000000;
+            }
+            body.dress-details-page .gallery.dd-contain .dd-stack-item img {
+                object-fit: contain;
+                object-position: center bottom;
+            }
+            /* color bodlanor somoy halka fade */
+            body.dress-details-page .gallery.dd-swapping .dd-stack-item img {
+                opacity: 0;
+                transform: scale(1.02);
+            }
+
+            /* dan pasher info: scroll korleo upore atke thake */
+            body.dress-details-page .product {
+                align-items: start;
+            }
+            body.dress-details-page .info {
+                position: sticky;
+                top: 100px;
+                align-self: start;
+            }
+
+            @media (max-width: 900px) {
+                body.dress-details-page .info {
+                    position: static;
+                }
+                /* mobile e chobi gulo pashapashi swipe */
+                body.dress-details-page .dd-stack {
+                    flex-direction: row;
+                    overflow-x: auto;
+                    scroll-snap-type: x mandatory;
+                    gap: 0;
+                }
+                body.dress-details-page .dd-stack-item {
+                    flex: 0 0 100%;
+                    scroll-snap-align: start;
+                }
+            }
+        </style>
+        <!-- ===== COLORS: LV er moto dress er chobi wala box ===== -->
+        <style>
+            body.dress-details-page .dd-color-head {
+                display: flex;
+                align-items: baseline;
+                justify-content: space-between;
+            }
+            body.dress-details-page .dd-color-head .dd-color-name {
+                margin: 0;
+                padding: 0;
+                border: 0;
+                color: #ffffff;
+                font-size: 18px;
+            }
+            body.dress-details-page .dd-color-head .dd-color-name.is-emerald { color: #2e9a72; }
+            body.dress-details-page .dd-color-head .dd-color-name.is-burgundy { color: #c8394c; }
+
+            body.dress-details-page .colors {
+                gap: 10px;
+                margin-top: 16px;
+            }
+            /* gol rong er button bad, chobir box */
+            body.dress-details-page .colors button,
+            body.dress-details-page .colors button.gold,
+            body.dress-details-page .colors button.emerald,
+            body.dress-details-page .colors button.burgundy {
+                width: 82px;
+                height: 82px;
+                padding: 4px;
+                border: 1.5px solid transparent;
+                border-radius: 8px;
+                background: #161616;
+                box-shadow: none !important;
+                transform: none;
+                overflow: hidden;
+                transition: border-color .3s ease;
+            }
+            body.dress-details-page .colors button img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: contain;
+                border-radius: 5px;
+            }
+            body.dress-details-page .colors button:hover {
+                transform: none;
+                border-color: rgba(209, 165, 116, 0.5);
+            }
+            /* select kora box: sonali border (ager gol ring bad) */
+            body.dress-details-page .colors button.active,
+            body.dress-details-page .colors button.gold.active,
+            body.dress-details-page .colors button.emerald.active,
+            body.dress-details-page .colors button.burgundy.active {
+                border-color: var(--dd-gold, #d1a574);
+                box-shadow: none !important;
+            }
+            @media (max-width: 600px) {
+                body.dress-details-page .colors button,
+                body.dress-details-page .colors button.gold,
+                body.dress-details-page .colors button.emerald,
+                body.dress-details-page .colors button.burgundy {
+                    width: 70px;
+                    height: 70px;
+                }
+            }
+        </style>
+        <!-- ===== GREEN AR RED DRESS: robe_image_1 - 6 =====
+             Chobi gulo-r nijer background ache, tai alada background lagbe na.
+             Gold er motoi pura box bhore dekhay. -->
+        <style>
+            body.dress-details-page .gallery.dd-contain .dd-stack-item {
+                background: #101010;
+            }
+            body.dress-details-page .gallery.dd-contain .dd-stack-item img {
+                padding: 0;
+                object-fit: cover;
+                object-position: center top;
+                mix-blend-mode: normal;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            /* mouse nile halka zoom */
+            body.dress-details-page .gallery.dd-contain .dd-stack-item:hover img {
+                transform: scale(1.03);
+            }
+
+            /* Colors er choto box: Gold er motoi chobi */
+            /* Gold er moto zoom: same lomba (portrait) shape, model majhkhane boro kore */
+            body.dress-details-page .colors button.emerald img,
+            body.dress-details-page .colors button.burgundy img {
+                width: auto;
+                height: 100%;
+                aspect-ratio: 988 / 1592;
+                margin: 0 auto;
+                object-fit: cover;
+                object-position: center 30%;
+            }
+        </style>
+        <!-- ===== GOLD: ager moto boro chobi + bhitore 3 ta choto chobi =====
+             Gold select thakle purono layout, Emerald/Burgundy te chobi gulo ekta-r niche ekta. -->
+        <style>
+            body.dress-details-page .gallery.dd-gold .main-photo {
+                display: block !important;
+            }
+            body.dress-details-page .gallery.dd-gold .thumbs {
+                display: flex !important;
+            }
+            body.dress-details-page .gallery.dd-gold .dd-stack {
+                display: none;
+            }
+        </style>
+        <!-- ===== SELECT KORLE: color er nam + box er border oi color er-i ===== -->
+        <style>
+            body.dress-details-page .dd-color-head .dd-color-name { color: #d1a574; transition: color .35s ease; }
+            body.dress-details-page .dd-color-head .dd-color-name.is-gold { color: #d1a574; }
+            body.dress-details-page .dd-color-head .dd-color-name.is-emerald { color: #2e9a72; }
+            body.dress-details-page .dd-color-head .dd-color-name.is-burgundy { color: #c8394c; }
+            body.dress-details-page .colors button.gold.active { border-color: #d1a574 !important; }
+            body.dress-details-page .colors button.emerald.active { border-color: #2e9a72 !important; }
+            body.dress-details-page .colors button.burgundy.active { border-color: #c8394c !important; }
+            body.dress-details-page .colors button.gold:hover { border-color: rgba(209, 165, 116, 0.6); }
+            body.dress-details-page .colors button.emerald:hover { border-color: rgba(46, 154, 114, 0.6); }
+            body.dress-details-page .colors button.burgundy:hover { border-color: rgba(200, 57, 76, 0.6); }
+        </style>
+        <!-- ===== FRAME, SIZE GUIDE, BUTTON, READ MORE (professional) ===== -->
+        <style>
+            /* boro chobi: gol kona + sonali frame (bhitore + baire halka double line) */
+            body.dress-details-page .gallery .main-photo,
+            body.dress-details-page .dd-stack-item {
+                position: relative;
+                overflow: hidden;
+                border-radius: 18px;
+                border: 1px solid rgba(209, 165, 116, 0.6);
+                box-shadow:
+                    0 0 0 6px #0b0b0b,
+                    0 0 0 7px rgba(209, 165, 116, 0.28),
+                    0 26px 60px rgba(0, 0, 0, 0.55);
+            }
+            body.dress-details-page .dd-stack { gap: 22px; padding: 7px; }
+            body.dress-details-page .gallery.dd-gold .main-photo { margin: 7px; width: calc(100% - 14px); }
+            /* bhitorer 3 ta choto chobi: same gol kona + sonali frame */
+            body.dress-details-page .thumb {
+                overflow: hidden;
+                border-radius: 10px !important;
+                border: 1px solid rgba(209, 165, 116, 0.55) !important;
+                box-shadow: 0 0 0 3px rgba(11, 11, 11, 0.55), 0 0 0 4px rgba(209, 165, 116, 0.25), 0 8px 18px rgba(0, 0, 0, 0.35);
+                transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+            }
+            body.dress-details-page .thumb:hover,
+            body.dress-details-page .thumb.active {
+                border-color: #d1a574 !important;
+                box-shadow: 0 0 0 3px rgba(11, 11, 11, 0.55), 0 0 0 4px rgba(209, 165, 116, 0.7), 0 8px 18px rgba(0, 0, 0, 0.35);
+            }
+            body.dress-details-page .thumb img { border-radius: 9px; }
+
+            /* "Please select a size": border aro halka */
+            body.dress-details-page .dd-size-select {
+                border-color: rgba(209, 165, 116, 0.16) !important;
+            }
+            body.dress-details-page .dd-size-select:hover,
+            body.dress-details-page .dd-size-select:focus-visible {
+                border-color: #d1a574 !important;
+            }
+            /* Size Guide: select box er niche, dane */
+            body.dress-details-page .size-guide-btn.dd-guide-below {
+                width: max-content;
+                margin: 12px 8px 0 auto;
+                font-size: 16px;
+            }
+
+            /* Contact an advisor: gol (pill) */
+            body.dress-details-page .cart {
+                border-radius: 999px !important;
+            }
+
+            /* Read More: button but lekhar moto */
+            body.dress-details-page .desc .read-more {
+                padding: 0;
+                border: 0;
+                background: none;
+                font: inherit;
+                color: #ffffff;
+                cursor: pointer;
+                transition: color .3s ease;
+            }
+            body.dress-details-page .desc .read-more:hover,
+            body.dress-details-page .desc .read-more[aria-expanded="true"] {
+                color: #c99a5b;
+            }
+
+            /* Read More er panel: product er niche, Recently Viewed er upore (Follow Us er moto) */
+            body.dress-details-page .facts.dd-facts-panel {
+                position: relative;
+                margin-top: 70px;
+                padding-top: 50px;
+                border-top: 1px solid #45331f;
+                animation: ddFactsIn .45s ease both;
+            }
+            body.dress-details-page .facts.dd-facts-panel[hidden] { display: none; }
+            body.dress-details-page .facts.dd-facts-panel .dd-facts-close { position: absolute; top: 22px; right: 0; }
+            @keyframes ddFactsIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+            /* Size Guide: select box er niche, BAME (Size er line e) */
+            body.dress-details-page .size-guide-btn.dd-guide-below { margin: 12px auto 0 0 !important; }
+            body.dress-details-page .size-guide-btn.dd-guide-below { transition: color .3s ease, border-color .3s ease, text-decoration-color .3s ease; }
+            body.dress-details-page .size-guide-btn.dd-guide-below:hover,
+            body.dress-details-page .size-guide-btn.dd-guide-below:focus-visible {
+                color: #c99a5b !important;
+                border-color: #c99a5b !important;
+                text-decoration-color: #c99a5b !important;
+            }
+
+            /* FRAME er border = select kora color er (Gold / Emerald / Burgundy) */
+            body.dress-details-page .gallery { --dd-fc: 209, 165, 116; }
+            body.dress-details-page .gallery[data-dd-color="emerald"] { --dd-fc: 46, 154, 114; }
+            body.dress-details-page .gallery[data-dd-color="burgundy"] { --dd-fc: 200, 57, 76; }
+            body.dress-details-page .gallery .main-photo,
+            body.dress-details-page .gallery .dd-stack-item {
+                border-color: rgba(var(--dd-fc), 0.7);
+                box-shadow:
+                    0 0 0 6px #0b0b0b,
+                    0 0 0 7px rgba(var(--dd-fc), 0.4),
+                    0 26px 60px rgba(0, 0, 0, 0.55);
+                transition: border-color .4s ease, box-shadow .4s ease;
+            }
+            /* color er chhoto box: same frame (gol kona + double line, oi color er) */
+            body.dress-details-page .colors button.active,
+            body.dress-details-page .colors button.gold.active,
+            body.dress-details-page .colors button.emerald.active,
+            body.dress-details-page .colors button.burgundy.active {
+                border: 1px solid rgb(var(--dd-sc)) !important;
+                box-shadow: 0 0 0 3px #0b0b0b, 0 0 0 4px rgba(var(--dd-sc), 0.45) !important;
+            }
+            body.dress-details-page .colors button.gold { --dd-sc: 209, 165, 116; }
+            body.dress-details-page .colors button.emerald { --dd-sc: 46, 154, 114; }
+            body.dress-details-page .colors button.burgundy { --dd-sc: 200, 57, 76; }
+            /* 3 ta color box er chobi: Gold er moto same size + same zoom + same frame */
+            body.dress-details-page .info .colors button.gold img,
+            body.dress-details-page .info .colors button.emerald img,
+            body.dress-details-page .info .colors button.burgundy img {
+                width: auto !important;
+                height: 100% !important;
+                max-width: 100% !important;
+                aspect-ratio: 988 / 1592 !important;
+                margin: 0 auto !important;
+                padding: 0 !important;
+                object-fit: cover !important;
+                object-position: center 18% !important;
+                border-radius: 5px !important;
+                transform: none !important;
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== "PLEASE SELECT A SIZE": 2 pasher gol shape bad, shudhu upore + niche dag ===== -->
+        <style>
+            body.dress-details-page .dd-size-select,
+            body.dress-details-page .dd-size-select:hover,
+            body.dress-details-page .dd-size-select:focus-visible {
+                border-radius: 0 !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+                padding-left: 4px !important;
+                padding-right: 4px !important;
+                box-shadow: none !important;
+            }
+            /* upore + niche dag same rong: halka, mouse nile sonali */
+            body.dress-details-page .dd-size-select {
+                border-top: 1px solid rgba(209, 165, 116, 0.28) !important;
+                border-bottom: 1px solid rgba(209, 165, 116, 0.28) !important;
+            }
+            body.dress-details-page .dd-size-select:hover,
+            body.dress-details-page .dd-size-select:focus-visible {
+                border-top-color: #d1a574 !important;
+                border-bottom-color: #d1a574 !important;
+            }
+        </style>
+        <!-- ===== READ MORE: description er nichei professional panel (smooth khule) ===== -->
+        <style>
+            body.dress-details-page .info .facts.dd-facts-inline {
+                display: grid;
+                grid-template-rows: 0fr;
+                grid-template-columns: 1fr !important;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                opacity: 0;
+                visibility: hidden;
+                animation: none;
+                transition: grid-template-rows .55s cubic-bezier(.22, 1, .36, 1), opacity .4s ease, margin .55s ease, visibility 0s linear .55s;
+            }
+            body.dress-details-page .info .facts.dd-facts-inline.is-open {
+                grid-template-rows: 1fr;
+                margin-top: 28px;
+                opacity: 1;
+                visibility: visible;
+                transition: grid-template-rows .55s cubic-bezier(.22, 1, .36, 1), opacity .5s ease .1s, margin .55s ease, visibility 0s;
+            }
+            body.dress-details-page .info .dd-facts-inner { min-height: 0; overflow: hidden; }
+            body.dress-details-page .info .dd-facts-box {
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px 34px;
+                padding: 30px 56px 26px 28px;
+                border: 1px solid rgba(209, 165, 116, 0.22);
+                border-radius: 14px;
+                background: linear-gradient(180deg, rgba(209, 165, 116, 0.06), rgba(209, 165, 116, 0.01));
+                transform: translateY(-8px);
+                transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+            }
+            body.dress-details-page .info .facts.dd-facts-inline.is-open .dd-facts-box { transform: none; }
+            /* upore choto sonali dag */
+            body.dress-details-page .info .dd-facts-box::before {
+                content: "";
+                position: absolute;
+                top: -1px;
+                left: 28px;
+                width: 64px;
+                height: 2px;
+                background: #d1a574;
+            }
+            body.dress-details-page .info .dd-facts-inline .fact-column h3 {
+                margin: 0 0 14px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid rgba(209, 165, 116, 0.2);
+                color: #d1a574;
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 1.2;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+            }
+            body.dress-details-page .info .dd-facts-inline .details-list {
+                max-width: none !important;
+                margin: 0;
+                padding-left: 18px;
+                list-style: none;
+            }
+            body.dress-details-page .info .dd-facts-inline .details-list li {
+                position: relative;
+                margin: 0 0 8px;
+                color: #c9c3bb;
+                font-size: 16px;
+                line-height: 24px;
+            }
+            body.dress-details-page .info .dd-facts-inline .details-list li::before {
+                content: "";
+                position: absolute;
+                left: -16px;
+                top: 10px;
+                width: 5px;
+                height: 5px;
+                border: 1px solid #d1a574;
+                transform: rotate(45deg);
+            }
+            /* X: choto gol button, dan kone */
+            body.dress-details-page .info .dd-facts-close {
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                width: 30px;
+                height: 30px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(209, 165, 116, 0.4);
+                border-radius: 50%;
+                background: transparent;
+                color: #ffffff;
+                cursor: pointer;
+                transition: color .3s ease, border-color .3s ease, transform .3s ease;
+            }
+            body.dress-details-page .info .dd-facts-close::before { content: "\00d7"; font-size: 20px; line-height: 1; }
+            body.dress-details-page .info .dd-facts-close:hover { color: #d1a574; border-color: #d1a574; transform: rotate(90deg); }
+            /* X: ager "right: 0" rule ta border e lege kete jacchilo - ekhon box er bhitore, kona theke 14px dure */
+            body.dress-details-page .info .facts.dd-facts-panel .dd-facts-box .dd-facts-close {
+                top: 14px;
+                right: 14px;
+            }
+            @media (max-width: 600px) {
+                body.dress-details-page .info .dd-facts-box { grid-template-columns: 1fr; padding: 26px 20px 20px; }
+            }
+            /* bame chobi scroll korle dan pasher info upore atke (fixed) thakbe */
+            body.dress-details-page .product .info {
+                position: sticky;
+                top: 100px;
+                align-self: start;
+            }
+            /* Gold (ekta boro chobi): chobi + info dui pash ek sathe upore uthe/name, kono atke thaka nei */
+            body.dress-details-page .product:has(.gallery.dd-gold) .info {
+                position: static;
+            }
+            @media (max-width: 900px) {
+                body.dress-details-page .product .info { position: static; }
+            }
+            /* "Please select a size" er arrow: > na, ^ (upor dike) */
+            body.dress-details-page .dd-size-select svg { transform: rotate(-90deg) !important; }
+            body.dress-details-page .dd-size-select:hover svg { transform: rotate(-90deg) translateX(3px) !important; }
+            /* 9WBC51 er bam pasher dag bad */
+            body.dress-details-page .info .dd-id-row .dd-id-no {
+                padding-left: 0;
+                border-left: 0;
+            }
+            /* "Please select a size": upore dag bad (shudhu niche dag), bhitorer halka shadow/rong bad */
+            body.dress-details-page .dd-size-select,
+            body.dress-details-page .dd-size-select:hover,
+            body.dress-details-page .dd-size-select:focus-visible {
+                border-top: 0 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+            /* Read More box: DETAILS / FABRIC & CARE heading bad, diamond er bodole choto sonali gol bindu (.) */
+            body.dress-details-page .info .dd-facts-inline .fact-column h3 { display: none; }
+            body.dress-details-page .info .dd-facts-inline .details-list li::before {
+                left: -15px;
+                top: 10px;
+                width: 5px;
+                height: 5px;
+                border: 0;
+                border-radius: 50%;
+                background: #d1a574;
+                transform: none;
+            }
+            /* description: prothome 3 line, nicher dike halka kalo shadow (fade); Read More e pura lekha */
+            body.dress-details-page .info .desc {
+                max-height: calc(22px * 3);
+                overflow: hidden;
+                -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.15) 100%);
+                mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.15) 100%);
+                transition: max-height .6s cubic-bezier(.22, 1, .36, 1);
+            }
+            /* description er lekhar shadow bad (lekha pura sposto) */
+            body.dress-details-page .info .desc {
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            body.dress-details-page .info .desc.is-expanded {
+                max-height: 600px;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+            /* Read More: bame, lekhar niche alada line e */
+            body.dress-details-page .info .read-more.dd-readmore-below {
+                display: block;
+                width: max-content;
+                margin: 14px 0 0;
+                padding: 0;
+                border: 0;
+                background: none;
+                color: #ffffff;
+                font: inherit;
+                font-size: 18px;
+                line-height: 22px;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                text-decoration-color: rgba(255, 255, 255, 0.45);
+                cursor: pointer;
+                transition: color .3s ease, text-decoration-color .3s ease;
+            }
+            body.dress-details-page .info .read-more.dd-readmore-below:hover,
+            body.dress-details-page .info .read-more.dd-readmore-below[aria-expanded="true"] {
+                color: #c99a5b;
+                text-decoration-color: #c99a5b;
+            }
+            /* Read More er upore-o lekhar moto same shadow (fade); mouse nile / khola thakle pura sposto */
+            body.dress-details-page .info .read-more.dd-readmore-below {
+                -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.15) 100%);
+                mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.15) 100%);
+            }
+            /* Read More / Read Less: shob somoy same shadow (fade);
+               mouse nile + khola thakle sonali rong, shadow same thake */
+            body.dress-details-page .info .read-more.dd-readmore-below,
+            body.dress-details-page .info .read-more.dd-readmore-below:hover,
+            body.dress-details-page .info .read-more.dd-readmore-below:focus-visible,
+            body.dress-details-page .info .read-more.dd-readmore-below[aria-expanded="true"] {
+                -webkit-mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.15) 100%);
+                mask-image: linear-gradient(180deg, #000 30%, rgba(0, 0, 0, 0.15) 100%);
+            }
+            body.dress-details-page .info .read-more.dd-readmore-below:hover,
+            body.dress-details-page .info .read-more.dd-readmore-below:focus-visible,
+            body.dress-details-page .info .read-more.dd-readmore-below[aria-expanded="true"] {
+                color: #c99a5b;
+                text-decoration-color: #c99a5b;
+            }
+            @media (max-width: 600px) {
+                body.dress-details-page .info .desc { max-height: calc(22px * 3); }
+                body.dress-details-page .info .read-more.dd-readmore-below { font-size: 16px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                body.dress-details-page .info .facts.dd-facts-inline,
+                body.dress-details-page .info .dd-facts-box { transition: none; }
+            }
+        </style>
+        <!-- ===== "PLEASE SELECT A SIZE" ER ARROW: ^ na, V (nicher dike) ===== -->
+        <style>
+            body.dress-details-page .dd-size-select svg { transform: rotate(90deg) !important; }
+            body.dress-details-page .dd-size-select:hover svg { transform: rotate(90deg) translateX(3px) !important; }
+        </style>
+    </head>
+    <body class="dress-details-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+     HEADER
+========================================================= -->
+        <!-- =========================================================
+     SIDE MENU
+========================================================= -->
+        <div class="dd-side-menu" id="ddSideMenu">
+            <div class="dd-side-menu-top">
+                <span>RAAVE</span>
+                <button aria-label="Close Menu" id="ddMenuClose" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="dd-menu-links">
+                <a href="home.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="limited.html">Limited 20</a>
+                <a href="#">Collections</a>
+                <a href="#">Service</a>
+                <a href="#">Experiences</a>
+                <a href="#">Journal</a>
+            </nav>
+        </div>
+        <div class="dd-menu-overlay" id="ddMenuOverlay"></div>
+        <!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+        <main class="dd-wrap">
+            <!-- =====================================================
+         PRODUCT DETAILS
+    ====================================================== -->
+            <section class="product">
+                <!-- =================================================
+             LEFT SIDE - PRODUCT GALLERY
+        ================================================== -->
+                <div class="gallery">
+                    <!-- LV er moto: shob chobi ekta-r niche ekta -->
+                    <div class="dd-stack" id="ddStack"></div>
+                    <!-- SMALL IMAGES -->
+                    <div class="thumbs">
+                        <!-- SIDE -->
+                        <button class="thumb"
+                                data-image="assets/images/picture_1_24.png"
+                                type="button">
+                            <img alt="Green Dress Side View" src="assets/images/picture_1_24.png" />
+                        </button>
+                        <!-- BACK -->
+                        <button class="thumb"
+                                data-image="assets/images/picture_1_26.png"
+                                type="button">
+                            <img alt="Green Dress Back View" src="assets/images/picture_1_26.png" />
+                        </button>
+                        <!-- DRESS ONLY -->
+                        <button class="thumb"
+                                data-image="assets/images/picture_1_27.png"
+                                type="button">
+                            <img alt="Green Dress" src="assets/images/picture_1_27.png" />
+                        </button>
+                    </div>
+                    <!-- =================================================
+                 BIG PRODUCT IMAGE
+            ================================================== -->
+                    <div class="main-photo">
+                        <img alt="Until We Decide Again Dress"
+                             id="mainProductImage"
+                             src="assets/images/picture_1_28.png" />
+                        <!-- WISHLIST -->
+                        <!-- <button aria-label="Add to Wishlist"
+                                class="product-wishlist"
+                                id="productWishlist"
+                                type="button">
+                            <i class="fa-regular fa-heart"></i>
+                        </button> -->
+                    </div>
+                </div>
+                <!-- =================================================
+             RIGHT SIDE - PRODUCT INFORMATION
+        ================================================== -->
+                <div class="info">
+                    <!-- DRESS ID + WISHLIST (love) -->
+                    <div class="dd-id-row">
+                        <span class="eyebrow dress-id">
+                            <!-- <span class="dd-id-label">Dress Code</span> -->
+                            <span class="dd-id-no">9WBC51</span>
+                        </span>
+                        <!-- id="productWishlist": dress_details.js er WISHLIST code ei button ta chalay -->
+                        <button aria-label="Add to Wishlist"
+                                class="dd-id-wish"
+                                id="productWishlist"
+                                type="button">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M12 20.3 4.6 13.2a4.9 4.9 0 0 1 6.9-7l.5.5.5-.5a4.9 4.9 0 0 1 6.9 7L12 20.3Z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <h1>Utility Pocket Washed Denim Dress</h1>
+                    <div class="line"></div>
+                    <!-- =================================================
+                 COLOR
+            ================================================== -->
+                    <div class="product-option">
+                        <!-- LV er moto: "Colors" bame, select kora color er naam dane -->
+                        <div class="dd-color-head">
+                            <label>Colors</label>
+                            <span class="dd-color-name" id="ddColorName">Gold</span>
+                        </div>
+                        <!-- protita button e oi color er dress er chobi.
+                             data-images = click korle bame je chobi gulo dekhabe -->
+                        <div class="colors">
+                            <button aria-label="Gold" class="gold active" data-color="Gold" type="button"
+                                    data-images="assets/images/picture_1_28.png|assets/images/picture_1_24.png|assets/images/picture_1_26.png|assets/images/picture_1_27.png">
+                                <img alt="Gold dress" src="assets/images/picture_1_28.png" />
+                            </button>
+                            <button aria-label="Emerald" class="emerald" data-color="Emerald" type="button"
+                                    data-images="assets/images/robe_image_4.png|assets/images/robe_image_5.png|assets/images/robe_image_6.png">
+                                <img alt="Emerald dress" src="assets/images/robe_image_4.png" />
+                            </button>
+                            <button aria-label="Burgundy" class="burgundy" data-color="Burgundy" type="button"
+                                    data-images="assets/images/robe_image_1.png|assets/images/robe_image_2.png|assets/images/robe_image_3.png">
+                                <img alt="Burgundy dress" src="assets/images/robe_image_1.png" />
+                            </button>
+                        </div>
+                        <!-- kon color select kora ache (screen reader er jonno, chokhe dekha jay na) -->
+                        <span class="selected-color" id="selectedColor">Gold</span>
+                    </div>
+                    <!-- =================================================
+                 SIZE
+            ================================================== -->
+                    <div class="product-option dd-size-option" id="sizeOption">
+                        <div class="option-heading">
+                            <label id="sizeLabel">Size</label>
+                        </div>
+                        <!-- Louis Vuitton er moto: ekta button, click korle dan pash theke size list khule -->
+                        <button aria-controls="sizeDrawer"
+                                aria-describedby="sizeLabel"
+                                aria-haspopup="dialog"
+                                class="dd-size-select"
+                                id="sizeSelectBtn"
+                                type="button">
+                            <span id="sizeSelectText">Please select a size</span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg>
+                        </button>
+                        <!-- Size Guide: "Please select a size" er border er niche -->
+                        <button aria-controls="sizeDrawer"
+                                aria-haspopup="dialog"
+                                class="size-guide-btn dd-guide-below"
+                                id="sizeGuideToggle"
+                                type="button">Size Guide</button>
+                    </div>
+                    <!-- =================================================
+                 QUANTITY
+            ================================================== -->
+                    <!-- <div class="product-option">
+                        <label>Quantity</label>
+                        <div class="qty">
+                            <button id="minus" type="button">−</button>
+                            <span id="qty">1</span>
+                            <button id="plus" type="button">+</button>
+                        </div>
+                    </div> -->
+                    <!-- =================================================
+                 ADD TO CART
+            ================================================== -->
+                    <button class="cart" id="cartBtn" type="button">Contact an advisor</button>
+                    <!-- =================================================
+                 DESCRIPTION
+            ================================================== -->
+                    <p class="desc">
+                        Utility codes elevate this casual dress with a functional feel. It is crafted from lightweight washed denim with soft cotton cargo pockets adding a structured detail to the hips. The fitted top is fastened with an exposed metallic zipper, while the waist is defined with a long self-tie belt. Signed with a seasonal “Articles de Voyage” patch.
+                    </p>
+                    <!-- Read More: lekhar niche, bame alada line e -->
+                    <button aria-controls="ddFacts" aria-expanded="false" class="read-more dd-readmore-below" id="ddReadMore" type="button">Read More</button>
+                    <!-- =================================================
+                 READ MORE PANEL: description er nichei khule (smooth)
+            ================================================== -->
+                    <section aria-hidden="true" class="facts dd-facts-panel dd-facts-inline" id="ddFacts">
+                        <div class="dd-facts-inner">
+                            <div class="dd-facts-box">
+                                <!-- X: bondho -->
+                                <button aria-label="Close details" class="dd-facts-close" type="button"></button>
+                                <!-- DETAILS -->
+                                <div class="fact-column">
+                                    <h3>Details</h3>
+                                    <ul class="details-list">
+                                        <li>Luxurious satin with a soft, fluid drape</li>
+                                        <li>Dramatic open back with delicate strap detailing</li>
+                                        <li>Blas cut for a flattering silhouette</li>
+                                        <li>Adjustable straps for the perfect fit</li>
+                                        <li>Invisible side zipper</li>
+                                    </ul>
+                                </div>
+                                <!-- CARE -->
+                                <div class="fact-column">
+                                    <h3>Fabric &amp; Care</h3>
+                                    <ul class="details-list">
+                                        <li>100% Premium Satin</li>
+                                        <li>Dry clean only to preserve the fabric and finish</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- =================================================
+                 ACCORDION
+            ================================================== -->
+                    <div class="accord">
+                        <!-- GIFTING -->
+                        <div class="accordion-item">
+                            <button class="accordion-button" type="button">
+                                <span>Gifting</span>
+                                <span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>
+                                    Every piece arrives in signature RAAVE
+                                    packaging. Add a personal note and our
+                                    advisors will prepare it as a gift.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- PRODUCT CARE -->
+                        <!-- <div class="accordion-item">
+                            <button class="accordion-button" type="button">
+                                <span>Product Care</span>
+                                <span class="accordion-icon">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <p>
+                                    Professional dry clean only.
+                                    Do not tumble dry. Store carefully
+                                    in a garment bag.
+                                </p>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </section>
+            <!-- =========================================================
+         RECENTLY VIEWED
+    ========================================================== -->
+            <section class="recent">
+                <div class="recent-heading">
+                    <span>YOU MAY ALSO LIKE</span>
+                    <h2>Recently Viewed</h2>
+                </div>
+                <div class="recent-grid">
+                    <!-- PRODUCT 01 -->
+                    <article class="recent-card">
+                        <a href="#">
+                            <div class="dress-bg recent-image recent-bg-121">
+                                <img alt="Bianca Robe" src="assets/images/picture_1_18.png" />
+                            </div>
+                            <h3>Bianca Robe</h3>
+                        </a>
+                    </article>
+                    <!-- PRODUCT 02 -->
+                    <article class="recent-card">
+                        <a href="#">
+                            <div class="dress-bg recent-image recent-bg-122">
+                                <img alt="SIMKHAI" src="assets/images/picture_1_19.png" />
+                            </div>
+                            <h3>SIMKHAI</h3>
+                        </a>
+                    </article>
+                    <!-- PRODUCT 03 -->
+                    <article class="recent-card">
+                        <a href="#">
+                            <div class="dress-bg recent-image recent-bg-123">
+                                <img alt="Wedding Gowns" src="assets/images/picture_1_20.png" />
+                            </div>
+                            <h3>Wedding Gowns</h3>
+                        </a>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <!-- =====================================================
+     FOOTER
+===================================================== -->
+        <!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+        <!-- =========================================================
+     SIZE DRAWER (Louis Vuitton er moto)
+     - "Please select a size" -> dan pash theke "Select Size" list
+     - "Size Guide" -> same drawer e size guide (conversion + measurements)
+========================================================= -->
+        <div class="dd-drawer-overlay" id="sizeDrawerOverlay" hidden></div>
+        <aside aria-labelledby="sizeDrawerTitle"
+               aria-modal="true"
+               class="dd-drawer"
+               id="sizeDrawer"
+               role="dialog"
+               hidden>
+            <!-- ---------- VIEW 1: SELECT SIZE ---------- -->
+            <div class="dd-drawer-view" data-view="select">
+                <div class="dd-drawer-head">
+                    <h2 id="sizeDrawerTitle">Select Size</h2>
+                    <button aria-label="Close" class="dd-drawer-close" type="button"></button>
+                </div>
+                <p class="dd-drawer-sub">Utility Pocket Washed Denim Dress</p>
+                <ul class="dd-size-list" role="radiogroup" aria-label="Sizes">
+                    <li><button aria-checked="false" data-size="32" data-int="XXS" role="radio" type="button"><span>32</span><small>XXS</small></button></li>
+                    <li><button aria-checked="false" data-size="34" data-int="XS" role="radio" type="button"><span>34</span><small>XS</small></button></li>
+                    <li><button aria-checked="false" data-size="36" data-int="S" role="radio" type="button"><span>36</span><small>S</small></button></li>
+                    <li><button aria-checked="false" data-size="38" data-int="M" role="radio" type="button"><span>38</span><small>M</small></button></li>
+                    <li><button aria-checked="false" data-size="40" data-int="L" role="radio" type="button"><span>40</span><small>L</small></button></li>
+                    <li><button aria-checked="false" data-size="42" data-int="XL" role="radio" type="button"><span>42</span><small>XL</small></button></li>
+                    <li><button aria-checked="false" data-size="44" data-int="XXL" role="radio" type="button"><span>44</span><small>XXL</small></button></li>
+                    <li><button aria-checked="false" data-size="46" data-int="3XL" role="radio" type="button"><span>46</span><small>3XL</small></button></li>
+                </ul>
+                <div class="dd-drawer-foot">
+                    <button class="dd-drawer-link" data-go="guide" type="button">Size Guide</button>
+                    <a class="dd-drawer-link" href="call.html">Contact an advisor</a>
+                </div>
+            </div>
+
+            <!-- ---------- VIEW 2: SIZE GUIDE ---------- -->
+            <div class="dd-drawer-view" data-view="guide" hidden>
+                <div class="dd-drawer-head">
+                    <button aria-label="Back to sizes" class="dd-drawer-back" data-go="select" type="button"></button>
+                    <h2>Size Guide</h2>
+                    <button aria-label="Close" class="dd-drawer-close" type="button"></button>
+                </div>
+                <!-- HOW TO MEASURE (chobi soho): 1 Bust, 2 Waist, 3 Hips -->
+                <section class="dd-how" aria-labelledby="howTitle">
+                    <h3 id="howTitle">How To Measure</h3>
+                    <p class="dd-how-intro">To choose the right size, take these measurements over light clothing with a soft tape measure. If possible, ask someone to help you.</p>
+                    <svg class="dd-how-figure" viewBox="0 0 220 400" role="img" aria-label="Body figure showing where to measure bust (1), waist (2) and hips (3)">
+                        <g class="dd-fig-body">
+                        <ellipse cx="100" cy="38" rx="15" ry="19"/>
+                        <path d="M86 33c0-16 7-24 15-24s16 6 16 22c0 10-2 22-6 30M86 33c-1 12-3 24-7 34"/>
+                        <path d="M94 56v8c0 6-6 9-14 11-9 2-15 6-17 14-3 14-5 40-7 64-2 20-4 34-4 44 0 6 2 10 5 10s4-4 4-9c0-14 4-40 8-66"/>
+                        <path d="M106 56v8c0 6 6 9 14 11 9 2 15 6 17 14 3 14 5 40 7 64 2 20 4 34 4 44 0 6-2 10-5 10s-4-4-4-9c0-14-4-40-8-66"/>
+                        <path d="M70 104c-1 18 1 38 7 56-6 16-10 30-10 48 0 34 8 92 14 134l2 30c-1 6-6 9-2 11h12l1-12c0-44 2-92 6-124"/>
+                        <path d="M130 104c1 18-1 38-7 56 6 16 10 30 10 48 0 34-8 92-14 134l-2 30c1 6 6 9 2 11h-12l-1-12c0-44-2-92-6-124"/>
+                        </g>
+                        <g class="dd-fig-line">
+                        <line x1="69" y1="120" x2="172" y2="120"/>
+                        <line x1="77" y1="160" x2="172" y2="160"/>
+                        <line x1="67" y1="206" x2="172" y2="206"/>
+                        </g>
+                        <g class="dd-fig-dot"><circle cx="69" cy="120" r="2"/><circle cx="131" cy="120" r="2"/><circle cx="77" cy="160" r="2"/><circle cx="123" cy="160" r="2"/><circle cx="67" cy="206" r="2"/><circle cx="133" cy="206" r="2"/></g>
+                        <g class="dd-fig-num"><text x="180" y="125">1</text><text x="180" y="165">2</text><text x="180" y="211">3</text></g>
+                    </svg>
+                    <ol class="dd-how-list">
+                        <li><span>1</span><div><strong>Bust</strong> Measure around the fullest part of the chest, keeping the tape horizontal.</div></li>
+                        <li><span>2</span><div><strong>Waist</strong> Measure around the narrowest part of the waist.</div></li>
+                        <li><span>3</span><div><strong>Hips</strong> Stand with feet together and measure around the fullest part of the hips.</div></li>
+                    </ol>
+                </section>
+
+                <div class="dd-guide-tabs" role="tablist">
+                    <button aria-controls="guideConversion" aria-selected="true" class="active" id="tabConversion" role="tab" type="button">Size Conversion</button>
+                    <button aria-controls="guideMeasure" aria-selected="false" id="tabMeasure" role="tab" type="button">Body Measurements</button>
+                </div>
+
+                <!-- SIZE CONVERSION -->
+                <div aria-labelledby="tabConversion" class="dd-guide-panel" id="guideConversion" role="tabpanel">
+                    <table class="dd-guide-table">
+                        <thead>
+                            <tr><th scope="col">FR</th><th scope="col">IT</th><th scope="col">UK</th><th scope="col">US</th><th scope="col">INT</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr data-size="32"><th scope="row">32</th><td>36</td><td>4</td><td>0</td><td>XXS</td></tr>
+                            <tr data-size="34"><th scope="row">34</th><td>38</td><td>6</td><td>2</td><td>XS</td></tr>
+                            <tr data-size="36"><th scope="row">36</th><td>40</td><td>8</td><td>4</td><td>S</td></tr>
+                            <tr data-size="38"><th scope="row">38</th><td>42</td><td>10</td><td>6</td><td>M</td></tr>
+                            <tr data-size="40"><th scope="row">40</th><td>44</td><td>12</td><td>8</td><td>L</td></tr>
+                            <tr data-size="42"><th scope="row">42</th><td>46</td><td>14</td><td>10</td><td>XL</td></tr>
+                            <tr data-size="44"><th scope="row">44</th><td>48</td><td>16</td><td>12</td><td>XXL</td></tr>
+                            <tr data-size="46"><th scope="row">46</th><td>50</td><td>18</td><td>14</td><td>3XL</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- BODY MEASUREMENTS -->
+                <div aria-labelledby="tabMeasure" class="dd-guide-panel" id="guideMeasure" role="tabpanel" hidden>
+                    <div class="dd-unit-switch" role="group" aria-label="Unit">
+                        <button aria-pressed="true" class="active" data-unit="cm" type="button">cm</button>
+                        <button aria-pressed="false" data-unit="in" type="button">inches</button>
+                    </div>
+                    <table class="dd-guide-table">
+                        <thead>
+                            <tr><th scope="col">FR</th><th scope="col">Bust</th><th scope="col">Waist</th><th scope="col">Hips</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr data-size="32"><th scope="row">32</th><td data-cm="78">78</td><td data-cm="60">60</td><td data-cm="86">86</td></tr>
+                            <tr data-size="34"><th scope="row">34</th><td data-cm="82">82</td><td data-cm="64">64</td><td data-cm="90">90</td></tr>
+                            <tr data-size="36"><th scope="row">36</th><td data-cm="86">86</td><td data-cm="68">68</td><td data-cm="94">94</td></tr>
+                            <tr data-size="38"><th scope="row">38</th><td data-cm="90">90</td><td data-cm="72">72</td><td data-cm="98">98</td></tr>
+                            <tr data-size="40"><th scope="row">40</th><td data-cm="94">94</td><td data-cm="76">76</td><td data-cm="102">102</td></tr>
+                            <tr data-size="42"><th scope="row">42</th><td data-cm="98">98</td><td data-cm="80">80</td><td data-cm="106">106</td></tr>
+                            <tr data-size="44"><th scope="row">44</th><td data-cm="102">102</td><td data-cm="84">84</td><td data-cm="110">110</td></tr>
+                            <tr data-size="46"><th scope="row">46</th><td data-cm="106">106</td><td data-cm="88">88</td><td data-cm="114">114</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="dd-guide-note">Between two sizes? Our advisors will help you find the perfect fit.</p>
+                <div class="dd-drawer-foot">
+                    <a class="dd-drawer-link" href="call.html">Contact an advisor</a>
+                </div>
+            </div>
+        </aside>
+        <script src="assets/js/dress_details.js"></script>
+        <script>
+            /* LV ER MOTO: color e click -> bame er shob chobi oi color er dress e bodlay */
+            (function () {
+                var gallery = document.querySelector(".dress-details-page .gallery");
+                var stackBox = document.getElementById("ddStack");
+                var mainImg = document.getElementById("mainProductImage");
+                var nameEl = document.getElementById("ddColorName");
+                var selected = document.getElementById("selectedColor");
+                var buttons = document.querySelectorAll(".dress-details-page .colors button");
+                if (!gallery || !stackBox || !buttons.length) return;
+
+                /* chobi gulo ekta-r niche ekta boshano */
+                function showImages(images) {
+                    let html = "";
+                    images.forEach(function (src, i) {
+                        html += `
+                            <div class="dd-stack-item">
+                                <img src="${src}" alt="Dress view ${i + 1}">
+                            </div>
+                        `;
+                    });
+                    stackBox.innerHTML = html;
+                    if (mainImg) mainImg.src = images[0];   /* onno JS er jonno */
+                }
+
+                /* age theke load kore rakhi, jate click e deri na hoy */
+                buttons.forEach(function (btn) {
+                    btn.dataset.images.split("|").forEach(function (src) {
+                        var img = new Image();
+                        img.src = src;
+                    });
+                });
+
+                buttons.forEach(function (btn) {
+                    btn.addEventListener("click", function () {
+                        if (btn.classList.contains("active") && stackBox.innerHTML) return;
+
+                        buttons.forEach(function (b) { b.classList.remove("active"); });
+                        btn.classList.add("active");
+
+                        var color = btn.dataset.color;
+                        if (nameEl) {
+                            nameEl.textContent = color;
+                            nameEl.className = "dd-color-name is-" + color.toLowerCase();
+                        }
+                        if (selected) selected.textContent = color;
+
+                        gallery.setAttribute("data-dd-color", color.toLowerCase());
+                        gallery.classList.add("dd-swapping");
+                        setTimeout(function () {
+                            gallery.classList.toggle("dd-contain", color !== "Gold");
+                            gallery.classList.toggle("dd-gold", color === "Gold");
+                            showImages(btn.dataset.images.split("|"));
+                            gallery.classList.remove("dd-swapping");
+                        }, 300);
+                    });
+                });
+
+                /* prothome Gold er chobi */
+                gallery.setAttribute("data-dd-color", "gold");
+                gallery.classList.add("dd-gold");
+                showImages(document.querySelector(".dress-details-page .colors button.active").dataset.images.split("|"));
+            })();
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script>
+            /* READ MORE: description er nichei Details + Fabric & Care smooth vabe khule, Read Less / X e bondho */
+            (function () {
+                var btn = document.getElementById("ddReadMore");
+                var panel = document.getElementById("ddFacts");
+                if (!btn || !panel) return;
+                function set(open) {
+                    panel.classList.toggle("is-open", open);
+                    var desc = document.querySelector(".dress-details-page .info .desc");
+                    if (desc) desc.classList.toggle("is-expanded", open);
+                    panel.setAttribute("aria-hidden", open ? "false" : "true");
+                    btn.setAttribute("aria-expanded", open ? "true" : "false");
+                    btn.textContent = open ? "Read Less" : "Read More";
+                }
+                btn.addEventListener("click", function () { set(!panel.classList.contains("is-open")); });
+                var x = panel.querySelector(".dd-facts-close");
+                if (x) x.addEventListener("click", function () { set(false); btn.focus(); });
+            })();
+        </script>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+    </body>
+</html>

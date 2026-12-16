@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Open Back Evening | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <!-- Google Fonts -->
+        <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #050505;
+            --black-2: #0b0b0b;
+            --section-bg: #101010;
+            --gold: #c99b58;
+            --gold-light: #e0b878;
+            --white: #f4f1ec;
+            --muted: #aaa6a0;
+            --border: rgba(201, 155, 88, 0.34);
+
+            /* section শেষ হলে black gap */
+            --section-gap: 55px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--black);
+            color: #fff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .nav-left,
+        .nav-right {
+            width: 33.333%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-left {
+            justify-content: flex-start;
+            gap: 34px;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+            gap: 24px;
+        }
+
+        .nav-center {
+            width: 33.333%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            color: #e5e5e5;
+
+            font-size: 13px;
+            font-weight: 300;
+
+            transition: 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+        }
+
+        .nav-item:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-logo img {
+            width: 56px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -390px;
+
+            width: 360px;
+            max-width: 90%;
+            height: 100vh;
+
+            background: #090909;
+
+            padding: 38px;
+
+            z-index: 10001;
+
+            transition: left 0.4s ease;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 55px;
+        }
+
+        .side-menu-top img {
+            width: 58px;
+        }
+
+        .close-menu {
+            width: 42px;
+            height: 42px;
+
+            border: 1px solid #333;
+            border-radius: 50%;
+
+            background: transparent;
+            color: white;
+
+            font-size: 18px;
+        }
+
+        .side-menu-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-menu-links a {
+            padding: 17px 0;
+
+            border-bottom: 1px solid #1e1e1e;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 25px;
+
+            transition: 0.3s;
+        }
+
+        .side-menu-links a:hover {
+            color: var(--gold-light);
+            padding-left: 8px;
+        }
+
+
+        /* =========================================================
+           HERO SECTION  (design er moto: left text + right picture)
+           Background  = picture115.png
+           Foreground  = picture116.png  (marked jaiga)
+        ========================================================= */
+
+        .ob-hero {
+            position: relative;
+            isolation: isolate;
+
+            width: 100%;
+            min-height: 510px;
+
+            display: flex;
+            align-items: center;
+
+            background: #050505;
+            overflow: hidden;
+        }
+
+        /* right side picture area (bottom 52px black thake, panel er jonno) */
+        .ob-hero-media {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 52px;
+
+            width: 58%;
+
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+
+            /* picture116 ke ekdik e soranor jonno: 50% 100% = center bottom */
+            --ob-model-pos: 50% 100%;
+        }
+
+        .ob-hero-bg {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            z-index: 0;
+        }
+
+        /* left side e black fade */
+        .ob-hero-media::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(90deg,
+                    #050505 0%,
+                    rgba(5, 5, 5, 0.75) 10%,
+                    rgba(5, 5, 5, 0.25) 26%,
+                    rgba(5, 5, 5, 0) 42%);
+
+            z-index: 1;
+        }
+
+        /* picture116.png - marked jaigai */
+        .ob-hero-model {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+            max-width: none;
+
+            object-fit: contain;
+            object-position: var(--ob-model-pos);
+
+            z-index: 2;
+        }
+
+        /* left text */
+        .ob-hero-content {
+            position: relative;
+            z-index: 3;
+
+            width: 100%;
+            max-width: 100%;
+
+            padding: 60px 5.5% 112px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .ob-hero-content > * {
+            max-width: 46%;
+        }
+
+        .ob-hero-eyebrow {
+            color: var(--gold);
+
+            text-transform: uppercase;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 0.5px;
+
+            margin-bottom: 12px;
+        }
+
+        .ob-hero-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(46px, 4.9vw, 72px);
+            font-weight: 400;
+
+            line-height: 1.03;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            color: #fff;
+
+            margin-bottom: 30px;
+        }
+
+        .ob-hero-desc {
+            max-width: 500px;
+
+            color: #efefef;
+
+            font-size: 15px;
+            line-height: 1.7;
+
+            margin-bottom: 30px;
+        }
+
+        .ob-hero-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: fit-content;
+            min-width: 245px;
+
+            padding: 16px 28px;
+
+            border: 1px solid #d8b174;
+            border-radius: 6px;
+
+            background: linear-gradient(90deg,
+                    #8c6838,
+                    #c99b58,
+                    #e0b878);
+
+            color: #fff;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+        .ob-hero-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+
+        /* =========================================================
+           FLOATING FEATURES
+        ========================================================= */
+
+        .features-wrapper {
+            background: #101010;
+
+            padding: 0 5.5%;
+
+            position: relative;
+
+            /* panel er negative margin hero er upor uthbe, wrapper na */
+            display: flow-root;
+        }
+
+        .features-panel {
+            position: relative;
+            z-index: 5;
+
+            max-width: 1450px;
+
+            margin: -52px auto 0;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            background:
+                linear-gradient(180deg,
+                    #111,
+                    #0c0c0c);
+
+            border: 1px solid rgba(221, 183, 124, 0.55);
+            border-radius: 14px;
+
+            box-shadow:
+                0 -5px 16px rgba(255, 255, 255, 0.32),
+                0 15px 40px rgba(0, 0, 0, 0.55);
+
+            overflow: hidden;
+        }
+
+        .feature-item {
+            min-height: 205px;
+
+            padding: 42px 34px;
+
+            position: relative;
+        }
+
+        .feature-item:not(:last-child)::after {
+            content: "";
+
+            position: absolute;
+            top: 35px;
+            right: 0;
+            bottom: 35px;
+
+            width: 1px;
+
+            background: #333;
+        }
+
+        .feature-icon {
+            color: var(--gold-light);
+
+            font-size: 30px;
+
+            margin-bottom: 18px;
+        }
+
+        .feature-item h3 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            color: #fff;
+
+            font-size: 23px;
+            font-weight: 500;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #aaa;
+
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+
+        /* =========================================================
+           BLACK GAP
+        ========================================================= */
+
+        .black-gap {
+            width: 100%;
+            height: var(--section-gap);
+
+            background: #050505;
+        }
+
+        /* design e ei duita jaigai black gap nei (features -> products -> presence).
+           Gap chaile ei class ta HTML theke muche dao */
+        .black-gap--hide {
+            display: none;
+        }
+
+
+        /* =========================================================
+           PRODUCT SECTION
+        ========================================================= */
+
+        .products-section {
+            background: #101010;
+
+            padding: 95px 5.5% 95px;
+        }
+
+        .products-grid {
+            max-width: 1450px;
+
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 26px;
+        }
+
+        .product-card {
+            background: #060606;
+
+            border: 1px solid rgba(201, 155, 88, 0.32);
+
+            overflow: hidden;
+
+            transition: 0.35s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+
+            border-color: var(--gold);
+
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .product-image {
+            position: relative;
+            height: 370px;
+            overflow: hidden;
+            background: #111;
+            isolation: isolate;
+        }
+
+        .product-image .product-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+            transition: transform 0.55s ease;
+        }
+
+        .product-image .product-model {
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: auto;
+            height: 96%;
+            max-width: none;
+            object-fit: contain;
+            object-position: bottom center;
+            transform: translateX(-50%);
+            z-index: 2;
+            transition: transform 0.55s ease;
+        }
+
+        .product-card:hover .product-image .product-bg {
+            transform: scale(1.045);
+        }
+
+        .product-card:hover .product-image .product-model {
+            transform: translateX(-50%) scale(1.025);
+        }
+
+        .product-content {
+            min-height: 235px;
+
+            padding: 23px 22px;
+        }
+
+        .product-content h3 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 25px;
+            font-weight: 500;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+        .product-content p {
+            color: #aaa;
+
+            font-size: 13px;
+            line-height: 1.6;
+
+            min-height: 42px;
+
+            margin-bottom: 8px;
+        }
+
+        .price {
+            display: block;
+
+            color: var(--gold-light);
+
+            font-size: 21px;
+
+            margin: 10px 0 18px;
+        }
+
+        .arrow-btn {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+
+            background: transparent;
+            color: #fff;
+
+            transition: 0.3s ease;
+        }
+
+        .arrow-btn:hover {
+            background: var(--gold);
+            color: #000;
+
+            transform: translateX(4px);
+        }
+
+
+        /* =========================================================
+           PRESENCE / BOTTOM IMAGE SECTION
+        ========================================================= */
+
+        .presence-section {
+            background: #050505;
+
+            display: grid;
+            grid-template-columns: 52% 48%;
+
+            min-height: 450px;
+
+            overflow: hidden;
+        }
+
+        .presence-image {
+            min-height: 450px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .presence-image img {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .presence-image::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(90deg,
+                    transparent 60%,
+                    #050505 100%);
+        }
+
+        .presence-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding: 60px 10% 60px 5%;
+        }
+
+        .presence-label {
+            color: var(--gold);
+
+            font-size: 10px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+        .presence-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(37px, 4vw, 60px);
+            font-weight: 400;
+
+            line-height: 0.98;
+
+            text-transform: uppercase;
+
+            margin-bottom: 18px;
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+
+            width: 290px;
+
+            margin-bottom: 18px;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+
+            height: 1px;
+            flex: 1;
+
+            background: #76582e;
+        }
+
+        .gold-divider span {
+            width: 8px;
+            height: 8px;
+
+            margin: 0 10px;
+
+            border: 1px solid var(--gold);
+
+            transform: rotate(45deg);
+        }
+
+        .presence-content p {
+            max-width: 600px;
+
+            color: #aaa;
+
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-divider {
+            max-width: 1450px;
+
+            margin: 0 auto 48px;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-divider::before,
+        .footer-divider::after {
+            content: "";
+
+            flex: 1;
+            height: 1px;
+
+            background: #5b4428;
+        }
+
+        .footer-divider span {
+            color: var(--gold-light);
+
+            margin: 0 16px;
+
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+        .footer-links a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: #ddd;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+        .footer-links a i {
+            width: 16px;
+
+            color: var(--gold);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+            transform: translateX(4px);
+        }
+
+        .newsletter-text {
+            color: #ddd;
+
+            font-size: 13px;
+            line-height: 1.6;
+
+            margin-bottom: 23px;
+        }
+
+        .newsletter-text a {
+            text-decoration: underline;
+        }
+
+        .newsletter-form {
+            height: 54px;
+
+            display: flex;
+
+            border: 1px solid #8b6635;
+            border-radius: 6px;
+
+            overflow: hidden;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 0 18px;
+
+            border: none;
+            outline: none;
+
+            background: #090909;
+            color: #fff;
+
+            font-size: 13px;
+        }
+
+        .newsletter-form button {
+            width: 68px;
+
+            border: none;
+
+            background: #d8a760;
+            color: #fff;
+
+            font-size: 21px;
+
+            transition: 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #edc17f;
+            color: #000;
+        }
+
+
+        /* SOCIAL */
+
+        .social-area {
+            max-width: 1450px;
+
+            margin: 45px auto 0;
+
+            text-align: center;
+        }
+
+        .social-area h4 {
+            color: var(--gold-light);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 20px;
+            font-weight: 500;
+
+            margin-bottom: 16px;
+        }
+
+        .footer-bottom-center {
+            text-align: center;
+        }
+
+        .footer-bottom-right {
+            display: flex;
+            justify-content: flex-end;
+            gap: 24px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .ob-hero-media {
+                width: 62%;
+            }
+
+            .ob-hero-content > * {
+                max-width: 50%;
+            }
+
+            .features-panel {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-item:nth-child(2)::after {
+                display: none;
+            }
+
+            .feature-item:nth-child(1),
+            .feature-item:nth-child(2) {
+                border-bottom: 1px solid #333;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 800px) {
+
+            :root {
+                --section-gap: 40px;
+            }
+
+            .nav-left,
+            .nav-right {
+                width: auto;
+            }
+
+            .nav-center {
+                width: auto;
+
+                position: absolute;
+                left: 50%;
+
+                transform: translateX(-50%);
+            }
+
+            .nav-left {
+                gap: 16px;
+            }
+
+            .nav-item .nav-text {
+                display: none;
+            }
+
+            .nav-right {
+                gap: 17px;
+            }
+
+            .nav-logo img {
+                width: 46px;
+            }
+
+            /* hero: picture upore, text niche */
+            .ob-hero {
+                display: flex;
+                flex-direction: column-reverse;
+                align-items: stretch;
+
+                min-height: 0;
+            }
+
+            .ob-hero-media {
+                position: relative;
+
+                width: 100%;
+                height: 520px;
+
+                top: auto;
+                right: auto;
+                bottom: auto;
+            }
+
+            .ob-hero-media::after {
+                background:
+                    linear-gradient(0deg,
+                        #050505 0%,
+                        rgba(5, 5, 5, 0) 40%);
+            }
+
+            .ob-hero-content {
+                padding: 40px 25px 95px;
+            }
+
+            .ob-hero-content > * {
+                max-width: 100%;
+            }
+
+            .ob-hero-title {
+                font-size: 55px;
+            }
+
+            .features-wrapper {
+                padding: 0 20px;
+            }
+
+            .features-panel {
+                grid-template-columns: 1fr;
+
+                margin-top: -45px;
+            }
+
+            .feature-item {
+                min-height: auto;
+            }
+
+            .feature-item:not(:last-child)::after {
+                display: none;
+            }
+
+            .feature-item {
+                border-bottom: 1px solid #333;
+            }
+
+            .feature-item:last-child {
+                border-bottom: none;
+            }
+
+            .products-section {
+                padding: 55px 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+
+                gap: 15px;
+            }
+
+            .product-image {
+                height: 310px;
+            }
+
+            .product-content {
+                padding: 18px 15px;
+            }
+
+            .product-content h3 {
+                font-size: 21px;
+            }
+
+            .presence-section {
+                grid-template-columns: 1fr;
+            }
+
+            .presence-image {
+                min-height: 520px;
+            }
+
+            .presence-image::after {
+                background:
+                    linear-gradient(0deg,
+                        #050505 0%,
+                        transparent 35%);
+            }
+
+            .presence-content {
+                padding: 45px 25px 65px;
+            }
+
+            .footer-bottom-right {
+                justify-content: center;
+            }
+        }
+
+
+        @media (max-width: 520px) {
+
+            .ob-hero-media {
+                height: 430px;
+            }
+
+            .ob-hero-title {
+                font-size: 46px;
+            }
+
+            .ob-hero-desc {
+                font-size: 13px;
+            }
+
+            .ob-hero-btn {
+                min-width: 210px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 430px;
+            }
+
+            .presence-image {
+                min-height: 430px;
+            }
+
+            .presence-content h2 {
+                font-size: 39px;
+            }
+
+            .gold-divider {
+                width: 220px;
+            }
+        }
+        </style>
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+            <!-- ===== FEATURES BOX + PRODUCT CARDS : Figma er moto (inner shadow soho) ===== -->
+        <style>
+            @media (min-width: 1101px) {
+                /* box: hero er niche 48px dhuke thake, 2 pashe 5.5% faka */
+                .features-wrapper {
+                    padding: 0 5.55% !important;
+                }
+                .features-panel {
+                    max-width: 1450px !important;
+                    margin: -48px auto 0 !important;
+                    min-height: clamp(230px, 20.6vw, 300px) !important;
+                    /* Figma: 4 ta column er map alada (297 / 360 / 271 / 290) */
+                    grid-template-columns: minmax(0, 297fr) minmax(0, 360fr) minmax(0, 271fr) minmax(0, 290fr) !important;
+                    align-items: stretch !important;
+                    /* Figma: bhitore #111, border upore halka sonali-dhushor -> niche gaarho badami */
+                    background:
+                        linear-gradient(#111111, #111111) padding-box,
+                        linear-gradient(180deg, #9a9084 0%, #7a6e61 45%, #4b4033 100%) border-box !important;
+                    border: 1.5px solid transparent !important;
+                    border-radius: 16px !important;
+                    /* Figma er 2 ta Inner shadow hubohu:
+                       1) X 0, Y 10, Blur 24, #FFFFFF 50%
+                       2) X 0, Y -4, Blur 4,  #000000 25% */
+                    box-shadow:
+                        inset 0 10px 24px 0 rgba(255, 255, 255, 0.50),
+                        inset 0 -4px 4px 0 rgba(0, 0, 0, 0.25) !important;
+                    overflow: hidden !important;
+                }
+                .features-panel .feature-item {
+                    min-height: 0 !important;
+                    padding: clamp(40px, 4.4vw, 62px) 6px clamp(36px, 3.6vw, 50px) 0 !important;
+                    border-bottom: 0 !important;
+                }
+                /* Figma er moto protita column er bam faka */
+                .features-panel .feature-item:nth-child(1) { padding-left: 3.36vw !important; }
+                .features-panel .feature-item:nth-child(2) { padding-left: 2.85vw !important; }
+                .features-panel .feature-item:nth-child(3) { padding-left: 1.4vw !important; }
+                .features-panel .feature-item:nth-child(4) { padding-left: 1.68vw !important; }
+
+                /* majher dag: upore 38px, niche 40px faka */
+                .features-panel .feature-item:not(:last-child)::after {
+                    display: block !important;
+                    top: clamp(28px, 2.8vw, 38px) !important;
+                    bottom: clamp(28px, 2.9vw, 40px) !important;
+                    right: 0 !important;
+                    width: 1px !important;
+                    background: #3a3833 !important;
+                }
+                .features-panel .feature-icon {
+                    color: #d9aa62 !important;
+                    font-size: clamp(24px, 2.3vw, 32px) !important;
+                    line-height: 1 !important;
+                    margin: 0 0 clamp(14px, 1.3vw, 18px) !important;
+                }
+                .features-panel .feature-item h3 {
+                    margin: 0 0 clamp(8px, 0.9vw, 12px) !important;
+                    color: #ffffff !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: clamp(15px, 1.62vw, 22px) !important;
+                    font-weight: 400 !important;
+                    line-height: 1.2 !important;
+                    letter-spacing: 0.2px !important;
+                    text-transform: uppercase !important;
+                    white-space: nowrap !important;
+                }
+                .features-panel .feature-item p {
+                    margin: 0 !important;
+                    max-width: 270px !important;
+                    color: #b9b6b1 !important;
+                    font-size: clamp(12px, 1.24vw, 17px) !important;
+                    line-height: 1.53 !important;
+                }
+                /* Figma: 1st box er lekha 3 line e bhanga */
+                .features-panel .feature-item:nth-child(1) p {
+                    max-width: 15vw !important;
+                }
+            }
+
+            /* ---------- PRODUCT CARDS: Figma (1280 x 518, 4 ta card) er moto ---------- */
+            @media (min-width: 1101px) {
+                /* box theke card porjonto 95px (Figma) */
+                .products-section {
+                    padding: 95px 5.55% 95px !important;
+                }
+
+                /* box er soman chora, card er majhe 25px (1280 e) */
+                .products-grid {
+                    max-width: 1450px !important;
+                    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                    gap: 1.95% !important;
+                }
+
+                .product-card {
+                    display: flex !important;
+                    flex-direction: column !important;
+                    background: linear-gradient(180deg, #0d0d0d 0%, #070707 100%) !important;
+                    border: 1px solid #262626 !important;
+                    border-radius: 0 !important;
+                    box-shadow: none !important;
+                }
+
+                .product-card:hover {
+                    border-color: var(--gold) !important;
+                    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45) !important;
+                }
+
+                /* chobi: card er 302 x 280 map */
+                .product-image {
+                    height: auto !important;
+                    aspect-ratio: 302 / 280;
+                }
+
+                .product-content {
+                    min-height: 0 !important;
+                    flex: 1 1 auto;
+                    padding: 8% 8% 9% !important;
+                    background: transparent !important;
+                }
+
+                .product-content h3 {
+                    margin: 0 0 6px !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: clamp(17px, 1.65vw, 24px) !important;
+                    font-weight: 400 !important;
+                    line-height: 1.2 !important;
+                    color: #fff !important;
+                    white-space: nowrap;
+                }
+
+                .product-content p {
+                    min-height: 0 !important;
+                    margin: 0 !important;
+                    color: #b3b3b3 !important;
+                    font-size: clamp(13px, 1.2vw, 17px) !important;
+                    line-height: 1.6 !important;
+                }
+
+                .price {
+                    margin: clamp(8px, 0.9vw, 14px) 0 clamp(14px, 1.5vw, 22px) !important;
+                    color: #d9aa62 !important;
+                    font-size: clamp(18px, 1.75vw, 25px) !important;
+                    line-height: 1.2 !important;
+                }
+
+                .arrow-btn {
+                    width: 40px !important;
+                    height: 40px !important;
+                    border: 1px solid #d9b98a !important;
+                }
+            }
+        </style>
+        <!-- ===== PRESENCE GOLD DIVIDER : Figma er moto (line + majhe diamond) ===== -->
+        <style>
+            .presence-section .presence-content .gold-divider {
+                display: flex !important;
+                align-items: center !important;
+                width: clamp(200px, 18.5vw, 280px) !important;
+                height: 9px !important;
+                margin: 4px 0 20px !important;
+                color: transparent !important;
+            }
+            .presence-section .presence-content .gold-divider::before,
+            .presence-section .presence-content .gold-divider::after {
+                content: "" !important;
+                display: block !important;
+                flex: 1 1 auto !important;
+                height: 1px !important;
+            }
+            .presence-section .presence-content .gold-divider::before {
+                background: linear-gradient(90deg, rgba(201,155,88,0) 0%, rgba(201,155,88,.35) 35%, #9b7642 100%) !important;
+            }
+            .presence-section .presence-content .gold-divider::after {
+                background: linear-gradient(270deg, rgba(201,155,88,0) 0%, rgba(201,155,88,.35) 35%, #9b7642 100%) !important;
+            }
+            .presence-section .presence-content .gold-divider span,
+            .presence-section .presence-content .gold-divider span:last-child {
+                flex: 0 0 7px !important;
+                width: 7px !important;
+                height: 7px !important;
+                margin: 0 6px !important;
+                padding: 0 !important;
+                background: transparent !important;
+                border: 1px solid #c99b58 !important;
+                transform: rotate(45deg) !important;
+                box-sizing: border-box !important;
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== PRODUCT CARD: picture80 / picture81 = 1st card (picture79) er moto =====
+             model ektu choto, mathar upore + 2 pashe room dekha jay (matha kata jay na).
+             chobir kinara halka fade hoye pichoner picture78 er sathe mile jay, tai kono dag nei. -->
+        <style>
+            .product-image .product-model[src*="picture80"],
+            .product-image .product-model[src*="picture81"] {
+                left: 50%;
+                bottom: 0;
+                width: auto;
+                height: 90%;
+                max-width: none;
+                object-fit: contain;
+                object-position: bottom center;
+                transform: translateX(-50%);
+                -webkit-mask-image:
+                    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+                    linear-gradient(180deg, transparent 0%, #000 5%);
+                -webkit-mask-composite: source-in;
+                mask-image:
+                    linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%),
+                    linear-gradient(180deg, transparent 0%, #000 5%);
+                mask-composite: intersect;
+            }
+            .product-card:hover .product-image .product-model[src*="picture80"],
+            .product-card:hover .product-image .product-model[src*="picture81"] {
+                transform: translateX(-50%) scale(1.025);
+            }
+        </style>
+        <!-- ===== FOOTER ER UPORER PURA CHORA DHUSHOR DAG BAD (sonali ✦ line thakbe) ===== -->
+        <style>
+            html body footer.footer,
+            html body #footer {
+                border-top: 0 !important;
+                box-shadow: none !important;
+                outline: 0 !important;
+            }
+            html body footer.footer::before { border-top: 0 !important; }
+            /* footer er thik uporer kalo faka tar niche kono dag na thake */
+            html body .black-gap {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+        </style>
+        <!-- ===== PRODUCT CARDS: Figma er hubohu (chobi boro + lekha, dam chara) =====
+             HTML e kono change nei; sob kichu ekhane CSS diye -->
+        <style>
+            /* dam bad: faka price er jaygao lukano, tai lekhar nichei arrow button */
+            .products-grid .product-card .price { display: none !important; }
+
+            @media (min-width: 1101px) {
+                /* card: Figma er moto halka badami border, upor theke niche kalo */
+                .products-grid .product-card {
+                    container-type: inline-size;
+                    background: linear-gradient(180deg, #111111 0%, #050505 100%) !important;
+                    border: 1px solid rgba(201, 155, 88, 0.22) !important;
+                }
+
+                /* chobi: pichoner room halka andhokar, model boro (matha upore, komor porjonto) */
+                .products-grid .product-image .product-bg {
+                    filter: brightness(0.55);
+                }
+                .products-grid .product-image .product-model,
+                .products-grid .product-image .product-model[src*="picture80"],
+                .products-grid .product-image .product-model[src*="picture81"] {
+                    top: 3% !important;
+                    bottom: auto !important;
+                    height: 141% !important;
+                    width: auto !important;
+                    max-width: none !important;
+                    object-position: top center !important;
+                }
+
+                /* lekha: Figma er map (card er chora onujayi) */
+                .products-grid .product-content {
+                    padding: 9cqw 8cqw 8cqw !important;
+                    display: flex !important;
+                    flex-direction: column !important;
+                    align-items: flex-start !important;
+                }
+                .products-grid .product-content h3 {
+                    margin: 0 0 2.5cqw !important;
+                    font-size: 8cqw !important;
+                    line-height: 1.2 !important;
+                    letter-spacing: 0.2px !important;
+                }
+                .products-grid .product-content p {
+                    margin: 0 !important;
+                    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+                    font-size: 6.2cqw !important;
+                    line-height: 9cqw !important;
+                    color: #b5b5b5 !important;
+                }
+                .products-grid .price {
+                    margin: 4.5cqw 0 6cqw !important;
+                    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+                    font-size: 8.3cqw !important;
+                    font-weight: 400 !important;
+                    line-height: 1.2 !important;
+                    color: #d9aa62 !important;
+                }
+                .products-grid .arrow-btn {
+                    margin-top: 6cqw !important;
+                    width: 13cqw !important;
+                    height: 13cqw !important;
+                    font-size: 6cqw !important;
+                    border: 1px solid #d9b98a !important;
+                }
+            }
+        </style>
+        <!-- ===== PRODUCT CARD CHOBI: Figma er moto protita model er alada map =====
+             picture79 = 1st card, picture80 = 2nd + 4th, picture81 = 3rd -->
+        <style>
+            @media (min-width: 1101px) {
+                .products-grid .product-image .product-model[src*="picture79"] {
+                    top: -0.5% !important;
+                    height: 131% !important;
+                }
+                .products-grid .product-image .product-model[src*="picture80"] {
+                    top: -4% !important;
+                    height: 108% !important;
+                }
+                .products-grid .product-image .product-model[src*="picture81"] {
+                    top: -7% !important;
+                    height: 141% !important;
+                }
+            }
+        </style>
+    </head>
+    <body class="hero-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+     NAVBAR
+========================================================= -->
+        <!-- =========================================================
+     SIDE MENU
+========================================================= -->
+        <aside class="side-menu" id="sideMenu">
+            <div class="side-menu-top">
+                <img alt="RAAVE" src="assets/images/logo1.png" />
+                <button class="close-menu" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="side-menu-links">
+                <a href="home.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="#">Collections</a>
+                <a href="#">Private Advisory</a>
+                <a href="#">Private Access</a>
+                <a href="#">Journal</a>
+            </nav>
+        </aside>
+        <!-- =========================================================
+     HERO
+========================================================= -->
+        <section class="ob-hero">
+            <!-- RIGHT SIDE PICTURES -->
+            <div class="ob-hero-media">
+                <!-- background -->
+                <img alt="" class="ob-hero-bg" src="assets/images/picture115.png" />
+                <!-- MARKED AREA : picture116.png -->
+                <img alt="RAAVE Open Back Evening"
+                     class="ob-hero-model"
+                     src="assets/images/picture116.png" />
+            </div>
+            <!-- LEFT SIDE TEXT -->
+            <div class="ob-hero-content">
+                <div class="ob-hero-eyebrow">Private Access</div>
+                <h1 class="ob-hero-title">
+                    Open Back
+                    <br />
+                    Evening
+                </h1>
+                <p class="ob-hero-desc">
+                    Some Entrances Are Unforgettable. But The Exits What
+                    They Remember.
+                </p>
+                <!-- <a class="ob-hero-btn" href="#collection">Discover The Collection</a> -->
+            </div>
+        </section>
+        <!-- =========================================================
+     FEATURES PANEL
+========================================================= -->
+        <section class="features-wrapper">
+            <div class="features-panel">
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                    <h3>Crafted For Impact</h3>
+                    <p>
+                        Exclusively curated for women who understand
+                        presence and power.
+                    </p>
+                </article>
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3>Crafted With Intention</h3>
+                    <p>
+                        Each piece is designed to evoke emotion,
+                        confidence and lasting impact.
+                    </p>
+                </article>
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3>Private By Design</h3>
+                    <p>
+                        Access is limited.
+                        <br />
+                        Privacy is protected.
+                        <br />
+                        Experience is personal.
+                    </p>
+                </article>
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Presence Is Power</h3>
+                    <p>
+                        Access is limited.
+                        <br />
+                        Privacy is protected.
+                        <br />
+                        Experience is personal.
+                    </p>
+                </article>
+            </div>
+        </section>
+        <!-- BLACK GAP (design e nei, tai hide kora) -->
+        <div class="black-gap black-gap--hide"></div>
+        <!-- =========================================================
+     PRODUCTS
+========================================================= -->
+        <section class="products-section" id="collection">
+            <div class="products-grid">
+                <!-- PRODUCT 01 -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img alt="" class="product-bg" src="assets/images/picture78.png" />
+                        <img alt="Midnight Hour"
+                             class="product-model"
+                             src="assets/images/picture79.png" />
+                    </div>
+                    <div class="product-content">
+                        <h3>Midnight Hour</h3>
+                        <p>
+                            Satin Open Back
+                            <br />
+                            Dress
+                        </p>
+                        <span class="price"></span>
+                        <!-- Click -> raave_website6.html -->
+                        <a class="arrow-btn" href="raave_website6.html">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                <!-- PRODUCT 02 -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img alt="" class="product-bg" src="assets/images/picture78.png" />
+                        <img alt="Shadow Silhouette"
+                             class="product-model"
+                             src="assets/images/picture80.png" />
+                    </div>
+                    <div class="product-content">
+                        <h3>Shadow Silhouette</h3>
+                        <p>
+                            Draped Open Back
+                            <br />
+                            Dress
+                        </p>
+                        <span class="price"></span>
+                        <!-- Click -> raave_website6.html -->
+                        <a class="arrow-btn" href="raave_website6.html">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                <!-- PRODUCT 03 -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img alt="" class="product-bg" src="assets/images/picture78.png" />
+                        <img alt="Velvet Whisper"
+                             class="product-model"
+                             src="assets/images/picture81.png" />
+                    </div>
+                    <div class="product-content">
+                        <h3>Velvet Whisper</h3>
+                        <p>
+                            Velvet Open Back
+                            <br />
+                            Gown
+                        </p>
+                        <span class="price"></span>
+                        <!-- Click -> raave_website6.html -->
+                        <a class="arrow-btn" href="raave_website6.html">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+                <!-- PRODUCT 04 -->
+                <article class="product-card">
+                    <div class="product-image">
+                        <img alt="" class="product-bg" src="assets/images/picture78.png" />
+                        <img alt="Noir Reveal"
+                             class="product-model"
+                             src="assets/images/picture80.png" />
+                    </div>
+                    <div class="product-content">
+                        <h3>Noir Reveal</h3>
+                        <p>
+                            Tie-Back Evening
+                            <br />
+                            Dress
+                        </p>
+                        <span class="price"></span>
+                        <!-- Click -> raave_website6.html -->
+                        <a class="arrow-btn" href="raave_website6.html">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- BLACK GAP (design e nei, tai hide kora) -->
+        <div class="black-gap black-gap--hide"></div>
+        <!-- =========================================================
+     MORE THAN A DRESS
+========================================================= -->
+        <section class="presence-section">
+            <!-- LEFT IMAGE -->
+            <div class="presence-image">
+                <!-- <img
+            src="assets/images/open-back-presence.jpg"
+            alt="RAAVE Presence"> -->
+                <img alt="RAAVE Presence" src="assets/images/picture82.png" />
+            </div>
+            <!-- RIGHT CONTENT -->
+            <div class="presence-content">
+                <div class="presence-label">This Is More Than Access</div>
+                <h2>
+                    More Than A Dress.
+                    It's A Presence.
+                </h2>
+                <div class="gold-divider">
+                    <span></span>
+                </div>
+                <p>
+                    Our Open Back Silhouettes Are Made For The Woman
+                    Who Commands The Room Without Trying.
+                </p>
+            </div>
+        </section>
+        <!-- BLACK GAP BEFORE FOOTER -->
+        <div class="black-gap"></div>
+        <!-- =========================================================
+     FOOTER
+========================================================= -->
+        <!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+        <script>
+
+        /* =====================================================
+           SIDE MENU
+        ===================================================== */
+
+        const openMenu = document.getElementById("openMenu");
+        const closeMenu = document.getElementById("closeMenu");
+        const sideMenu = document.getElementById("sideMenu");
+        const menuOverlay = document.getElementById("menuOverlay");
+
+
+        function showMenu() {
+
+            sideMenu?.classList.add("active");
+            menuOverlay.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function hideMenu() {
+
+            sideMenu?.classList.remove("active");
+            menuOverlay.classList.remove("active");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        openMenu?.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            showMenu();
+
+        });
+
+
+        closeMenu?.addEventListener("click", hideMenu);
+
+
+        menuOverlay?.addEventListener("click", hideMenu);
+
+
+        document.addEventListener("keydown", function (e) {
+
+            if (e.key === "Escape") {
+
+                hideMenu();
+
+            }
+
+        });
+
+
+
+        /* =====================================================
+           HERO: header fixed hole hero ke niche namano
+           (header sticky/static hole kichu kore na)
+        ===================================================== */
+
+        (function () {
+
+            const header = document.querySelector(".raave-header");
+            const hero = document.querySelector(".ob-hero");
+
+            if (!header || !hero) {
+                return;
+            }
+
+            function adjustHero() {
+
+                const pos = window.getComputedStyle(header).position;
+
+                if (pos === "fixed" || pos === "absolute") {
+                    hero.style.marginTop = header.offsetHeight + "px";
+                } else {
+                    hero.style.marginTop = "0px";
+                }
+
+            }
+
+            adjustHero();
+
+            window.addEventListener("resize", adjustHero);
+            window.addEventListener("load", adjustHero);
+
+        })();
+
+
+
+        /* =====================================================
+           SMOOTH COLLECTION BUTTON
+        ===================================================== */
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+            link.addEventListener("click", function (e) {
+
+                const href = this.getAttribute("href");
+
+                if (!href || href === "#") {
+                    return;
+                }
+
+                const target = document.querySelector(href);
+
+                if (target) {
+
+                    e.preventDefault();
+
+                    const navbarHeight =
+                        document.querySelector(".raave-header").offsetHeight;
+
+                    const targetPosition =
+                        target.getBoundingClientRect().top +
+                        window.pageYOffset -
+                        navbarHeight;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: "smooth"
+                    });
+
+                }
+
+            });
+
+        });
+
+
+
+        /* =====================================================
+           NEWSLETTER
+        ===================================================== */
+
+        const newsletterForm =
+            document.getElementById("newsletterForm");
+
+        newsletterForm?.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const email =
+                document.getElementById("newsletterEmail").value.trim();
+
+            if (email === "") {
+
+                alert("Please enter your email address.");
+
+                return;
+
+            }
+
+            alert(
+                "Thank you for joining RAAVE."
+            );
+
+            newsletterForm.reset();
+
+        });
+
+
+
+        /* =====================================================
+           PRODUCT CARD ARROW
+        ===================================================== */
+
+        document.querySelectorAll(".arrow-btn").forEach(function (button) {
+
+            button.addEventListener("click", function (e) {
+
+                e.preventDefault();
+
+            });
+
+        });
+
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+        <script>
+            /* PRODUCT CARD ER 4 TA GOL TIR chaple raave_website6.html e jabe.
+               Upore "PRODUCT CARD ARROW" script click atkiye dito (preventDefault),
+               tai eta age dhore link e pathay. Onno kothao click e page bodlabe na. */
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest ? e.target.closest(".product-card .arrow-btn") : null;
+                if (!a) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                window.location.href = a.getAttribute("href");
+            }, true);
+        </script>
+        <script>
+            /* BROWSER ER BACK (<-) BUTTON: ei page theke back chaple raave_website4.html e jabe.
+               Page khulle history te ekta "base" ar ekta "trap" ghor rakha hoy.
+               Back chaple base e ashe, tokhon raave_website4.html e pathano hoy.
+               */
+            (function () {
+                var BACK_URL = "raave_website4.html";
+                if (!window.history || !history.pushState) return;
+                var armed = false;
+                function arm() {
+                    if (armed) return;
+                    armed = true;
+                    try {
+                        history.replaceState({ raaveBase: 1 }, "", location.href);
+                        history.pushState({ raaveTrap: 1 }, "", location.href);
+                    } catch (e) {}
+                }
+                arm();
+                /* Chrome user er click chara deya history ghor back e skip kore,
+                   tai prothom click / key te arekbar trap ghor deya hoy */
+                function armOnUser() {
+                    try { history.pushState({ raaveTrap: 1 }, "", location.href); } catch (e) {}
+                    window.removeEventListener("pointerdown", armOnUser, true);
+                    window.removeEventListener("keydown", armOnUser, true);
+                }
+                window.addEventListener("pointerdown", armOnUser, true);
+                window.addEventListener("keydown", armOnUser, true);
+                window.addEventListener("popstate", function (e) {
+                    if (e.state && e.state.raaveBase) {
+                        location.replace(BACK_URL);
+                    } else if (e.state && e.state.raaveTrap) {
+                        history.back();   /* aro ekta trap ghor thakle base e chole jay */
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>

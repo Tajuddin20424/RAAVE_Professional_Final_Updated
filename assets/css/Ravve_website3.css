@@ -1,0 +1,298 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    background: #202020;
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+}
+
+
+/* =========================================
+   OUTER PAGE
+========================================= */
+
+.welcome-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 0 84px;
+
+    background: #202020;
+}
+
+
+/* =========================================
+   BLACK AREA
+========================================= */
+
+.welcome-box {
+    width: 100%;
+    min-height: 100vh;
+
+    background: #080808;
+
+    display: flex;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.welcome-content {
+    width: 100%;
+    max-width: 1050px;
+
+    padding: 70px 25px 50px;
+
+    text-align: center;
+}
+
+
+/* =========================================
+   SMILE
+========================================= */
+
+.welcome-smile {
+    margin-bottom: 30px;
+
+    font-size: 88px;
+    line-height: 1;
+}
+
+
+/* =========================================
+   WELCOME
+========================================= */
+
+.welcome-title {
+    margin: 0 0 25px;
+
+    color: #f2f2f2;
+
+    font-size: 20px;
+    line-height: 1.3;
+
+    font-weight: 400;
+}
+
+
+/* =========================================
+   RED TITLE
+========================================= */
+
+.thank-title {
+    margin: 0 0 25px;
+
+    color: #ff313c;
+
+    font-size: 20px;
+    line-height: 1.3;
+
+    font-weight: 700;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.description {
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    color: #f0f0f0;
+
+    font-size: 19px;
+    line-height: 1.3;
+
+    font-weight: 400;
+}
+
+
+/* SECOND TEXT */
+
+.second-description {
+    margin-top: 24px;
+}
+
+
+/* =========================================
+   RAAVE LOGO
+========================================= */
+
+.welcome-logo {
+    margin-top: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.welcome-logo img {
+    display: block;
+
+    width: 185px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .welcome-page {
+        padding: 0 35px;
+    }
+
+
+    .welcome-content {
+        padding-top: 65px;
+    }
+
+
+    .description {
+        max-width: 800px;
+
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .welcome-page {
+        padding: 0;
+    }
+
+
+    .welcome-content {
+        padding:
+            60px
+            22px
+            40px;
+    }
+
+
+    .welcome-smile {
+        margin-bottom: 25px;
+
+        font-size: 75px;
+    }
+
+
+    .welcome-title {
+        margin-bottom: 22px;
+
+        font-size: 18px;
+    }
+
+
+    .thank-title {
+        margin-bottom: 22px;
+
+        font-size: 18px;
+    }
+
+
+    .description {
+        font-size: 16px;
+
+        line-height: 1.45;
+    }
+
+
+    .second-description {
+        margin-top: 22px;
+    }
+
+
+    .welcome-logo {
+        margin-top: 40px;
+    }
+
+
+    .welcome-logo img {
+        width: 165px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .welcome-content {
+        padding:
+            50px
+            18px
+            35px;
+    }
+
+
+    .welcome-smile {
+        font-size: 65px;
+    }
+
+
+    .welcome-title {
+        font-size: 17px;
+    }
+
+
+    .thank-title {
+        font-size: 17px;
+    }
+
+
+    .description {
+        font-size: 15px;
+
+        line-height: 1.5;
+    }
+
+
+    .welcome-logo {
+        margin-top: 35px;
+    }
+
+
+    .welcome-logo img {
+        width: 145px;
+    }
+
+}

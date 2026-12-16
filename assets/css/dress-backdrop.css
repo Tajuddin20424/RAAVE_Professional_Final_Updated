@@ -1,0 +1,18 @@
+/* =========================================
+   DRESS BACKDROP (picture_1_39)
+   Transparent dress PNG-r pichone studio background
+========================================= */
+
+.dress-bg {
+    background-color: #0d0d0d !important;
+    background-image: url("../images/picture_1_39_clean.png") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+.dress-bg img {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}

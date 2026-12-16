@@ -1,0 +1,509 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    background: #202020;
+
+    color: #ffffff;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+}
+
+
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.authority-page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding:
+        0
+        5px
+        20px;
+
+    background: #202020;
+}
+
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.page-title {
+    width: 225px;
+
+    margin:
+        0
+        auto
+        7px;
+
+    color: #696969;
+
+    font-size: 13px;
+
+    line-height: 1.1;
+
+    font-weight: 500;
+}
+
+
+/* =========================================
+   BLACK PANEL
+========================================= */
+
+.authority-panel {
+    width: 225px;
+
+    min-height: 416px;
+
+    margin: 0 auto;
+
+    padding:
+        16px
+        12px
+        20px;
+
+    background: #090909;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand-name {
+    margin:
+        0
+        0
+        9px;
+
+    text-align: center;
+
+    color: #f1f1f1;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: 7px;
+
+    line-height: 1;
+
+    font-weight: 400;
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+.search-box {
+    width: 163px;
+    height: 9px;
+
+    margin:
+        0
+        auto
+        16px;
+
+    padding:
+        0
+        5px;
+
+    display: flex;
+
+    align-items: center;
+
+    border:
+        1px solid
+        #686868;
+
+    border-radius: 10px;
+
+    background: #090909;
+}
+
+
+.search-box i {
+    margin-right: 3px;
+
+    color: #a0a0a0;
+
+    font-size: 3px;
+}
+
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: #dddddd;
+
+    font-size: 3px;
+}
+
+
+.search-box input::placeholder {
+    color: #7c7c7c;
+}
+
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.product-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    column-gap: 4px;
+
+    row-gap: 9px;
+}
+
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-card {
+    min-width: 0;
+
+    text-align: center;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* =========================================
+   PRODUCT IMAGE + COMMON BACKGROUND FRAME
+========================================= */
+
+.product-image {
+    position: relative;
+
+    width: 100%;
+    height: 102px;
+
+    overflow: hidden;
+
+    /* picture_1_39 background */
+    background-image: url("../images/picture_1_39_clean.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* PRODUCT DRESS IMAGE */
+
+.product-image img {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    /*
+       dress image transparent PNG হলে
+       picture_1_39 পিছনে দেখা যাবে
+    */
+    background: transparent;
+
+    transition: transform 0.4s ease;
+}
+
+
+/* =========================================
+   HEART
+========================================= */
+
+.wishlist-btn {
+    position: absolute;
+
+    top: 3px;
+    right: 3px;
+
+    z-index: 5;
+
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 4px;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   IMAGE HOVER
+========================================= */
+
+.product-card:hover .product-image img {
+    transform: scale(1.035);
+}
+
+/* =========================================
+   WISHLIST HEART
+========================================= */
+
+.wishlist-btn {
+    position: absolute;
+
+    top: 3px;
+    right: 3px;
+
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: #e7e7e7;
+
+    font-size: 4px;
+
+    cursor: pointer;
+
+    z-index: 3;
+}
+
+
+.wishlist-btn:hover {
+    color: #c69a5b;
+}
+
+
+.wishlist-btn.active {
+    color: #c69a5b;
+}
+
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
+
+.product-name {
+    width: 100%;
+
+    margin-top: 4px;
+
+    padding:
+        0
+        1px;
+
+    color: #d8d8d8;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: 4px;
+
+    line-height: 1.25;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   NO RESULT
+========================================= */
+
+.no-result {
+    display: none;
+
+    margin-top: 30px;
+
+    color: #8f8f8f;
+
+    text-align: center;
+
+    font-size: 7px;
+}
+
+
+/* =========================================
+   MOBILE SAFETY
+========================================= */
+
+@media (max-width: 240px) {
+
+    .page-title,
+    .authority-panel {
+        width: calc(100vw - 10px);
+    }
+
+
+    .search-box {
+        width: 80%;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE SIZE FIX
+   (page was built at 225px Figma-frame size)
+========================================= */
+
+.page-title {
+    width: min(1100px, 100%);
+    font-size: 14px;
+}
+
+.authority-panel {
+    width: min(1100px, 100%);
+    min-height: auto;
+    padding: 48px 32px 56px;
+}
+
+.brand-name {
+    margin-bottom: 24px;
+    font-size: 34px;
+}
+
+.search-box {
+    width: min(560px, 100%);
+    height: 44px;
+    margin: 0 auto 40px;
+    padding: 0 18px;
+    border-radius: 24px;
+}
+
+.search-box i {
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.search-box input {
+    font-size: 15px;
+}
+
+.product-grid {
+    column-gap: 24px;
+    row-gap: 36px;
+}
+
+.product-image {
+    height: auto;
+    aspect-ratio: 3 / 4;
+}
+
+.wishlist-btn {
+    top: 10px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+}
+
+.product-name {
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+.no-result {
+    font-size: 16px;
+}
+
+@media (max-width: 640px) {
+
+    .authority-panel {
+        padding: 28px 12px 36px;
+    }
+
+    .brand-name {
+        font-size: 26px;
+    }
+
+    .search-box {
+        height: 38px;
+        margin-bottom: 26px;
+    }
+
+    .product-grid {
+        column-gap: 8px;
+        row-gap: 20px;
+    }
+
+    .product-name {
+        font-size: 11px;
+    }
+
+    .wishlist-btn {
+        top: 6px;
+        right: 6px;
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+    }
+}
+
+.authority-page {
+    padding-top: 14px;
+}

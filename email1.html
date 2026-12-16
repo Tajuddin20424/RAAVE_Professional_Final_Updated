@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Your Account | RAAVE</title>
+    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===============================
+           GLOBAL
+        =============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            background: #fff;
+            color: #171717;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        /* ===============================
+           REGISTRATION PAGE
+        =============================== */
+
+        .register-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 100px 35px 0;
+        }
+
+        .register-title {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 28px;
+        }
+
+        /* GOOGLE BUTTON */
+
+        .google-btn {
+            width: 100%;
+            min-height: 60px;
+            border: 1px solid #d9dce1;
+            border-radius: 40px;
+            background: #fff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .google-btn svg {
+            width: 27px;
+            height: 27px;
+        }
+
+        .register-description {
+            margin-top: 27px;
+            font-size: 18px;
+            color: #666;
+        }
+
+        .login-text {
+            margin-top: 14px;
+            font-size: 17px;
+            color: #666;
+        }
+
+        .login-text a {
+            color: #222;
+            text-underline-offset: 3px;
+        }
+
+        .required-text {
+            margin: 17px 0 27px;
+            font-size: 16px;
+        }
+
+        /* ===============================
+           FORM GRID
+        =============================== */
+
+        .register-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.17fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        .form-group {
+            margin-bottom: 27px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+
+            border: 1px solid #ccc;
+            border-radius: 9px;
+
+            background: white;
+            color: #222;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: #a1a1a1;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #aa8658;
+            box-shadow: 0 0 0 2px rgba(170, 134, 88, .12);
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        /* PASSWORD */
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 55px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            border: none;
+            background: transparent;
+            color: #666;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* PHONE */
+
+        .phone-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* CHECKBOX */
+
+        .subscribe-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .subscribe-box input {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: #9b794c;
+        }
+
+        .subscribe-box label {
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* CONTINUE BUTTON */
+
+        .continue-btn {
+            width: 100%;
+            height: 58px;
+
+            border-radius: 35px;
+            border: 1px solid #bba17e;
+
+            background: linear-gradient(
+                105deg,
+                #645036,
+                #a68151 55%,
+                #c7a16d
+            );
+
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+
+            box-shadow: inset 0 3px 4px rgba(255,255,255,.3);
+            transition: .3s ease;
+        }
+
+        .continue-btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .activation-text {
+            color: #777;
+            font-size: 13px;
+            margin-top: 18px;
+        }
+
+        .form-message {
+            font-size: 13px;
+            margin-top: 12px;
+            color: #a42d2d;
+            min-height: 20px;
+        }
+
+        /* ===============================
+           FOOTER - SCREENSHOT STYLE
+        =============================== */
+
+        .register-footer {
+            max-width: 850px;
+            margin: 45px auto 0;
+            padding: 0 35px 100px;
+        }
+
+        .footer-logo {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .footer-accordion {
+            border-top: 1px solid #e1e1e1;
+        }
+
+        .footer-accordion:last-of-type {
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        .accordion-btn {
+            width: 100%;
+            padding: 14px 0;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border: none;
+            background: transparent;
+            cursor: pointer;
+
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .accordion-icon {
+            font-size: 23px;
+            font-weight: 300;
+        }
+
+        .accordion-content {
+            display: none;
+            padding-bottom: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .accordion-content a {
+            display: inline-block;
+            margin-right: 16px;
+            margin-bottom: 8px;
+        }
+
+        .footer-accordion.active .accordion-content {
+            display: block;
+        }
+
+        .footer-bottom {
+            margin-top: 65px;
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .footer-bottom a {
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        /* ===============================
+           RESPONSIVE
+        =============================== */
+
+        @media (max-width: 768px) {
+
+            .register-container {
+                padding: 55px 25px 0;
+            }
+
+            .register-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .register-description {
+                font-size: 16px;
+            }
+
+            .login-text {
+                font-size: 15px;
+            }
+
+            .register-footer {
+                padding: 0 25px 70px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .register-container {
+                padding: 35px 18px 0;
+            }
+
+            .register-title {
+                font-size: 22px;
+            }
+
+            .google-btn {
+                font-size: 15px;
+            }
+
+            .phone-row {
+                grid-template-columns: 1fr;
+            }
+
+            .register-footer {
+                padding: 0 18px 55px;
+            }
+
+            .footer-bottom {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+
+    <!-- ===== DARK THEME: onno page er moto kalo + sada + sonali ===== -->
+    <style>
+        /* =========================================================
+           DARK THEME (onno page er moto: kalo + sada + sonali)
+           Shudhu ei page er jonno (email1.html).
+           Upore'r sada design er upor kaj kore, sei code bodlano hoyni.
+           Rong:
+             background  #080808   (onno sob page)
+             card / ghor #0d0b09
+             sonali      #c89a5d   (hover #ddb477)
+             sada lekha  #ffffff / #f3efe9
+             halka lekha #c4bfba
+             border      rgba(200,154,93, 0.22 - 0.45)
+        ========================================================= */
+        body.raave-dark {
+            background: #080808;
+            color: #f3efe9;
+            /* checkbox, dropdown list browser nijei kalo theme e ankbe */
+            color-scheme: dark;
+        }
+
+        /* title */
+        .raave-dark .register-title {
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+        }
+
+        /* Google button: kalo, halka sonali border */
+        .raave-dark .google-btn {
+            background: #0d0b09;
+            border-color: rgba(200, 154, 93, 0.45);
+            color: #f3efe9;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .raave-dark .google-btn:hover {
+            border-color: #c89a5d;
+            background: #15120e;
+        }
+
+        /* lekha */
+        .raave-dark .register-description,
+        .raave-dark .login-text {
+            color: #c4bfba;
+        }
+        .raave-dark .login-text a {
+            color: #c89a5d;
+        }
+        .raave-dark .login-text a:hover {
+            color: #ddb477;
+        }
+        .raave-dark .required-text {
+            color: #c4bfba;
+        }
+
+        /* label */
+        .raave-dark .form-group label {
+            color: #f3efe9;
+        }
+
+        /* input + select */
+        .raave-dark .form-group input,
+        .raave-dark .form-group select {
+            background: #0d0b09;
+            color: #ffffff;
+            border-color: rgba(200, 154, 93, 0.45);
+        }
+        .raave-dark .form-group input::placeholder {
+            color: #8f8a84;
+        }
+        .raave-dark .form-group input:focus,
+        .raave-dark .form-group select:focus {
+            border-color: #c89a5d;
+            box-shadow: 0 0 0 2px rgba(200, 154, 93, 0.18);
+        }
+        .raave-dark .form-group select option {
+            background: #0d0b09;
+            color: #ffffff;
+        }
+
+        /* Chrome autofill e sada background na ashe */
+        .raave-dark .form-group input:-webkit-autofill,
+        .raave-dark .form-group input:-webkit-autofill:hover,
+        .raave-dark .form-group input:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff;
+            -webkit-box-shadow: 0 0 0 1000px #0d0b09 inset;
+            caret-color: #ffffff;
+        }
+
+        /* password dekhano button */
+        .raave-dark .toggle-password {
+            color: #c89a5d;
+        }
+
+        /* checkbox */
+        .raave-dark .subscribe-box input {
+            accent-color: #c89a5d;
+        }
+        .raave-dark .subscribe-box label,
+        .raave-dark .activation-text {
+            color: #c4bfba;
+        }
+
+        /* Continue button (sonali) - aager motoi, sudhu border sonali */
+        .raave-dark .continue-btn {
+            border-color: #c89a5d;
+        }
+
+        /* message (JS diye rong dewa hoy: error #e8836f, success #c89a5d) */
+        .raave-dark .form-message {
+            color: #e8836f;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .raave-dark .footer-logo {
+            color: #c89a5d;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            letter-spacing: 1px;
+        }
+        .raave-dark .footer-accordion,
+        .raave-dark .footer-accordion:last-of-type {
+            border-color: rgba(200, 154, 93, 0.22);
+        }
+        .raave-dark .accordion-btn {
+            color: #f3efe9;
+        }
+        .raave-dark .accordion-btn:hover {
+            color: #ddb477;
+        }
+        .raave-dark .accordion-icon {
+            color: #c89a5d;
+        }
+        .raave-dark .accordion-content {
+            color: #c4bfba;
+        }
+        .raave-dark .accordion-content a:hover,
+        .raave-dark .footer-bottom a:hover {
+            color: #ddb477;
+        }
+        .raave-dark .footer-bottom a {
+            color: #c4bfba;
+        }
+    </style>
+</head>
+
+<body class="raave-dark">
+
+    <!-- ===============================
+         REGISTRATION SECTION
+    =============================== -->
+
+    <main class="register-container">
+
+        <h1 class="register-title">
+            Create Your Account
+        </h1>
+
+        <!-- GOOGLE SIGN IN -->
+
+        <button class="google-btn" type="button" id="googleBtn">
+
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.28 5.48-4.81 7.18l7.73 6C44.37 38.03 46.98 31.88 46.98 24.55z"/>
+                <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.9 23.9 0 0 0 0 24c0 3.87.93 7.51 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.89-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+
+            Sign In with Google
+
+        </button>
+
+        <p class="register-description">
+            Create an account to have access to a personalized experience.
+        </p>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="login.html">Log in here.</a>
+        </p>
+
+        <p class="required-text">
+            Required fields*
+        </p>
+
+        <!-- FORM -->
+
+        <form id="registerForm">
+
+            <div class="register-grid">
+
+                <!-- LEFT COLUMN -->
+
+                <div class="left-column">
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="yourname@domain.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmEmail">Confirm Email *</label>
+                        <input
+                            type="email"
+                            id="confirmEmail"
+                            placeholder="Confirm your email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+
+                        <div class="password-box">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Create password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+
+                <div class="right-column">
+
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+
+                        <select id="title" required>
+                            <option value="">Select your title</option>
+                            <option value="Mr">Mr.</option>
+                            <option value="Mrs">Mrs.</option>
+                            <option value="Ms">Ms.</option>
+                            <option value="Dr">Dr.</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="First Name"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="Last Name"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country *</label>
+
+                        <select id="country" required>
+                            <option value="">Please select your country</option>
+                            <option value="BD">Bangladesh</option>
+                            <option value="IN">India</option>
+                            <option value="US">United States</option>
+                            <option value="GB">United Kingdom</option>
+                            <option value="AE">United Arab Emirates</option>
+                            <option value="CA">Canada</option>
+                            <option value="AU">Australia</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <div class="phone-row">
+
+                            <select id="dialCode" aria-label="Country calling code">
+                                <option value="+1">+1</option>
+                                <option value="+880">+880</option>
+                                <option value="+91">+91</option>
+                                <option value="+44">+44</option>
+                                <option value="+971">+971</option>
+                                <option value="+61">+61</option>
+                            </select>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                placeholder="000-000-0000"
+                                autocomplete="tel-national"
+                            >
+
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="dob">Date of Birth</label>
+
+                        <input
+                            type="text"
+                            id="dob"
+                            placeholder="DD/MM/YYYY"
+                            inputmode="numeric"
+                            maxlength="10"
+                        >
+
+                    </div>
+
+                    <!-- SUBSCRIBE -->
+
+                    <div class="subscribe-box">
+
+                        <input type="checkbox" id="subscribe">
+
+                        <label for="subscribe">
+                            Subscribe to receive Raave emails.
+                            By subscribing, you agree to our Privacy Policy.
+                        </label>
+
+                    </div>
+
+                    <!-- CONTINUE -->
+
+                    <button class="continue-btn" type="submit">
+                        Continue
+                    </button>
+
+                    <p class="activation-text">
+                        You will receive an activation code by email
+                        to validate your account creation.
+                    </p>
+
+                    <p class="form-message" id="formMessage" role="status"></p>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- ===============================
+         FOOTER
+    =============================== -->
+
+    <footer class="register-footer">
+
+        <h2 class="footer-logo">Raave.life</h2>
+
+        <div class="footer-accordion">
+
+            <button class="accordion-btn" type="button" aria-expanded="false">
+                Help
+                <span class="accordion-icon">+</span>
+            </button>
+
+            <div class="accordion-content">
+                <a href="mailto:info@raave.life">Email Us</a>
+                <a href="faq.html">FAQs</a>
+                <a href="productcare.html">Product Care</a>
+            </div>
+
+        </div>
+
+        <div class="footer-accordion">
+
+            <button class="accordion-btn" type="button" aria-expanded="false">
+                Service
+                <span class="accordion-icon">+</span>
+            </button>
+
+            <div class="accordion-content">
+                <a href="services.html">Services</a>
+                <a href="clientcare.html">Client Care</a>
+            </div>
+
+        </div>
+
+        <div class="footer-accordion">
+
+            <button class="accordion-btn" type="button" aria-expanded="false">
+                About Raave
+                <span class="accordion-icon">+</span>
+            </button>
+
+            <div class="accordion-content">
+                <a href="aboutus.html">Our Story</a>
+                <a href="home.html">Home</a>
+            </div>
+
+        </div>
+
+        <div class="footer-accordion">
+
+            <button class="accordion-btn" type="button" aria-expanded="false">
+                Email Sign-up
+                <span class="accordion-icon">+</span>
+            </button>
+
+            <div class="accordion-content">
+                <a href="home.html">Visit Raave</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <a href="privacy.html">Legal &amp; privacy</a>
+
+            <a href="cookies.html">Cookies</a>
+
+        </div>
+
+    </footer>
+
+    <!-- ===============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script>
+
+        // PASSWORD SHOW / HIDE
+
+        const togglePassword =
+            document.getElementById("togglePassword");
+
+        const password =
+            document.getElementById("password");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                togglePassword.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                password.type = "password";
+                togglePassword.setAttribute("aria-label", "Show password");
+
+            }
+
+        });
+
+
+        // FOOTER ACCORDION
+
+        document.querySelectorAll(".accordion-btn")
+            .forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    const parent = button.parentElement;
+
+                    parent.classList.toggle("active");
+
+                    const isOpen =
+                        parent.classList.contains("active");
+
+                    button.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                    button.querySelector(".accordion-icon")
+                        .textContent = isOpen ? "−" : "+";
+
+                });
+
+            });
+
+
+        // COUNTRY CALLING CODE
+
+        document.getElementById("country")
+            .addEventListener("change", function () {
+
+                const codes = {
+                    BD: "+880",
+                    IN: "+91",
+                    US: "+1",
+                    GB: "+44",
+                    AE: "+971",
+                    CA: "+1",
+                    AU: "+61"
+                };
+
+                if (codes[this.value]) {
+
+                    document.getElementById("dialCode").value =
+                        codes[this.value];
+
+                }
+
+            });
+
+
+        // FORM VALIDATION
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById("formMessage");
+
+                const email =
+                    document.getElementById("email").value.trim();
+
+                const confirmEmail =
+                    document.getElementById("confirmEmail").value.trim();
+
+                const passwordValue =
+                    document.getElementById("password").value;
+
+                message.style.color = "#e8836f"; /* error: kalo te porar moto lal */
+                message.textContent = "";
+
+                if (!this.reportValidity()) {
+                    return;
+                }
+
+                if (email.toLowerCase() !== confirmEmail.toLowerCase()) {
+
+                    message.textContent =
+                        "Email addresses do not match.";
+
+                    return;
+                }
+
+                if (passwordValue.length < 8) {
+
+                    message.textContent =
+                        "Password must be at least 8 characters.";
+
+                    return;
+                }
+
+                const dob = document.getElementById("dob").value.trim();
+
+                if (dob) {
+
+                    const match = dob.match(
+                        /^(\d{2})\/(\d{2})\/(\d{4})$/
+                    );
+
+                    if (!match) {
+
+                        message.textContent =
+                            "Enter date of birth as DD/MM/YYYY.";
+
+                        return;
+                    }
+
+                    const day = Number(match[1]);
+                    const month = Number(match[2]);
+                    const year = Number(match[3]);
+
+                    const date = new Date(year, month - 1, day);
+
+                    if (
+                        date.getFullYear() !== year ||
+                        date.getMonth() !== month - 1 ||
+                        date.getDate() !== day ||
+                        date > new Date()
+                    ) {
+
+                        message.textContent =
+                            "Please enter a valid date of birth.";
+
+                        return;
+                    }
+                }
+
+                message.style.color = "#c89a5d"; /* success: sonali */
+
+                message.textContent =
+                    "Form validated. Registration requires backend integration.";
+
+            });
+
+
+        // GOOGLE SIGN IN
+
+        document.getElementById("googleBtn")
+            .addEventListener("click", function () {
+
+                const message =
+                    document.getElementById("formMessage");
+
+                message.style.color = "#c89a5d"; /* success: sonali */
+
+                message.textContent =
+                    "Google Sign In requires OAuth backend integration.";
+
+            });
+
+    </script>
+
+    <!-- DRAWER MODE + PAGE ANIMATION
+         - Page ta dan-pasher half panel (iframe) e khulle: nijer close
+           lukano, onno page er link pura window e khule, Esc e bondho.
+         - login.html <-> email1.html jaoyar somoy stylish slide + fade:
+           samne gele (Create account) dan theke ashe,
+           pichone gele (Log in here) bam theke ashe. -->
+    <style>
+        /* drawer er nijer close button ache, tai page er close lukano */
+        html.in-drawer .close { display: none; }
+
+        /* FONT: input / button o page er font (Times New Roman) nibe */
+        input, button, select, textarea { font-family: inherit; }
+
+        @keyframes rvInRight { from { opacity: 0; transform: translateX(56px); } to { opacity: 1; transform: none; } }
+        @keyframes rvInLeft  { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: none; } }
+        html.rv-in-right body { animation: rvInRight 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        html.rv-in-left body  { animation: rvInLeft 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        html.rv-out-left body,
+        html.rv-out-right body {
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        html.rv-out-left body  { transform: translateX(-40px); }
+        html.rv-out-right body { transform: translateX(40px); }
+        @media (prefers-reduced-motion: reduce) {
+            html[class*="rv-"] body { animation: none !important; transition: none !important; transform: none !important; opacity: 1 !important; }
+        }
+    </style>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var inDrawer = window.self !== window.top;
+            if (inDrawer) root.classList.add("in-drawer");
+
+            /* ---- Ashar animation (ager page theke direction) ---- */
+            var dir = null;
+            try { dir = sessionStorage.getItem("rv-dir"); sessionStorage.removeItem("rv-dir"); } catch (e) {}
+            if (dir === "back") root.classList.add("rv-in-left");
+            else if (dir === "forward" || inDrawer) root.classList.add("rv-in-right");
+            /* animation shesh hole class soriye dewa (body te transform na thake) */
+            document.addEventListener("animationend", function (e) {
+                if (e.target === document.body) root.classList.remove("rv-in-left", "rv-in-right");
+            });
+
+            /* ei page gulo ekhanei (drawer er vitore) khulbe */
+            var inside = ["login.html", "email1.html", "forgot-password.html"];
+
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest && e.target.closest("a[href]");
+                if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                var href = a.getAttribute("href") || "";
+                if (href.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(href)) return;
+                var file = href.split(/[?#]/)[0].split("/").pop();
+
+                if (inside.indexOf(file) === -1) {
+                    /* onno page (home, about...) drawer theke pura window e */
+                    if (inDrawer) a.target = "_top";
+                    return;
+                }
+
+                /* ---- Jaoyar animation, tarpor notun page ---- */
+                e.preventDefault();
+                var back = file === "login.html";
+                try { sessionStorage.setItem("rv-dir", back ? "back" : "forward"); } catch (err) {}
+                root.classList.remove("rv-in-left", "rv-in-right");
+                root.classList.add(back ? "rv-out-right" : "rv-out-left");
+                var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+                setTimeout(function () { location.href = href; }, reduce ? 0 : 280);
+            }, true);
+
+            /* browser er Back e ferot ashle page lukano thakbe na */
+            window.addEventListener("pageshow", function (e) {
+                if (e.persisted) root.classList.remove("rv-out-left", "rv-out-right");
+            });
+
+            /* Esc chaple drawer bondho */
+            if (inDrawer) {
+                document.addEventListener("keydown", function (e) {
+                    if (e.key === "Escape") window.parent.postMessage("raave-drawer-close", "*");
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* =========================================
+   FOOTER BOTTOM + DEVELOPER CREDIT
+   (normal flow - page er niche thake, fixed na)
+========================================= */
+
+.raave-mini-footer {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 28px 20px 24px;
+
+    background: #0b0b0b;
+    border-top: 1px solid #202020;
+
+    color: #777777;
+    font-family: "Times New Roman", Tinos, Times, serif;
+    font-size: 13px;
+}

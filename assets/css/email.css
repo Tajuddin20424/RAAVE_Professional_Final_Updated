@@ -1,0 +1,628 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    background: #202020;
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.page-wrapper {
+    width: 100%;
+
+    padding: 18px 18px 25px;
+
+    background: #202020;
+}
+
+
+.page-name {
+    width: min(1400px, 100%);
+
+    margin: 0 auto 14px;
+
+    color: #6e6e6e;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.main-container {
+    width: min(1400px, 100%);
+
+    margin: 0 auto;
+
+    background: #080808;
+
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    position: relative;
+
+    height: 90px;
+
+    padding: 0 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid
+        rgba(198, 154, 92, 0.08);
+}
+
+
+.menu-btn,
+.search-btn {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #cfcfcf;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.menu-btn i,
+.search-btn i {
+    font-size: 13px;
+}
+
+
+.header-logo {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+}
+
+
+.header-logo img {
+    display: block;
+
+    width: 50px;
+    height: auto;
+}
+
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.contact-section {
+    padding:
+        70px
+        75px
+        55px;
+}
+
+
+.contact-section h1 {
+    margin-bottom: 16px;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: 38px;
+
+    line-height: 1;
+
+    font-weight: 400;
+
+    color: #f2f2f2;
+}
+
+
+.contact-intro {
+    max-width: 950px;
+
+    margin-bottom: 45px;
+
+    color: #d0d0d0;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.contact-intro a {
+    color: #ffffff;
+
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.contact-form {
+    width: 100%;
+}
+
+
+.form-row {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 45px;
+}
+
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: #e2e2e2;
+
+    font-size: 13px;
+
+    line-height: 1.2;
+}
+
+
+.form-group label span {
+    color: #ffffff;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    border:
+        1px solid
+        #383838;
+
+    outline: none;
+
+    border-radius: 4px;
+
+    background: transparent;
+
+    color: #eeeeee;
+
+    font-size: 13px;
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+
+.form-group input {
+    height: 54px;
+
+    padding: 0 20px;
+}
+
+
+.form-group select {
+    height: 54px;
+
+    padding: 0 20px;
+
+    cursor: pointer;
+
+    color: #aaaaaa;
+}
+
+
+.form-group select option {
+    background: #111111;
+
+    color: #ffffff;
+}
+
+
+.form-group textarea {
+    min-height: 95px;
+
+    padding: 18px 20px;
+
+    resize: vertical;
+}
+
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #888888;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #b78b4f;
+
+    background:
+        rgba(255, 255, 255, 0.01);
+}
+
+
+/* =========================================
+   SEND BUTTON
+========================================= */
+
+.send-btn {
+    width: 330px;
+    height: 46px;
+
+    margin-top: 2px;
+
+    border:
+        1px solid
+        #c69a5c;
+
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8c6739,
+            #c99b5b
+        );
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        opacity 0.25s ease;
+}
+
+
+.send-btn:hover {
+    transform: translateY(-1px);
+
+    opacity: 0.9;
+}
+
+
+.form-message {
+    margin-top: 12px;
+
+    min-height: 15px;
+
+    color: #c99b5b;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   PRIVACY
+========================================= */
+
+.privacy-text {
+    margin-top: 75px;
+
+    color: #999999;
+
+    font-size: 13px;
+
+    line-height: 1.45;
+}
+
+
+.privacy-text p {
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.footer-divider {
+    display: flex;
+
+    align-items: center;
+
+    margin-bottom: 40px;
+}
+
+
+.footer-divider span {
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        rgba(198, 154, 92, 0.45);
+}
+
+
+.footer-divider i {
+    margin: 0 13px;
+
+    color: #c99b5b;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   EMAIL SIGNUP
+========================================= */
+
+.signup-column p {
+    max-width: 240px;
+
+    margin-bottom: 20px;
+
+    color: #b0b0b0;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.newsletter {
+    display: flex;
+
+    width: 100%;
+}
+
+
+.newsletter input {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 45px;
+
+    padding: 0 15px;
+
+    border:
+        1px solid
+        #3c3c3c;
+
+    border-right: none;
+
+    outline: none;
+
+    border-radius:
+        4px
+        0
+        0
+        4px;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 13px;
+}
+
+
+.newsletter button {
+    width: 48px;
+
+    border: none;
+
+    border-radius:
+        0
+        4px
+        4px
+        0;
+
+    background: #c99b5b;
+
+    color: #ffffff;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   FOLLOW
+========================================= */
+
+.follow-section {
+    margin-top: 25px;
+
+    text-align: center;
+}
+
+
+.follow-section p {
+    margin-bottom: 12px;
+
+    color: #c99b5b;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+}
+
+
+.copyright {
+    display: flex;
+
+    gap: 180px;
+}
+
+
+.footer-bottom-links {
+    display: flex;
+
+    gap: 18px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .header, .contact-section {
+        padding-left: 35px;
+
+        padding-right: 35px;
+    }
+
+
+    .form-row {
+        gap: 25px;
+    }
+
+
+    .copyright {
+        gap: 40px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .page-wrapper {
+        padding: 0;
+    }
+
+
+    .page-name {
+        display: none;
+    }
+
+
+    .header {
+        height: 75px;
+
+        padding:
+            0
+            18px;
+    }
+
+
+    .menu-btn span, .search-btn span {
+        display: none;
+    }
+
+
+    .header-logo img {
+        width: 44px;
+    }
+
+
+    .contact-section {
+        padding:
+            45px
+            20px
+            35px;
+    }
+
+
+    .contact-section h1 {
+        font-size: 32px;
+    }
+
+
+    .form-row {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+
+    .send-btn {
+        width: 100%;
+    }
+
+
+    .privacy-text {
+        margin-top: 50px;
+    }
+
+
+    .signup-column p {
+        max-width: 100%;
+    }
+
+
+    .copyright {
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+}

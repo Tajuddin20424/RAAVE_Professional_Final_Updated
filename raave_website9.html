@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RAAVE | Product Care</title>
+    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Browser Tab Logo / Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Browser favicon.png">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #090909;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        :root {
+            --bg: #090909;
+            --bg-dark: #050505;
+            --bg-soft: #0d0d0d;
+            --gold: #c99b55;
+            --gold-light: #e0b469;
+            --white: #f6f1e9;
+            --text: #dedede;
+            --muted: #a8a8a8;
+            --line: rgba(201, 155, 85, 0.36);
+        }
+
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+        .navbar {
+            width: 100%;
+            height: 82px;
+            padding: 0 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #090909;
+
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-left,
+        .nav-right {
+            width: 33.333%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-left {
+            gap: 30px;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+            gap: 22px;
+        }
+
+        .nav-center {
+            width: 33.333%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-logo {
+            width: 55px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #d4d4d4;
+            font-size: 13px;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--gold);
+        }
+
+        .nav-item i {
+            font-size: 14px;
+        }
+
+        .side-menu {
+            position: fixed;
+
+            top: 0;
+            left: -340px;
+
+            width: 320px;
+            height: 100vh;
+
+            padding: 30px;
+
+            background: #0b0b0b;
+            border-right: 1px solid var(--line);
+
+            z-index: 1000;
+
+            transition: left 0.35s ease;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding-bottom: 22px;
+
+            border-bottom: 1px solid #252525;
+        }
+
+        .side-menu-head span {
+            color: var(--gold);
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 23px;
+        }
+
+        .menu-close {
+            border: none;
+            background: transparent;
+            color: #ffffff;
+
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        .side-links {
+            padding-top: 25px;
+        }
+
+        .side-links a {
+            display: block;
+
+            padding: 14px 0;
+
+            color: #dddddd;
+
+            border-bottom: 1px solid #202020;
+
+            transition: 0.25s ease;
+        }
+
+        .side-links a:hover {
+            color: var(--gold);
+            padding-left: 8px;
+        }
+
+
+        /* =========================================================
+           HERO / PRODUCT CARE
+           picture109.png
+        ========================================================= */
+        .care-hero {
+            position: relative;
+
+            width: 100%;
+            min-height: 390px;
+
+            overflow: hidden;
+
+            background: #050505;
+        }
+
+        .care-hero-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            z-index: 1;
+        }
+
+        .care-hero-overlay {
+            position: absolute;
+            inset: 0;
+
+            z-index: 2;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.93) 0%,
+                    rgba(0, 0, 0, 0.78) 25%,
+                    rgba(0, 0, 0, 0.28) 56%,
+                    rgba(0, 0, 0, 0.05) 100%);
+        }
+
+        .care-hero-content {
+            position: relative;
+            z-index: 3;
+
+            width: 90%;
+            max-width: 1180px;
+            min-height: 390px;
+
+            margin: 0 auto;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            padding-bottom: 25px;
+        }
+
+        .small-gold-label {
+            color: var(--gold);
+
+            font-size: 11px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .care-hero h1 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(45px, 5vw, 67px);
+            font-weight: 400;
+            line-height: 1;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 26px;
+        }
+
+        .hero-subtitle {
+            color: #e3e3e3;
+
+            font-size: 14px;
+            line-height: 1.6;
+
+            margin-bottom: 22px;
+        }
+
+        .hero-gold-text {
+            color: var(--gold);
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =========================================================
+           FLOATING CARE NAVIGATION
+        ========================================================= */
+        .care-navigation-wrapper {
+            position: relative;
+            z-index: 20;
+
+            width: 90%;
+            max-width: 1180px;
+
+            margin: -64px auto 0;
+        }
+
+        .care-navigation {
+            min-height: 145px;
+
+            padding: 30px 25px;
+
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+
+            background:
+                linear-gradient(180deg,
+                    #171717,
+                    #0e0e0e);
+
+            border: 1px solid #8d7b60;
+            border-radius: 13px;
+
+            box-shadow:
+                inset 0 2px 13px rgba(255, 255, 255, 0.30),
+                0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .care-nav-item {
+            min-height: 84px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            border-right: 1px solid #353535;
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+        .care-nav-item:last-child {
+            border-right: none;
+        }
+
+        .care-nav-item i {
+            color: var(--gold);
+
+            font-size: 28px;
+
+            margin-bottom: 16px;
+        }
+
+        /* Custom line-art SVG icons (care navigation) */
+        .care-nav-item svg {
+            display: block;
+
+            width: 38px;
+            height: 38px;
+
+            margin-bottom: 14px;
+
+            color: var(--gold);
+
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+            transition: 0.25s ease;
+        }
+
+        .care-nav-item svg .dot {
+            fill: currentColor;
+            stroke: none;
+        }
+
+        .care-nav-item span {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 17px;
+
+            color: #f1ede5;
+        }
+
+        .care-nav-item:hover i,
+        .care-nav-item:hover span {
+            color: var(--gold-light);
+        }
+
+        .care-nav-item:hover svg {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           BLACK GAP
+        ========================================================= */
+        .black-gap {
+            height: 85px;
+            background: #090909;
+        }
+
+
+        /* =========================================================
+           KEEP IT EXQUISITE
+           picture110.png
+        ========================================================= */
+        .washing-section {
+            position: relative;
+
+            min-height: 420px;
+
+            overflow: hidden;
+
+            background: #050505;
+        }
+
+        .washing-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            z-index: 1;
+        }
+
+        .washing-overlay {
+            position: absolute;
+            inset: 0;
+
+            z-index: 2;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.94) 0%,
+                    rgba(0, 0, 0, 0.83) 28%,
+                    rgba(0, 0, 0, 0.35) 52%,
+                    rgba(0, 0, 0, 0.04) 100%);
+        }
+
+        .washing-content {
+            position: relative;
+            z-index: 3;
+
+            width: 90%;
+            max-width: 1180px;
+
+            min-height: 420px;
+
+            margin: auto;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .washing-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(40px, 4.5vw, 58px);
+            font-weight: 400;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 22px;
+        }
+
+        .washing-content p {
+            max-width: 440px;
+
+            color: #dedede;
+
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================================
+           CARE TIPS
+        ========================================================= */
+        .tips-section {
+            background: #0b0b0b;
+
+            /* FIXED: more space at the bottom so the divider
+               no longer sits too close to the tip text */
+            padding: 78px 5% 80px;
+        }
+
+        .tips-grid {
+            width: min(100%, 1180px);
+
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            /* FIXED: all four tips start from the same top line */
+            align-items: start;
+        }
+
+        .tip-item {
+            min-height: 140px;
+
+            padding: 0 35px;
+
+            border-right: 1px solid #343434;
+        }
+
+        .tip-item:first-child {
+            padding-left: 0;
+        }
+
+        .tip-item:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .tip-icon {
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+
+            margin-bottom: 10px;
+        }
+
+        .tip-icon i {
+            color: #ffc04f;
+
+            font-size: 31px;
+
+            filter:
+                drop-shadow(0 0 4px #c7861d) drop-shadow(0 0 8px rgba(255, 170, 37, 0.5));
+        }
+
+        /* Custom glowing line-art SVG icons (care tips) */
+        .tip-icon svg {
+            display: block;
+
+            width: 42px;
+            height: 42px;
+
+            fill: none;
+            stroke: #ffc04f;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+            filter:
+                drop-shadow(0 0 4px #c7861d) drop-shadow(0 0 8px rgba(255, 170, 37, 0.5));
+        }
+
+        .tip-icon svg .dot {
+            fill: #ffc04f;
+            stroke: none;
+        }
+
+        .tip-item h3 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 18px;
+            font-weight: 400;
+
+            margin-bottom: 8px;
+        }
+
+        .tip-item p {
+            color: #a9a9a9;
+
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+
+        /* =========================================================
+           GOLD DIVIDER  (FIXED)
+        ========================================================= */
+        .divider-wrap {
+            background: #0b0b0b;
+
+            padding: 0 5%;
+        }
+
+        .gold-divider {
+            width: 100%;
+            max-width: 1180px;
+
+            margin: 0 auto;
+
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+
+            flex: 1;
+
+            height: 1px;
+
+            background: var(--line);
+        }
+
+        .gold-divider span {
+            color: var(--gold);
+            font-size: 15px;
+            line-height: 1;
+        }
+
+
+        /* FIXED: balanced spacing above and below the text */
+        .timeless-text {
+            background: #0b0b0b;
+
+            padding: 32px 20px 85px;
+
+            text-align: center;
+
+            color: var(--gold);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+
+        /* =========================================================
+           WE ARE HERE FOR YOU
+
+           Uses picture109 as image because user specified only
+           picture109 and picture110 assets.
+        ========================================================= */
+        .support-section {
+            background: #0b0b0b;
+
+            padding: 0 5% 85px;
+        }
+
+        .support-box {
+            position: relative;
+
+            width: min(100%, 1180px);
+            min-height: 390px;
+
+            margin: auto;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(201, 155, 85, 0.65);
+            border-radius: 6px;
+
+            background: #050505;
+        }
+
+        .support-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            z-index: 1;
+        }
+
+        .support-overlay {
+            position: absolute;
+            inset: 0;
+
+            z-index: 2;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.94) 0%,
+                    rgba(0, 0, 0, 0.86) 34%,
+                    rgba(0, 0, 0, 0.32) 65%,
+                    rgba(0, 0, 0, 0.05) 100%);
+        }
+
+        .support-content {
+            position: relative;
+            z-index: 3;
+
+            min-height: 390px;
+
+            padding: 50px 35px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            max-width: 520px;
+        }
+
+        .support-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(38px, 4.2vw, 56px);
+            font-weight: 400;
+
+            margin-bottom: 23px;
+        }
+
+        .support-content p {
+            color: #dedede;
+
+            font-size: 14px;
+
+            margin-bottom: 28px;
+        }
+
+
+        /* =========================================================
+           GOLD BUTTON
+        ========================================================= */
+        .gold-button {
+            width: fit-content;
+            min-width: 225px;
+
+            padding: 15px 24px;
+
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+
+            color: #ffffff;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            background:
+                linear-gradient(90deg,
+                    #896638,
+                    #d7a55d);
+
+            border: 1px solid #d4aa69;
+            border-radius: 5px;
+
+            transition: 0.25s ease;
+        }
+
+        .gold-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .footer-star {
+            color: var(--gold);
+        }
+
+        .footer-email-text {
+            max-width: 245px;
+
+            margin-bottom: 20px;
+
+            color: #dddddd;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+
+        /* =========================================================
+           NEWSLETTER
+        ========================================================= */
+        .newsletter {
+            width: 100%;
+            max-width: 260px;
+            height: 46px;
+
+            display: flex;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(201, 155, 85, 0.6);
+            border-radius: 5px;
+        }
+
+        .newsletter input {
+            min-width: 0;
+
+            flex: 1;
+
+            padding: 0 14px;
+
+            border: none;
+            outline: none;
+
+            background: #0d0d0d;
+            color: #ffffff;
+
+            font-size: 12px;
+        }
+
+        .newsletter button {
+            width: 53px;
+
+            border: none;
+
+            background: #dfa85e;
+            color: #ffffff;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================================
+           FOLLOW
+        ========================================================= */
+        .follow {
+            margin: 48px 0 30px;
+
+            text-align: center;
+        }
+
+        .follow h4 {
+            margin-bottom: 17px;
+
+            color: var(--gold);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 17px;
+            font-weight: 400;
+        }
+
+        .social-list {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .social-list a {
+            width: 32px;
+            height: 32px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #1b1814;
+            color: var(--gold);
+
+            transition: 0.25s ease;
+        }
+
+        .social-list a:hover {
+            background: var(--gold);
+            color: #000000;
+
+            transform: translateY(-3px);
+        }
+
+        .footer-copy {
+            text-align: center;
+        }
+
+        .footer-legal {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+        @media (max-width: 1000px) {
+
+            .care-navigation {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .care-nav-item {
+                border-bottom: 1px solid #353535;
+            }
+
+            .tips-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px 0;
+            }
+
+            .tip-item:nth-child(2) {
+                border-right: none;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                height: 70px;
+                padding: 0 18px;
+            }
+
+            .nav-left,
+            .nav-right,
+            .nav-center {
+                width: auto;
+            }
+
+            .nav-center {
+                position: absolute;
+
+                left: 50%;
+
+                transform: translateX(-50%);
+            }
+
+            .nav-logo {
+                width: 45px;
+            }
+
+            .search-label,
+            .login-label {
+                display: none;
+            }
+
+
+            .care-hero {
+                min-height: 430px;
+            }
+
+            .care-hero-content {
+                min-height: 430px;
+            }
+
+            .care-hero-overlay {
+                background:
+                    linear-gradient(90deg,
+                        rgba(0, 0, 0, 0.93),
+                        rgba(0, 0, 0, 0.60));
+            }
+
+
+            .care-navigation-wrapper {
+                margin-top: -35px;
+            }
+
+            .care-navigation {
+                grid-template-columns: 1fr;
+                padding: 10px 25px;
+            }
+
+            .care-nav-item {
+                min-height: 75px;
+
+                flex-direction: row;
+                justify-content: flex-start;
+
+                gap: 20px;
+
+                border-right: none;
+                border-bottom: 1px solid #333333;
+            }
+
+            .care-nav-item:last-child {
+                border-bottom: none;
+            }
+
+            .care-nav-item i {
+                width: 40px;
+                margin-bottom: 0;
+            }
+
+            .care-nav-item svg {
+                width: 36px;
+                margin-bottom: 0;
+            }
+
+
+            .washing-section,
+            .washing-content {
+                min-height: 430px;
+            }
+
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tip-item,
+            .tip-item:first-child,
+            .tip-item:last-child {
+                padding: 25px 0;
+
+                border-right: none;
+                border-bottom: 1px solid #333333;
+            }
+
+            .tip-item:last-child {
+                border-bottom: none;
+            }
+
+
+            .support-box,
+            .support-content {
+                min-height: 430px;
+            }
+
+            .footer-legal {
+                justify-content: center;
+            }
+        }
+
+
+        @media (max-width: 520px) {
+
+            .care-hero h1 {
+                font-size: 44px;
+            }
+
+            .washing-content h2,
+            .support-content h2 {
+                font-size: 39px;
+            }
+
+            .timeless-text {
+                padding: 26px 20px 65px;
+                font-size: 16px;
+            }
+        }
+    </style>
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+
+    <!-- =========================================================
+         DIVIDER + "CARE TODAY" FIX
+         Placed AFTER the external CSS files so it always wins.
+         Unique class names (care-*) avoid clashes with styles.css
+    ========================================================= -->
+    <style>
+        .tips-section {
+            background: #0b0b0b !important;
+            padding-bottom: 80px !important;
+        }
+
+        .care-closing {
+            display: block !important;
+            width: 100% !important;
+            background: #0b0b0b !important;
+            padding: 0 5% !important;
+            margin: 0 !important;
+        }
+
+        .care-divider {
+            display: flex !important;
+            align-items: center !important;
+            gap: 14px !important;
+
+            width: 100% !important;
+            max-width: 1180px !important;
+
+            margin: 0 auto !important;
+            padding: 0 !important;
+        }
+
+        .care-divider::before,
+        .care-divider::after {
+            content: "" !important;
+
+            flex: 1 1 0 !important;
+
+            height: 1px !important;
+
+            background: rgba(201, 155, 85, 0.36) !important;
+        }
+
+        .care-divider span {
+            flex: 0 0 auto !important;
+
+            color: #c99b55 !important;
+            font-size: 15px !important;
+            line-height: 1 !important;
+        }
+
+        .care-closing-text {
+            display: block !important;
+
+            padding: 32px 20px 85px !important;
+            margin: 0 !important;
+
+            text-align: center !important;
+
+            color: #c99b55 !important;
+
+            font-family: "Times New Roman", Tinos, Times, serif !important;
+            font-size: 18px !important;
+            letter-spacing: 0.5px !important;
+            line-height: 1.4 !important;
+        }
+
+        .support-section {
+            background: #0b0b0b !important;
+        }
+
+        @media (max-width: 520px) {
+            .care-closing-text {
+                padding: 26px 20px 65px !important;
+                font-size: 16px !important;
+            }
+        }
+    </style>
+
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== CARE NAVIGATION BOX: Figma er 2 ta inner shadow ===== -->
+        <style>
+            .care-navigation-wrapper .care-navigation {
+                box-shadow:
+                    inset 0 10px 24px 0 rgba(255, 255, 255, .50),
+                    inset 0 -4px 4px 0 rgba(0, 0, 0, .25) !important;
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== "WE'RE HERE FOR YOU" BOX: Figma er moto (1440 page e 1280 x 481) =====
+             2 pashe 5.55% faka (80px), box ta page er sathe chora hoy -->
+        <style>
+            @media (min-width: 1001px) {
+                html body .support-section {
+                    padding-left: 5.55% !important;
+                    padding-right: 5.55% !important;
+                }
+                html body .support-section .support-box {
+                    width: 100% !important;
+                    max-width: 1600px !important;
+                    min-height: 0 !important;
+                    aspect-ratio: 1280 / 481;
+                    margin: 0 auto !important;
+                }
+                html body .support-section .support-content {
+                    min-height: 100% !important;
+                    height: 100% !important;
+                    padding: 40px 2.65vw !important;
+                    max-width: 560px !important;
+                }
+            }
+        </style>
+        <!-- ===== CARE NAVIGATION BOX: Figma er moto (1440 page e X 79, 1280 x 220) =====
+             padding: bam 46, dan 59, upor-niche 40, kona 16. vw = page er onupate -->
+        <style>
+            @media (min-width: 1001px) {
+                html body .care-navigation-wrapper {
+                    width: 88.9% !important;
+                    max-width: 1600px !important;
+                    margin: -6.4vw auto 0 !important;
+                }
+                html body .care-navigation-wrapper .care-navigation {
+                    min-height: 15.28vw !important;
+                    padding: 2.78vw 4.1vw 2.78vw 3.19vw !important;
+                    border-radius: 16px !important;
+                    grid-template-columns: 193fr 229fr 197fr 198fr 138fr !important;
+                    align-items: stretch !important;
+                }
+                /* icon + lekha bame (Figma er moto), majhe dag */
+                html body .care-navigation .care-nav-item {
+                    min-height: 0 !important;
+                    align-items: flex-start !important;
+                    justify-content: center !important;
+                    text-align: left !important;
+                    padding: 0 1vw 0 5.55vw !important;
+                    border-right: 1px solid #3a3a3a !important;
+                }
+                html body .care-navigation .care-nav-item:first-child { padding-left: 0 !important; }
+                html body .care-navigation .care-nav-item:last-child {
+                    padding-left: 1.6vw !important;
+                    border-right: 0 !important;
+                }
+                html body .care-navigation .care-nav-item svg {
+                    width: 2.8vw !important;
+                    height: 2.8vw !important;
+                    margin-bottom: 1.1vw !important;
+                }
+                html body .care-navigation .care-nav-item span {
+                    font-size: 1.67vw !important;
+                    line-height: 1.2 !important;
+                    white-space: nowrap !important;
+                }
+            }
+        </style>
+        <!-- ===== PURA PAGE: Figma (1440 px) er moto map + spacing =====
+             boro lekha (heading) Times e thake, choto lekha Figma er moto Inter (sans) e.
+             sob mapa 1440 px page er onupate (vw), 1001px+ screen e -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+        <style>
+            @media (min-width: 1001px) {
+                /* ---------- choto lekha: Figma er moto sans ---------- */
+                html body .small-gold-label,
+                html body .hero-subtitle,
+                html body .hero-gold-text,
+                html body .washing-content p,
+                html body .tip-item p,
+                html body .support-content p,
+                html body .gold-button {
+                    font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif !important;
+                }
+
+                /* ---------- HERO: 454px uchu, lekha upore-bame (5.55%) ---------- */
+                html body .care-hero { min-height: 31.5vw !important; }
+                html body .care-hero-content {
+                    width: 88.9% !important;
+                    max-width: 1600px !important;
+                    min-height: 31.5vw !important;
+                    justify-content: flex-start !important;
+                    padding: calc(5.1vw + 80px) 0 0 !important;   /* upore header er jaygar jonno +80px */
+                }
+                html body .care-hero .small-gold-label { font-size: 11px !important; margin-bottom: 8px !important; }
+                html body .care-hero h1 { margin-bottom: 2.4vw !important; }
+                html body .care-hero .hero-subtitle { font-size: 17px !important; margin-bottom: 2.5vw !important; color: #ffffff !important; }
+                html body .care-hero .hero-gold-text { font-size: 15px !important; letter-spacing: 0.2px !important; }
+
+                /* ---------- box er niche faka: 100px ---------- */
+                html body .care-navigation-wrapper + .black-gap { height: 6.94vw !important; }
+
+                /* ---------- KEEP IT EXQUISITE: 481px uchu, lekha 5.55% theke ---------- */
+                html body .washing-section { min-height: 33.4vw !important; }
+                html body .washing-content {
+                    width: 88.9% !important;
+                    max-width: 1600px !important;
+                    min-height: 33.4vw !important;
+                }
+                html body .washing-content .small-gold-label { font-size: 11px !important; margin-bottom: 8px !important; }
+                html body .washing-content h2 { margin-bottom: 2vw !important; }
+                html body .washing-content p {
+                    max-width: 31vw !important;
+                    font-size: 17px !important;
+                    line-height: 1.6 !important;
+                    color: #ffffff !important;
+                }
+
+                /* ---------- 4 TA TIPS ---------- */
+                html body .tips-section {
+                    padding: 7.3vw 5.55% 3.6vw !important;
+                }
+                html body .tips-grid {
+                    width: 100% !important;
+                    max-width: 1600px !important;
+                    grid-template-columns: 300fr 335fr 251fr 266fr !important;
+                }
+                html body .tip-item {
+                    min-height: 0 !important;
+                    padding: 0 1.5vw 0 2.4vw !important;
+                    border-right: 1px solid #3a3a3a !important;
+                }
+                html body .tip-item:first-child { padding-left: 3.9vw !important; }
+                html body .tip-item:nth-child(3) { padding-left: 0.85vw !important; }
+                html body .tip-item:last-child { padding-right: 0 !important; border-right: 0 !important; }
+                html body .tip-icon { height: 3.4vw !important; margin-bottom: 1.2vw !important; }
+                html body .tip-icon svg { width: 3.1vw !important; height: 3.1vw !important; }
+                html body .tip-item h3 { font-size: 22px !important; margin-bottom: 0.6vw !important; }
+                html body .tip-item p { font-size: 17px !important; line-height: 1.6 !important; color: #b5b5b5 !important; }
+
+                /* ---------- DIVIDER + "Care today. Timeless tomorrow." ---------- */
+                html body .care-closing { padding: 0 5.55% !important; }
+                html body .care-closing .care-divider { max-width: 1600px !important; }
+                html body .care-closing .care-closing-text {
+                    padding: 2.1vw 20px 6vw !important;
+                    font-size: 23px !important;
+                }
+
+                /* ---------- WE'RE HERE FOR YOU: lekha + button ---------- */
+                html body .support-section { padding-bottom: 7.6vw !important; }
+                html body .support-content .small-gold-label { font-size: 11px !important; margin-bottom: 8px !important; }
+                html body .support-content h2 { margin-bottom: 2vw !important; }
+                html body .support-content p { font-size: 17px !important; color: #ffffff !important; margin-bottom: 2.6vw !important; }
+                html body .support-content .gold-button {
+                    min-width: 0 !important;
+                    padding: 15px 34px !important;
+                    font-size: 15px !important;
+                    font-weight: 600 !important;
+                    border-radius: 5px !important;
+                }
+            }
+        </style>
+        <!-- ===== HERO CHOBI PURA DEKHANO =====
+             hero er uchcho Figma er map (31.5vw) + header er jayga (90px), beshi uchu na,
+             tai chobi zoom hoye kete jay na; kalo shade shudhu bam pashe lekhar pichone -->
+        <style>
+            @media (min-width: 1001px) {
+                html body.hero-page .care-hero,
+                html body .care-hero {
+                    height: calc(31.5vw + 90px) !important;
+                    min-height: calc(31.5vw + 90px) !important;
+                }
+                html body .care-hero .care-hero-content {
+                    min-height: calc(31.5vw + 90px) !important;
+                }
+                html body .care-hero .care-hero-image {
+                    object-fit: cover !important;
+                    object-position: center center !important;
+                }
+                html body .care-hero .care-hero-overlay {
+                    background: linear-gradient(90deg,
+                        rgba(0, 0, 0, 0.88) 0%,
+                        rgba(0, 0, 0, 0.62) 24%,
+                        rgba(0, 0, 0, 0.12) 46%,
+                        rgba(0, 0, 0, 0) 62%) !important;
+                }
+            }
+        </style>
+    </head>
+
+<body class="hero-page">
+    <header class="raave-header">
+        <div class="header-inner">
+            <!-- LEFT SIDE -->
+            <div class="header-left">
+                <button class="header-link" id="menuButton" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>Menu</span>
+                </button>
+                <!-- <button class="header-link" id="searchButton" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button> -->
+                <a class="header-link" href="midnight__authoraty.html">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+            </div>
+            <!-- =============================================
+         CENTER LOGO - logo1.png
+    ============================================== -->
+            <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+            </a>
+            <!-- RIGHT SIDE -->
+            <div class="header-right">
+                <button aria-label="Wishlist" class="header-icon" type="button">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button aria-label="Shopping Bag" class="header-icon" type="button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+                <a class="login-link" href="login.html">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Log In</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    <!-- =========================================================
+         SIDE MENU
+    ========================================================= -->
+
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-head">
+            <span>RAAVE</span>
+            <button class="menu-close" id="menuClose" type="button">
+
+                ×
+
+            </button>
+        </div>
+        <div class="side-links">
+            <a href="#">Home</a>
+            <a href="#">About Us</a>
+            <a href="#">Collections</a>
+            <a href="#">Private Consultation</a>
+            <a href="#">Art Of Gifting</a>
+            <a href="#">Private Access</a>
+            <a href="#">Product Care</a>
+            <a href="#">Journal</a>
+        </div>
+    </aside>
+    <!-- =========================================================
+         NAVBAR
+    ========================================================= -->
+
+    <!-- =========================================================
+         PRODUCT CARE HERO
+
+         NORMAL IMAGE:
+         assets/images/picture109.png
+
+         NO SEPARATE BACKGROUND IMAGE
+         NO FOREGROUND OVERLAY IMAGE
+    ========================================================= -->
+    <section class="care-hero" id="productCare">
+        <!-- <img alt="RAAVE Product Care" class="care-hero-image" src="assets/images/picture108.png" /> -->
+        <img alt="RAAVE Product Care" class="care-hero-image" src="assets/images/image 333.png" />
+        <div class="care-hero-overlay"></div>
+        <div class="care-hero-content">
+            <span class="small-gold-label">
+                Care Guide
+            </span>
+            <h1>
+                Product Care
+            </h1>
+            <p class="hero-subtitle">
+                Thoughtful Care For A Longer Story.
+            </p>
+            <p class="hero-gold-text">
+                Same Beauty. A Longer Tomorrow.
+            </p>
+        </div>
+    </section>
+    <!-- =========================================================
+         CARE NAVIGATION
+    ========================================================= -->
+    <div class="care-navigation-wrapper">
+        <div class="care-navigation">
+            <!-- 01 : crown -->
+            <a class="care-nav-item" href="#washing">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M9 18l6.5 7L24 13l8.5 12L39 18l-3 18H12z" />
+                    <path d="M12 40h24" />
+                    <circle class="dot" cx="24" cy="9.5" r="1.4" />
+                    <circle class="dot" cx="8" cy="15" r="1.4" />
+                    <circle class="dot" cx="40" cy="15" r="1.4" />
+                </svg>
+                <span>
+                    Washing &amp; Cleaning
+                </span>
+            </a>
+            <!-- 02 : hanger -->
+            <a class="care-nav-item" href="#washing">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M24 19v-3a3.6 3.6 0 1 0-3.6-3.6" />
+                    <path d="M24 19L8.5 31.5c-1.6 1.3-.7 4 1.4 4h28.2c2.1 0 3-2.7 1.4-4z" />
+                </svg>
+                <span>
+                    Drying &amp; Storage
+                </span>
+            </a>
+            <!-- 03 : padlock -->
+            <a class="care-nav-item" href="#washing">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect x="11" y="21" width="26" height="19" rx="3" />
+                    <path d="M16 21v-5a8 8 0 0 1 16 0v5" />
+                    <circle cx="24" cy="29.5" r="2.2" />
+                    <path d="M24 31.7v4" />
+                </svg>
+                <span>
+                    Fabric Guide
+                </span>
+            </a>
+            <!-- 04 : sparkles -->
+            <a class="care-nav-item" href="#washing">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M20 12c1 7 4 10 11 11-7 1-10 4-11 11-1-7-4-10-11-11 7-1 10-4 11-11z" />
+                    <path d="M35 6c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z" />
+                    <path d="M36 31c.4 2.4 1.2 3.2 3.6 3.6-2.4.4-3.2 1.2-3.6 3.6-.4-2.4-1.2-3.2-3.6-3.6 2.4-.4 3.2-1.2 3.6-3.6z" />
+                </svg>
+                <span>
+                    Do's &amp; Don'ts
+                </span>
+            </a>
+            <!-- 05 : heart -->
+            <a class="care-nav-item" href="#washing">
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M24 38C10 28 8 20 8 16.5A8 8 0 0 1 24 14a8 8 0 0 1 16 2.5C40 20 38 28 24 38z" />
+                </svg>
+                <span>
+                    Longevity Tips
+                </span>
+            </a>
+        </div>
+    </div>
+    <!-- BLACK SPACE -->
+    <div class="black-gap"></div>
+    <!-- =========================================================
+         KEEP IT EXQUISITE
+
+         NORMAL IMAGE:
+         assets/images/picture110.png
+
+         NO SEPARATE BACKGROUND
+    ========================================================= -->
+    <section class="washing-section" id="washing">
+        <img alt="RAAVE Washing And Cleaning" class="washing-image" src="assets/images/picture109.png" />
+        <div class="washing-overlay"></div>
+        <div class="washing-content">
+            <span class="small-gold-label">
+                Washing &amp; Cleaning
+            </span>
+            <h2>
+                Keep It Exquisite
+            </h2>
+            <p>
+                A Little Care Goes A Long Way.
+                Follow These Simple Guidelines To Keep
+                Your RAAVE Pieces Looking And Feeling
+                Their Best.
+            </p>
+        </div>
+    </section>
+    <!-- =========================================================
+         FOUR CARE TIPS
+    ========================================================= -->
+    <section class="tips-section">
+        <div class="tips-grid">
+            <!-- TIP 01 : droplet -->
+            <div class="tip-item">
+                <div class="tip-icon">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M24 7c7 8.5 11 14 11 20a11 11 0 0 1-22 0c0-6 4-11.5 11-20z" />
+                        <path d="M18.5 29a5.5 5.5 0 0 0 5 5" />
+                    </svg>
+                </div>
+                <h3>
+                    Use Mild Detergent
+                </h3>
+                <p>
+                    Choose a gentle, bleach-free
+                    detergent to protect delicate fabrics.
+                </p>
+            </div>
+            <!-- TIP 02 : crown -->
+            <div class="tip-item">
+                <div class="tip-icon">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M7 15l8 8 9-12 9 12 8-8-3 21H10z" />
+                        <path d="M10 40h28" />
+                    </svg>
+                </div>
+                <h3>
+                    Hand Wash Recommended
+                </h3>
+                <p>
+                    Use cold or lukewarm water
+                    for longer lasting quality.
+                </p>
+            </div>
+            <!-- TIP 03 : circle x -->
+            <div class="tip-item">
+                <div class="tip-icon">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="24" cy="24" r="16.5" />
+                        <path d="M17.5 17.5l13 13M30.5 17.5l-13 13" />
+                    </svg>
+                </div>
+                <h3>
+                    Avoid Harsh Chemicals
+                </h3>
+                <p>
+                    Keep away from bleach,
+                    fabric softeners and strong chemicals.
+                </p>
+            </div>
+            <!-- TIP 04 : thermometer -->
+            <div class="tip-item">
+                <div class="tip-icon">
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M20 28.5V10a4 4 0 0 1 8 0v18.5a8 8 0 1 1-8 0z" />
+                        <path d="M24 16v16" />
+                        <circle class="dot" cx="24" cy="34" r="2.6" />
+                    </svg>
+                </div>
+                <h3>
+                    Use Cold Water
+                </h3>
+                <p>
+                    Helps maintain fabric,
+                    shape and colour.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =========================================================
+         DIVIDER  (FIXED: inline style removed, uses .divider-wrap)
+    ========================================================= -->
+    <div class="care-closing">
+        <div class="care-divider">
+            <span>
+                ✦
+            </span>
+        </div>
+        <div class="care-closing-text">
+
+            Care today. Timeless tomorrow.
+
+        </div>
+    </div>
+    <!-- =========================================================
+         CLIENT CARE
+
+         Only picture109 + picture110 were supplied.
+         picture109 is reused here as a normal image.
+    ========================================================= -->
+    <section class="support-section" id="clientCare">
+        <div class="support-box">
+            <img alt="RAAVE Client Care" class="support-image" src="assets/images/picture110.png" />
+            <div class="support-overlay"></div>
+            <div class="support-content">
+                <span class="small-gold-label">
+                    Still Have Questions?
+                </span>
+                <h2>
+                    We're Here for You
+                </h2>
+                <p>
+                    Our Client Care Team Is Always
+                    Ready To Help.
+                </p>
+                <a class="gold-button" href="#">
+
+                    Contact The Client Care
+
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+    <script>
+
+        /* =========================================================
+           MENU
+        ========================================================= */
+
+        const menuOpen =
+            document.getElementById("menuOpen");
+
+        const menuClose =
+            document.getElementById("menuClose");
+
+        const sideMenu =
+            document.getElementById("sideMenu");
+
+        const menuOverlay =
+            document.getElementById("menuOverlay");
+
+
+        function openMenu() {
+
+            sideMenu?.classList.add("active");
+
+            menuOverlay.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closeMenu() {
+
+            sideMenu?.classList.remove("active");
+
+            menuOverlay.classList.remove("active");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        menuOpen?.addEventListener(
+            "click",
+            openMenu
+        );
+
+
+        menuClose?.addEventListener(
+            "click",
+            closeMenu
+        );
+
+
+        menuOverlay?.addEventListener(
+            "click",
+            closeMenu
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Escape") {
+
+                    closeMenu();
+
+                }
+
+            }
+        );
+
+
+
+        /* =========================================================
+           CARE NAVIGATION
+        ========================================================= */
+
+        const careNavItems =
+            document.querySelectorAll(".care-nav-item");
+
+
+        careNavItems.forEach(
+            function (item) {
+
+                item.addEventListener(
+                    "click",
+                    function () {
+
+                        careNavItems.forEach(
+                            function (nav) {
+
+                                nav.style.color = "";
+
+                            }
+                        );
+
+
+                        this.style.color =
+                            "#d7aa61";
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =========================================================
+           NEWSLETTER
+        ========================================================= */
+
+        const newsletterForm =
+            document.getElementById("newsletterForm");
+
+
+        newsletterForm?.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById("newsletterEmail")
+                        .value
+                        .trim();
+
+
+                if (!email) {
+
+                    alert(
+                        "Please enter your email."
+                    );
+
+                    return;
+
+                }
+
+
+                alert(
+                    "Thank you for joining RAAVE."
+                );
+
+
+                newsletterForm.reset();
+
+            }
+        );
+
+    </script>
+    <footer class="footer" id="footer">
+        <!-- TOP DECORATION -->
+        <div class="footer-top-line">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+        </div>
+        <div class="footer-grid">
+            <!-- =================================================
+         HELP
+    ================================================== -->
+            <div class="footer-column">
+                <h3>HELP</h3>
+                <p class="footer-help-text">
+                    You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                </p>
+                <a href="Ravve_website4.html">
+                    <i class="fa-regular fa-circle-question"></i>
+                    Faq's
+                </a>
+                <a href="raave_website9.html">
+                    <i class="fa-solid fa-cube"></i>
+                    Product care
+                </a>
+                <a href="raave_website10.html">
+                    <i class="fa-solid fa-headphones"></i>
+                    Client Care
+                </a>
+            </div>
+            <!-- =================================================
+         SERVICE
+    ================================================== -->
+            <div class="footer-column">
+                <h3>SERVICE</h3>
+                <a href="raave_website2.html">
+                    <i class="fa-regular fa-user"></i>
+                    Private Consultation
+                </a>
+                <a href="raave_website8.html">
+                    <i class="fa-solid fa-gift"></i>
+                    Art Of Gifting
+                </a>
+                <a href="raave_website3.html">
+                    <i class="fa-solid fa-key"></i>
+                    Private Access
+                </a>
+            </div>
+            <!-- =================================================
+         ABOUT US
+    ================================================== -->
+            <div class="footer-column">
+                <!-- <h3>
+                    <u>
+                        ABOUT US
+                    </u>
+                </h3> -->
+                <h3>
+                    <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                        <u>ABOUT US</u>
+                    </a>
+                </h3>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-map"></i>
+                    Our Story
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-solid fa-lines-leaning"></i>
+                    Behind the Brand
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-newspaper"></i>
+                    Journal
+                </a>
+            </div>
+            <!-- =================================================
+         EMAIL SIGN UP
+    ================================================== -->
+            <div class="footer-column email-column">
+                <h3>EMAIL SIGN UP</h3>
+                <!-- <p>
+                    <u>
+                        Sign up
+                    </u>
+                    for Raave emails and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p> -->
+                <p>
+                    <a href="email1.html" class="footer-hover-link">Sign up</a>
+                    for Raave
+                    <a href="email1.html" class="footer-hover-link">emails</a>
+                    and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p>
+                <button aria-controls="followSocial"
+                        aria-expanded="false"
+                        class="follow-toggle"
+                        id="followToggle"
+                        type="button">Follow Us</button>
+            </div>
+        </div>
+        <div class="footer-social" id="followSocial" hidden>
+            <button aria-label="Close Follow Us" class="follow-close" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a aria-label="Instagram"
+                   href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a aria-label="Facebook"
+                   href="https://www.facebook.com/profile.php?id=61585353377336"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a aria-label="YouTube"
+                   href="https://www.youtube.com/@CustomizeYourLifestyle"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a aria-label="LinkedIn"
+                   href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        <!-- =================================================
+     FOOTER BOTTOM
+    ================================================== -->
+        <div class="footer-bottom">
+            <!-- <p>© International English</p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+            <p>
+                <i class="fa-solid fa-globe"></i>
+                International (English)
+            </p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p>
+            <div>
+                <a href="home.html#footer">Sitemap</a>
+                <a href="home.html#footer">Legal &amp; Privacy</a>
+                <a href="home.html#footer">Cookies</a>
+            </div>
+        </div>
+        <!-- Developer Credit -->
+        <div class="developer-credit">
+            <span>Designed &amp; Developed by</span>
+            <a class="developer-name"
+               href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+               rel="noopener noreferrer"
+               target="_blank">Md. Tajuddin</a>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/raave-final-fixes.js" defer></script>
+        <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+        <script>
+            /* BROWSER ER BACK (<-) BUTTON: ei page theke back chaple dress_details.html e jabe.
+               Page khulle history te ekta "base" ar ekta "trap" ghor rakha hoy.
+               Back chaple base e ashe, tokhon dress_details.html e pathano hoy.
+               (Care menu er #washing link er back age er motoi page er bhetore thake.) */
+            (function () {
+                var BACK_URL = "dress_details.html";
+                if (!window.history || !history.pushState) return;
+                var armed = false;
+                function arm() {
+                    if (armed) return;
+                    armed = true;
+                    try {
+                        history.replaceState({ raaveBase: 1 }, "", location.href);
+                        history.pushState({ raaveTrap: 1 }, "", location.href);
+                    } catch (e) {}
+                }
+                arm();
+                /* Chrome user er click chara deya history ghor back e skip kore,
+                   tai prothom click / key te arekbar trap ghor deya hoy */
+                function armOnUser() {
+                    try { history.pushState({ raaveTrap: 1 }, "", location.href); } catch (e) {}
+                    window.removeEventListener("pointerdown", armOnUser, true);
+                    window.removeEventListener("keydown", armOnUser, true);
+                }
+                window.addEventListener("pointerdown", armOnUser, true);
+                window.addEventListener("keydown", armOnUser, true);
+                window.addEventListener("popstate", function (e) {
+                    if (e.state && e.state.raaveBase) {
+                        location.replace(BACK_URL);
+                    } else if (e.state && e.state.raaveTrap) {
+                        history.back();   /* aro ekta trap ghor thakle base e chole jay */
+                    }
+                });
+            })();
+        </script>
+    </body>
+
+</html>

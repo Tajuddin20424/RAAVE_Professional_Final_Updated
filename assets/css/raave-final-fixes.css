@@ -1,0 +1,1092 @@
+/* RAAVE professional finishing layer: preserves original black/gold visual identity */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+a,
+button {
+    touch-action: manipulation;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #d5a85f;
+    outline-offset: 4px;
+}
+
+/* Never stretch editorial or product photography. */
+.product-gallery .main-product-image img,
+.gallery .main-photo img {
+    object-fit: contain !important;
+    object-position: center center !important;
+    width: 100%;
+    height: 100%;
+}
+
+.product-gallery .thumbnail-list .thumbnail,
+.gallery .thumb {
+    cursor: pointer;
+}
+
+.product-gallery .thumbnail-list .thumbnail img,
+.gallery .thumb img {
+    object-fit: cover;
+}
+
+/* Editorial imagery: align toward the top instead of cutting off faces. */
+.private-hero .hero-picture img,
+.private-access-hero .hero-image img,
+.hero-section .hero-image img,
+.product-hero img,
+.client-hero img,
+.care-hero img {
+    object-position: center top !important;
+}
+
+/* Image tiles retain the same dimensions and spacing, with a smooth contained zoom. */
+.access-card-image,
+.gift-image,
+.product-image-wrap {
+    overflow: hidden;
+}
+
+.access-card-image img,
+.gift-image img,
+.product-image-wrap img {
+    transition: transform .45s ease !important;
+}
+
+.access-card-image:hover img,
+.gift-image:hover img,
+.product-image-wrap:hover img {
+    transform: scale(1.055);
+}
+
+/* Match existing dark panels when photography ends before its container. */
+.private-hero,
+.private-access-hero,
+.hero-section,
+.product-hero,
+.care-hero,
+.client-hero {
+    background-color: #080808;
+}
+
+@media (max-width: 767px) {
+    .product-gallery .main-product-image img,
+    .gallery .main-photo img {
+        max-height: 75vh;
+        object-fit: contain !important;
+    }
+
+    .access-card-image:hover img,
+    .gift-image:hover img {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .access-card-image img,
+    .gift-image img,
+    .product-image-wrap img {
+        transition: none !important;
+    }
+}
+
+/* =========================================================
+   SMART NAVBAR (all pages): scroll down = hide, scroll up = show
+========================================================= */
+.raave-header {
+    transition: transform .35s ease;
+    will-change: transform;
+}
+
+.raave-header.header-hidden {
+    transform: translateY(-100%);
+}
+
+/* =========================================================
+   FOOTER "FOLLOW US" (all pages): link under email sign-up,
+   full-width panel with centered icons + close (X)
+========================================================= */
+.follow-toggle {
+    display: block;
+    margin-top: 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: #eee;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    transition: color .3s ease;
+}
+
+.follow-toggle:hover,
+.follow-toggle[aria-expanded="true"] {
+    color: #c99a5b;
+}
+
+#followSocial {
+    display: block;
+    position: relative;
+    max-width: 1300px;
+    margin: 35px auto 0;
+    padding: 32px 0 8px;
+    border-top: 1px solid #45331f;
+    text-align: center;
+}
+
+#followSocial[hidden] {
+    display: none;
+}
+
+#followSocial h4 {
+    margin: 0 0 16px;
+    color: #c99a5b;
+    font-family: "Times New Roman", Tinos, Times, serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+#followSocial .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.follow-close {
+    position: absolute;
+    top: 22px;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: #eee;
+    font-size: 18px;
+    transition: color .3s ease;
+}
+
+.follow-close:hover {
+    color: #c99a5b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .raave-header {
+        transition: none;
+    }
+}
+
+/* Footer HELP: "You can call or email us." */
+.footer-help-text {
+    margin: 0 0 14px;
+    color: #eeeeee;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.footer-help-text a {
+    color: #eeeeee;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: color 0.3s ease;
+}
+.footer-help-text a:hover {
+    color: var(--gold);
+}
+
+/* =========================================================
+   LOGIN PANEL (all pages): header "Log In" opens a right-side
+   Identification panel, Louis Vuitton style
+========================================================= */
+.lp-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+    visibility: hidden;
+    background: rgba(0, 0, 0, .6);
+    opacity: 0;
+    transition: opacity .35s ease, visibility .35s;
+}
+
+.lp-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+html.lp-lock {
+    overflow: hidden;
+}
+
+.lp-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    min-width: 420px;
+    height: 100%;
+    overflow-y: auto;
+    background: #fff;
+    color: #000;
+    font-family: "Times New Roman", Tinos, Times, serif;
+    transform: translateX(100%);
+    transition: transform .4s ease;
+}
+
+.lp-overlay.active .lp-panel {
+    transform: none;
+}
+
+.lp-panel * {
+    box-sizing: border-box;
+}
+
+.lp-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+.lp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 60px;
+}
+
+.lp-top h2,
+.lp-register h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.lp-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: #000;
+    cursor: pointer;
+}
+
+.lp-sign h3 {
+    margin: 0 0 30px;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.lp-google,
+.lp-create {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 62px;
+    border: 1px solid #000;
+    border-radius: 40px;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 19px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.lp-google:hover,
+.lp-create:hover {
+    background: #f2f2f2;
+}
+
+.lp-google svg {
+    width: 24px;
+    height: 24px;
+}
+
+.lp-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 24px;
+    color: #6b6b6b;
+    font-size: 16px;
+}
+
+.lp-or::before,
+.lp-or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #d9d9d9;
+}
+
+.lp-mandatory {
+    margin: 0 0 6px;
+    text-align: right;
+    font-size: 16px;
+}
+
+.lp-form label {
+    display: block;
+    margin: 14px 0 10px;
+    font-size: 16px;
+}
+
+.lp-form input {
+    width: 100%;
+    height: 60px;
+    padding: 0 20px;
+    border: 1px solid #8a8a8a;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 17px;
+}
+
+.lp-form input:focus {
+    outline: 2px solid #000;
+    outline-offset: 0;
+}
+
+.lp-pass {
+    position: relative;
+}
+
+.lp-pass input {
+    padding-right: 60px;
+}
+
+.lp-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: #000;
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.lp-eye svg {
+    width: 22px;
+    height: 22px;
+}
+
+.lp-eye .lp-eye-on,
+.lp-eye.shown .lp-eye-off {
+    display: none;
+}
+
+.lp-eye.shown .lp-eye-on {
+    display: block;
+}
+
+.lp-forgot {
+    display: inline-block;
+    margin: 10px 0 28px;
+    color: #000;
+    font-size: 16px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.lp-signin {
+    width: 100%;
+    height: 60px;
+    border: 0;
+    border-radius: 40px;
+    background: #000;
+    color: #fff;
+    font: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.lp-signin:hover {
+    background: #333;
+}
+
+.lp-message {
+    min-height: 20px;
+    margin: 14px 0 0;
+    color: #6b6b6b;
+    font-size: 15px;
+}
+
+.lp-register {
+    border-top: 1px solid #d9d9d9;
+}
+
+.lp-register .lp-inner {
+    padding-top: 50px;
+}
+
+.lp-register h3 {
+    margin-bottom: 16px;
+}
+
+.lp-register p {
+    margin: 0 0 30px;
+    color: #6b6b6b;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.lp-benefits-title {
+    margin: 40px 0 10px;
+    font-size: 17px;
+}
+
+.lp-benefits {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lp-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 56px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 16px;
+}
+
+.lp-benefits li:last-child {
+    border-bottom: 0;
+}
+
+.lp-benefits svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    fill: none;
+    stroke: #000;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 768px) {
+    .lp-panel {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .lp-inner {
+        padding: 30px 20px;
+    }
+
+    .lp-top {
+        margin-bottom: 36px;
+    }
+
+    .lp-google,
+    .lp-create {
+        height: 56px;
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-overlay,
+    .lp-panel {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   FULL PICTURE HERO (all pages): the first picture fills the
+   screen like the home page; navbar sits transparent on top
+   (see main.js: body.hero-page)
+========================================================= */
+:root {
+    --hero-h: 100vh;
+}
+
+@supports (height: 100svh) {
+    :root {
+        --hero-h: 100svh;
+    }
+}
+
+@media (min-width: 901px) {
+    /* about.html */
+    body.hero-page .about-company-hero {
+        height: var(--hero-h) !important;
+        min-height: 560px !important;
+        padding-top: 0 !important;
+    }
+
+    body.hero-page .about-company-hero img {
+        height: 100% !important;
+        object-position: 50% 20% !important;
+    }
+
+    /* aboutus.html */
+    body.hero-page .about-raave-hero,
+    body .about-raave-container {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .about-raave-hero .about-woman-image {
+        height: 100% !important;
+    }
+
+    /* limited.html: preserve the full image so its top edge is never cropped. */
+    body.hero-page .lim-hero {
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    body.hero-page .lim-hero > img {
+        height: auto !important;
+        object-fit: contain !important;
+        object-position: center top !important;
+    }
+
+    /* midnight_authority.html */
+    body.hero-page .product-hero,
+    body .product-hero-container {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .product-hero .product-hero-image {
+        height: 100% !important;
+    }
+
+    /* private_ritual1.html */
+    body.hero-page .private-hero {
+        height: var(--hero-h) !important;
+        min-height: 560px !important;
+    }
+
+    body.hero-page .private-hero .private-hero-image {
+        height: 100% !important;
+    }
+
+    /* private_ritual2.html */
+    body.hero-page .silk-hero,
+    body .silk-hero-content,
+    body .silk-hero-media {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .silk-hero-media img {
+        height: 100% !important;
+    }
+
+    /* raave_website1.html (FAQ) */
+    body.hero-page .faq-hero {
+        height: var(--hero-h) !important;
+        min-height: 560px !important;
+    }
+
+    /* raave_website10.html (client care) */
+    body.hero-page .client-hero,
+    body .client-hero .hero-content {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .client-hero .hero-image {
+        height: 100% !important;
+    }
+
+    /* raave_website2.html (private advisor) */
+    body.hero-page .private-hero .hero-picture {
+        height: 100% !important;
+    }
+
+    body.hero-page .private-hero .hero-picture img {
+        height: 100% !important;
+    }
+
+    /* raave_website3.html (private access) */
+    body.hero-page .private-access-hero {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .private-access-hero .hero-image {
+        height: 100% !important;
+    }
+
+    /* raave_website4.html / raave_website5.html (hero-section) */
+    body.hero-page .hero-section {
+        height: var(--hero-h) !important;
+        min-height: 560px !important;
+        margin-top: 0 !important;
+    }
+
+    body.hero-page .hero-section .hero-content {
+        min-height: 100% !important;
+    }
+
+    body.hero-page .hero-section .hero-image {
+        height: 100% !important;
+        min-height: 100% !important;
+    }
+
+    /* raave_website7.html (thank you) */
+    body.hero-page .thank-section,
+    body .thank-section .thank-content {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .thank-section .thank-bg {
+        height: 100% !important;
+    }
+
+    body.hero-page .thank-section .thank-person {
+        top: 0 !important;
+        height: 100% !important;
+    }
+
+    /* raave_website8.html (gifting) */
+    body.hero-page section.hero {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page section.hero .hero-content {
+        height: 100% !important;
+        min-height: 100% !important;
+    }
+
+    body.hero-page section.hero .hero-image {
+        height: 100% !important;
+        min-height: 100% !important;
+    }
+
+    /* raave_website9.html (product care) */
+    body.hero-page .care-hero,
+    body .care-hero .care-hero-content {
+        height: var(--hero-h) !important;
+        min-height: var(--hero-h) !important;
+    }
+
+    body.hero-page .care-hero .care-hero-image {
+        height: 100% !important;
+    }
+
+    /* services.html */
+    body.hero-page .services-hero {
+        height: var(--hero-h) !important;
+        min-height: 560px !important;
+    }
+
+    body.hero-page .services-hero .services-hero-image {
+        height: 100% !important;
+    }
+
+    /* raave_website1.html: FAQ card starts below the picture (no overlap) */
+    body.hero-page .faq-main {
+        margin-top: 0 !important;
+    }
+
+    /* raave_website4.html: both picture layers grow with the hero so the picture fills the screen */
+    body.hero-page .hero-section::before {
+        width: 77% !important;
+    }
+
+    body.hero-page .hero-section .hero-foreground {
+        width: 86% !important;
+    }
+}
+
+/* Pages without a hero picture: keep the content clear of the fixed navbar (70px) */
+body.dress-details-page .dd-wrap {
+    padding-top: 110px !important;
+}
+
+.product-details-section {
+    padding-top: 110px !important;
+}
+
+.menu-page {
+    padding-top: 90px !important;
+}
+
+.authority-page {
+    padding-top: 94px !important;
+}
+
+.page-wrapper {
+    padding-top: 85px !important;
+}
+
+/* =========================================
+   CLICKABLE PRODUCT IMAGE (card-link)
+   Image ke <a> er vitore rakhle layout same thake
+========================================= */
+.card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   SECTION GAP (sob page)
+   Figma: section er majhe kalo faka = 100px (1440px screen e)
+   - .section-gap / .black-gap div ei map nibe
+   - Choto screen e choto hobe (minimum 40px)
+   - Map bodlate chaile shudhu --raave-section-gap bodlao
+========================================= */
+:root {
+    --raave-section-gap: clamp(40px, 6.95vw, 100px);
+}
+
+/* :where() = specificity 0, tai page er nijer rong/design-i thakbe */
+:where(.section-gap, .black-gap) {
+    display: block;
+    width: 100%;
+    background: #080808;
+}
+
+/* Uchchota sob page e ek (page er nijer 35/40/55px er bodole) */
+body .section-gap,
+body .black-gap {
+    height: var(--raave-section-gap) !important;
+    min-height: var(--raave-section-gap) !important;
+}
+
+/* Jekhane design e gap nei (raave_website5.html), sekhane lukano-i thakbe */
+body .black-gap.black-gap--hide {
+    display: none !important;
+}
+
+
+/* =========================================
+   FOOTER PANELS (Call Us / Email us / Create Your Account)
+   raave-final-fixes.js -> "FOOTER PANELS"
+   Log In panel (.lp-*) er design-i use kora, shudhu
+   notun jinish gulo (select, textarea, option...) ekhane.
+========================================= */
+.rp-overlay .lp-inner {
+    padding-bottom: 80px;
+}
+
+.rp-lead {
+    margin: -30px 0 30px;
+    color: #000;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.rp-lead a,
+.rp-small a {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.rp-lead.rp-gap {
+    margin: 28px 0 10px;
+    color: #6b6b6b;
+}
+
+.rp-small {
+    margin: 10px 0 24px;
+    color: #6b6b6b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Call Us: phone button */
+.rp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.rp-hours {
+    margin: 12px 0 30px;
+    color: #6b6b6b;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Call Us: Send An Email / Apple / WhatsApp */
+.rp-options {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #e5e5e5;
+}
+
+.rp-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 58px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #000;
+    font-size: 16px;
+    text-decoration: none;
+    transition: padding-left .25s ease;
+}
+
+.rp-option i {
+    width: 22px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.rp-option:hover {
+    padding-left: 8px;
+}
+
+/* Call Us: Need Help ? */
+.rp-help {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 40px;
+}
+
+.rp-help-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.rp-help a {
+    color: #000;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.rp-help a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* form: select + textarea (input er moto) */
+.rp-select {
+    position: relative;
+}
+
+.rp-select select {
+    width: 100%;
+    height: 60px;
+    padding: 0 50px 0 20px;
+    border: 1px solid #8a8a8a;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 17px;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.rp-select::after {
+    content: "";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-right: 1.5px solid #000;
+    border-bottom: 1.5px solid #000;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.rp-form textarea {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid #8a8a8a;
+    border-radius: 4px;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 17px;
+    resize: vertical;
+}
+
+.rp-select select:focus,
+.rp-form textarea:focus {
+    outline: 2px solid #000;
+    outline-offset: 0;
+}
+
+.rp-form input::placeholder,
+.rp-form textarea::placeholder {
+    color: #9a9a9a;
+}
+
+.rp-form .lp-signin {
+    margin-top: 28px;
+}
+
+/* phone: code + number */
+.rp-phone {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 12px;
+}
+
+/* checkbox */
+.rp-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.rp-check input {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    flex: none;
+    accent-color: #000;
+}
+
+.rp-form .rp-check label {
+    margin: 0;
+    color: #6b6b6b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* message */
+.rp-error {
+    color: #c0392b;
+}
+
+.lp-message.rp-msg {
+    color: #c0392b;
+}
+
+.lp-message.rp-msg.rp-good {
+    color: #6b6b6b;
+}
+
+.rp-success {
+    margin: 10px 0 0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+[hidden].rp-error,
+[hidden].rp-success,
+form[hidden].rp-form {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .rp-lead {
+        margin-top: -16px;
+    }
+
+    .rp-phone {
+        grid-template-columns: 110px 1fr;
+    }
+}
+
+/* Footer panel BAM pash theke: HELP er "call / email" link (JS: "rp-left" class) */
+.rp-overlay.rp-left .lp-panel {
+    right: auto;
+    left: 0;
+    transform: translateX(-100%);
+}
+
+.rp-overlay.rp-left.active .lp-panel {
+    transform: none;
+}
+
+/* =========================================================
+   LOG IN PAGE PANEL (all pages)
+   login.html dan pash theke ordhek screen jure (iframe)
+   JS: raave-final-fixes.js -> "LOG IN"
+========================================================= */
+.lpage-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+    visibility: hidden;
+    opacity: 0;
+    background: rgba(0, 0, 0, .6);
+    transition: opacity .35s ease, visibility .35s;
+}
+
+.lpage-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.lpage-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    min-width: 420px;
+    height: 100%;
+    background: #080808;
+    border-left: 1px solid rgba(200, 154, 93, .35);
+    box-shadow: -20px 0 60px rgba(0, 0, 0, .5);
+    transform: translateX(100%);
+    transition: transform .4s ease;
+}
+
+.lpage-overlay.active .lpage-panel {
+    transform: none;
+}
+
+.lpage-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #080808;
+}
+
+@media (max-width: 760px) {
+    .lpage-panel {
+        width: 100%;
+        min-width: 0;
+        border-left: 0;
+    }
+}
+
+/* =========================================================
+   FONT: sob lekha Times New Roman (Figma er moto)
+   input / button / textarea / select nijer font na niye
+   page er font nibe
+========================================================= */
+input, button, select, textarea, optgroup {
+    font-family: inherit;
+}

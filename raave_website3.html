@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Private Access | RAAVE</title>
+    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Browser Tab Logo / Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Browser favicon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --black: #080808;
+            --black2: #0d0d0d;
+            --section: #101010;
+            --gold: #b8894e;
+            --gold-light: #ddb16d;
+            --white: #ffffff;
+            --gray: #aaa;
+            --gap: 55px;
+        }
+
+        body {
+            background: var(--black);
+            color: #fff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .header-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #ddd;
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .header-item i {
+            color: #eee;
+            transition: .3s;
+        }
+
+        .header-item:hover,
+        .header-item:hover i {
+            color: var(--gold-light);
+        }
+
+        .header-logo {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+        }
+
+        .header-logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .side-menu {
+            position: fixed;
+
+            top: 0;
+            left: -420px;
+
+            width: 380px;
+            max-width: 88%;
+            height: 100vh;
+
+            background: #050505;
+
+            padding: 45px 35px;
+
+            border-right: 1px solid rgba(221, 177, 109, .35);
+
+            z-index: 1999;
+
+            transition: .4s ease;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 55px;
+        }
+
+        .side-menu-logo {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            letter-spacing: 4px;
+
+            color: var(--gold-light);
+
+            font-size: 22px;
+        }
+
+        .menu-close {
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        .side-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 27px;
+        }
+
+        .side-menu nav a {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 24px;
+            transition: .3s;
+        }
+
+        .side-menu nav a:hover,
+        .side-menu nav a.active {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .private-access-hero {
+            width: 100%;
+            min-height: 600px;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            background: #050505;
+
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+
+            top: 0;
+            right: 0;
+
+            width: 54%;
+            height: 100%;
+
+            overflow: hidden;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-image::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(90deg,
+                    #050505 0%,
+                    rgba(5, 5, 5, .50) 18%,
+                    rgba(5, 5, 5, .05) 50%);
+        }
+
+        .hero-container {
+            width: 90%;
+            max-width: 1450px;
+
+            margin: auto;
+
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-content {
+            width: 51%;
+            max-width: 750px;
+        }
+
+        .hero-small-title {
+            color: var(--gold-light);
+
+            font-size: 12px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-weight: 400;
+
+            font-size: clamp(45px, 5vw, 76px);
+
+            letter-spacing: 2px;
+            line-height: 1.05;
+
+            text-transform: uppercase;
+
+            margin-bottom: 30px;
+        }
+
+        .hero-title span {
+            color: var(--gold-light);
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            font-size: 15px;
+            line-height: 1.6;
+
+            color: #eee;
+
+            margin-bottom: 27px;
+        }
+
+        .gold-btn {
+            min-width: 190px;
+
+            padding: 15px 28px;
+
+            color: white;
+
+            border: 1px solid #d4aa6c;
+            border-radius: 6px;
+
+            background:
+                linear-gradient(90deg,
+                    #805e34,
+                    #d5aa69);
+
+            font-weight: 600;
+
+            transition: .3s;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-2px);
+
+            filter: brightness(1.12);
+
+            box-shadow: 0 8px 25px rgba(221, 177, 109, .15);
+        }
+
+        .invitation-only {
+            margin-top: 23px;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--gold-light);
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================================
+           BLACK GAP
+        ========================================================= */
+
+        .black-gap {
+            width: 100%;
+            height: var(--gap);
+
+            background: #080808;
+        }
+
+
+        /* =========================================================
+           PRIVATE ACCESS CARDS
+        ========================================================= */
+
+        .access-section {
+            padding: 40px 5% 70px;
+
+            background: #101010;
+        }
+
+        .section-title {
+            text-align: center;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(40px, 4vw, 60px);
+
+            font-weight: 400;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 65px;
+        }
+
+        .access-grid {
+            width: 100%;
+            max-width: 1450px;
+
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .access-card {
+            background: #070707;
+
+            border: 1px solid rgba(221, 177, 109, .45);
+
+            transition: .35s;
+
+            overflow: hidden;
+        }
+
+        .access-card:hover {
+            transform: translateY(-6px);
+
+            border-color: var(--gold-light);
+
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .5);
+        }
+
+        .access-card-image {
+            width: 100%;
+            aspect-ratio: 1 / 1.05;
+
+            overflow: hidden;
+
+            background: #151515;
+        }
+
+        .access-card-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform .5s;
+        }
+
+        .access-card:hover .access-card-image img {
+            transform: scale(1.04);
+        }
+
+        .access-card-content {
+            min-height: 240px;
+
+            padding: 25px 25px 22px;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .access-card h3 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-weight: 400;
+
+            font-size: 23px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .access-card p {
+            color: #aaa;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+        .card-arrow {
+            width: 40px;
+            height: 40px;
+
+            margin-top: auto;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid var(--gold-light);
+
+            border-radius: 50%;
+
+            color: white;
+
+            transition: .3s;
+        }
+
+        .access-card:hover .card-arrow {
+            background: var(--gold-light);
+            color: #080808;
+        }
+
+
+        /* =========================================================
+           REQUEST ACCESS
+        ========================================================= */
+
+        .request-section {
+            width: 90%;
+            max-width: 1450px;
+
+            margin: auto;
+
+            min-height: 700px;
+
+            display: grid;
+
+            grid-template-columns: 50% 50%;
+
+            background: #0d0d0d;
+
+            overflow: hidden;
+        }
+
+        .request-image {
+            min-height: 700px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .request-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .request-image::after {
+            content: "";
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(90deg,
+                    transparent 60%,
+                    #0d0d0d 100%);
+        }
+
+        .request-content {
+            padding: 45px 7%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .request-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(38px, 4vw, 58px);
+
+            font-weight: 400;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================================================
+           PROGRESS
+        ========================================================= */
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            margin-bottom: 28px;
+        }
+
+        .progress-track {
+            flex: 1;
+
+            height: 9px;
+
+            border-radius: 30px;
+
+            background: #565656;
+
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 33.333%;
+
+            height: 100%;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(90deg,
+                    #c99152,
+                    #efc485);
+
+            transition: width .35s ease;
+        }
+
+        .progress-number {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           FORM
+        ========================================================= */
+
+        .private-form {
+            width: 100%;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 58px;
+
+            margin-bottom: 18px;
+
+            padding: 0 20px;
+
+            background: #0b0b0b;
+
+            color: white;
+
+            border: 1px solid #555;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            transition: .3s;
+        }
+
+        textarea.form-control {
+            height: 95px;
+
+            padding-top: 18px;
+
+            resize: vertical;
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold-light);
+
+            box-shadow:
+                0 0 0 2px rgba(221, 177, 109, .06);
+        }
+
+        select.form-control {
+            appearance: auto;
+        }
+
+        select.form-control option {
+            background: #111;
+            color: white;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 15px;
+
+            margin-top: 3px;
+            margin-bottom: 25px;
+        }
+
+        .back-btn,
+        .next-btn {
+            min-width: 105px;
+
+            height: 50px;
+
+            border-radius: 7px;
+
+            transition: .3s;
+        }
+
+        .back-btn {
+            border: 1px solid #666;
+
+            background: transparent;
+
+            color: white;
+        }
+
+        .back-btn:hover {
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+
+        .next-btn {
+            border: 1px solid #d5aa69;
+
+            background:
+                linear-gradient(90deg,
+                    #79582f,
+                    #d7aa68);
+
+            color: white;
+
+            font-weight: 600;
+        }
+
+        .next-btn:hover {
+            filter: brightness(1.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 55px;
+
+            border: 1px solid #d5aa69;
+
+            border-radius: 6px;
+
+            color: white;
+
+            font-weight: 600;
+
+            background:
+                linear-gradient(90deg,
+                    #7d5b32,
+                    #d7aa68);
+
+            transition: .3s;
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.12);
+        }
+
+
+        /* =========================================================
+           BLACK ROSE BANNER - UPDATED
+           picture70.png FULL IMAGE
+        ========================================================= */
+
+        /* new */
+
+        .belonging-section {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #080808;
+        }
+
+        .belonging-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .belonging-content {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px;
+            text-align: center;
+        }
+
+        .belonging-content h2 {
+            margin: 0;
+
+            color: #ffffff;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(25px, 3vw, 48px);
+            font-weight: 400;
+            line-height: 1.45;
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+        }
+
+        .belonging-divider {
+            width: min(330px, 48%);
+
+            margin: 18px auto 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .belonging-divider span {
+            flex: 1;
+            height: 1px;
+
+            background: rgba(221, 177, 109, 0.55);
+        }
+
+        .belonging-divider i {
+            width: 9px;
+            height: 9px;
+
+            display: block;
+
+            border: 1px solid #ddb16d;
+
+            transform: rotate(45deg);
+        }
+
+        .belonging-content p {
+            margin: 0;
+
+            color: #bdbdbd;
+
+            font-size: clamp(11px, 1vw, 15px);
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 768px) {
+
+            .belonging-content {
+                padding: 15px;
+            }
+
+            .belonging-content h2 {
+                font-size: clamp(18px, 5vw, 32px);
+                line-height: 1.35;
+            }
+
+            .belonging-divider {
+                margin: 10px auto 8px;
+            }
+        }
+
+        /*  */
+
+
+        .belonging-section {
+            width: 90%;
+            max-width: 1450px;
+
+            margin: 0 auto;
+
+            position: relative;
+
+            background: #080808;
+
+            overflow: hidden;
+        }
+
+        .belonging-image {
+            width: 100%;
+            height: auto;
+
+            display: block;
+
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .footer-line {
+            width: 100%;
+            height: 1px;
+
+            position: relative;
+
+            margin-bottom: 45px;
+
+            background: rgba(221, 177, 109, .35);
+        }
+
+        .footer-line::after {
+            content: "✦";
+
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            background: #080808;
+
+            color: var(--gold-light);
+
+            padding: 0 15px;
+        }
+
+        .footer-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            color: var(--gold-light);
+
+            font-size: 19px;
+
+            font-weight: 400;
+
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+        }
+
+        .footer-title.underline {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+
+            font-size: 14px;
+
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+
+            padding-left: 4px;
+        }
+
+        .footer-links i {
+            width: 22px;
+
+            color: var(--gold-light);
+        }
+
+        .signup-text {
+            max-width: 290px;
+
+            color: #eee;
+
+            font-size: 14px;
+
+            line-height: 1.55;
+
+            margin-bottom: 20px;
+        }
+
+        .signup-text a {
+            text-decoration: underline;
+        }
+
+        .newsletter {
+            display: flex;
+
+            max-width: 320px;
+
+            height: 50px;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(221, 177, 109, .55);
+
+            border-radius: 7px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            min-width: 0;
+
+            padding: 0 15px;
+
+            background: transparent;
+
+            border: 0;
+            outline: 0;
+
+            color: white;
+        }
+
+        .newsletter button {
+            width: 60px;
+
+            border: 0;
+
+            background: var(--gold-light);
+
+            color: white;
+
+            font-size: 20px;
+        }
+
+        .newsletter button:hover {
+            background: #c59251;
+        }
+
+        .footer-copy {
+            text-align: center;
+        }
+
+        .footer-legal {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 22px;
+        }
+
+        .footer-legal a:hover {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .access-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-image {
+                width: 58%;
+            }
+
+            .hero-content {
+                width: 55%;
+            }
+        }
+
+
+        @media (max-width: 800px) {
+
+            :root {
+                --gap: 40px;
+            }
+
+            .header-item span {
+                display: none;
+            }
+
+            .header-logo img {
+                width: 45px;
+                height: 45px;
+            }
+
+
+            /* HERO */
+
+            .private-access-hero {
+                min-height: 650px;
+            }
+
+            .hero-image {
+                width: 100%;
+
+                opacity: .5;
+            }
+
+            .hero-image::after {
+                background:
+                    linear-gradient(90deg,
+                        rgba(5, 5, 5, .8),
+                        rgba(5, 5, 5, .25));
+            }
+
+            .hero-content {
+                width: 90%;
+            }
+
+
+            /* ACCESS */
+
+            .access-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+
+            /* REQUEST */
+
+            .request-section {
+                grid-template-columns: 1fr;
+            }
+
+            .request-image {
+                min-height: 550px;
+            }
+
+            .request-image::after {
+                background:
+                    linear-gradient(180deg,
+                        transparent 65%,
+                        #0d0d0d);
+            }
+
+
+            /* BLACK ROSE */
+
+            .belonging-section {
+                width: 90%;
+            }
+
+            .belonging-image {
+                width: 100%;
+                height: auto;
+            }
+
+            .footer-legal {
+                justify-content: center;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            .hero-title {
+                font-size: 39px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .access-section {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .request-section,
+            .belonging-section {
+                width: 100%;
+            }
+
+            .request-image {
+                min-height: 430px;
+            }
+
+            .request-content {
+                padding: 40px 22px;
+            }
+        }
+    </style>
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+
+    <!-- =========================================================
+         PRIVATE ACCESS - DESIGN MATCH (hero / cards / form / banner)
+         This block must stay AFTER the css links above, because
+         assets/css/styles.css also has a ".hero-image" and
+         ".hero-content" rule that was breaking this hero.
+    ========================================================= -->
+    <style>
+        /* ---------------------------------------------------------
+           HERO: text on the left, picture on the right (54%)
+        --------------------------------------------------------- */
+        .private-access-hero {
+            width: 100%;
+            height: auto;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        @media (min-width: 901px) {
+            body.hero-page .private-access-hero {
+                height: clamp(500px, 45vw, 760px) !important;
+                min-height: clamp(500px, 45vw, 760px) !important;
+            }
+
+            body.hero-page .private-access-hero .hero-image {
+                height: 100% !important;
+            }
+        }
+
+        .private-access-hero .hero-image {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: auto;
+            left: auto;
+            width: 54%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .private-access-hero .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .private-access-hero .hero-container {
+            width: 90%;
+            max-width: 1450px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        .private-access-hero .hero-content {
+            width: 54%;
+            max-width: 720px;
+            padding: 0;
+            text-align: left;
+            position: relative;
+            z-index: 5;
+        }
+
+        .private-access-hero .hero-small-title {
+            margin: 0 0 10px;
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .2px;
+            line-height: 1.3;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .private-access-hero .hero-title {
+            margin: 0 0 24px;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(36px, 4.35vw, 72px);
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.05;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        .private-access-hero .hero-title span {
+            color: var(--gold-light);
+        }
+
+        .private-access-hero .hero-description {
+            max-width: 470px;
+            margin: 0 0 28px;
+            color: #eeeeee;
+            font-size: 14px;
+            line-height: 1.45;
+            text-align: left;
+        }
+
+        .private-access-hero .gold-btn {
+            min-width: 177px;
+            padding: 13px 24px;
+            font-size: 13px;
+        }
+
+        .private-access-hero .invitation-only {
+            margin-top: 22px;
+            gap: 9px;
+            font-size: 10px;
+        }
+
+        .private-access-hero .invitation-only i {
+            font-size: 14px;
+        }
+
+
+        /* ---------------------------------------------------------
+           PRIVATE ACCESS CARDS
+        --------------------------------------------------------- */
+        .access-section .section-title {
+            font-size: clamp(34px, 3.7vw, 56px);
+            margin-bottom: 52px;
+        }
+
+        .access-grid {
+            gap: 20px;
+        }
+
+        .access-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(221, 177, 109, .28);
+        }
+
+        .access-card-image {
+            aspect-ratio: 250 / 232;
+            flex: 0 0 auto;
+        }
+
+        /* pictures are tall, so keep the TOP of every picture visible
+           (chess piece top, hair/head, face are no longer cut) */
+        .access-card-image img {
+            object-fit: cover;
+            object-position: center top !important;
+        }
+
+        /* 4th picture (face): move down a little so nose + lips are fully visible */
+        .access-grid .access-card:nth-child(4) .access-card-image img {
+            object-position: center 24% !important;
+        }
+
+        /* 1st + 2nd picture: these two images have a rounded frame drawn inside
+           the picture itself. Zoom in a little (the card already hides overflow)
+           so the rounded frame / round corners are cut off and not visible. */
+        .access-grid .access-card:nth-child(-n+2) .access-card-image img {
+            transform: scale(1.08);
+            transform-origin: center center;
+        }
+
+        .access-grid .access-card:nth-child(-n+2):hover .access-card-image img {
+            transform: scale(1.11);
+        }
+
+        .access-card-content {
+            flex: 1 1 auto;
+            min-height: 188px;
+            padding: 22px 20px 28px;
+        }
+
+        .access-card h3 {
+            margin-bottom: 12px;
+            font-size: 20px;
+            line-height: 1.2;
+        }
+
+        .access-card p {
+            margin-bottom: 20px;
+            font-size: 14.5px;
+            line-height: 1.55;
+        }
+
+        .card-arrow {
+            width: 34px;
+            height: 34px;
+            font-size: 13px;
+        }
+
+
+        /* ---------------------------------------------------------
+           REQUEST PRIVATE ACCESS (image + 3 step form)
+        --------------------------------------------------------- */
+        .request-section {
+            min-height: 616px;
+            grid-template-columns: 50% 50%;
+        }
+
+        .request-image {
+            min-height: 616px;
+        }
+
+        .request-content {
+            padding: 30px 0 30px 2.7%;
+            justify-content: center;
+        }
+
+        .request-content h2 {
+            margin-bottom: 22px;
+            font-size: clamp(28px, 3.5vw, 52px);
+            letter-spacing: 1px;
+            line-height: 1.15;
+        }
+
+        .progress-row {
+            margin-bottom: 24px;
+        }
+
+        .progress-track {
+            height: 8px;
+        }
+
+        .form-control {
+            height: 52px;
+            margin-bottom: 21px;
+            padding: 0 19px;
+            background: #0a0a0a;
+            border: 1px solid #4a4a4a;
+            border-radius: 8px;
+            font-size: 13.5px;
+        }
+
+        textarea.form-control {
+            height: 52px;
+            padding: 16px 19px;
+            line-height: 1.4;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            margin-top: 0;
+            margin-bottom: 26px;
+            gap: 14px;
+        }
+
+        .back-btn,
+        .next-btn {
+            min-width: 92px;
+            height: 44px;
+            font-size: 13px;
+        }
+
+        .submit-btn {
+            height: 44px;
+            font-size: 13px;
+        }
+
+
+        /* ---------------------------------------------------------
+           BLACK ROSE BANNER (picture70) - wide, same as design
+        --------------------------------------------------------- */
+        .belonging-section {
+            width: 90%;
+            max-width: 1450px;
+            margin: 0 auto;
+        }
+
+        .belonging-image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 5 / 1;
+            object-fit: cover;
+            object-position: center 42%;
+        }
+
+        .belonging-content h2 {
+            font-size: clamp(22px, 2.8vw, 46px);
+            line-height: 1.5;
+            letter-spacing: 1px;
+        }
+
+        .belonging-content p {
+            font-size: clamp(10px, 1.05vw, 15px);
+        }
+
+
+        /* ---------------------------------------------------------
+           TABLET
+        --------------------------------------------------------- */
+        @media (max-width: 1100px) {
+            .access-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .private-access-hero .hero-content {
+                width: 56%;
+            }
+        }
+
+        /* ---------------------------------------------------------
+           MOBILE / SMALL TABLET
+        --------------------------------------------------------- */
+        @media (max-width: 800px) {
+            .private-access-hero {
+                min-height: 600px;
+            }
+
+            .private-access-hero .hero-image {
+                width: 100%;
+                opacity: .5;
+            }
+
+            .private-access-hero .hero-content {
+                width: 92%;
+                max-width: none;
+            }
+
+            .private-access-hero .hero-title {
+                font-size: clamp(34px, 9vw, 52px);
+            }
+
+            .request-section {
+                grid-template-columns: 1fr;
+            }
+
+            .request-image {
+                min-height: 480px;
+            }
+
+            .request-content {
+                padding: 36px 6% 40px;
+            }
+
+            .belonging-image {
+                aspect-ratio: 16 / 9;
+            }
+
+            .belonging-content h2 {
+                font-size: clamp(16px, 4.6vw, 30px);
+                line-height: 1.35;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .private-access-hero .hero-small-title {
+                font-size: 10px;
+            }
+
+            .private-access-hero .hero-description {
+                font-size: 13px;
+            }
+
+            .request-image {
+                min-height: 380px;
+            }
+
+            .request-content {
+                padding: 36px 22px 40px;
+            }
+        }
+    </style>
+
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+            <!-- ===== REQUEST PRIVATE ACCESS: title + progress bar (Figma) + banner er upore gap ===== -->
+        <style>
+            /* form er pichoner alada kalo background soriye deya - page er rong-i thake */
+            .request-section,
+            .request-content {
+                background: transparent !important;
+            }
+
+            /* chobir dan pasher fade ekhon page er rong e mile (alada patti nei) */
+            @media (min-width: 801px) {
+                .request-image::after {
+                    background: linear-gradient(90deg, transparent 60%, #080808 100%) !important;
+                }
+            }
+
+            /* "Request Private Access" title: Figma er moto boro, halka letter-spacing */
+            .request-content h2 {
+                margin: 0 0 clamp(26px, 3.2vw, 46px) !important;
+                color: #ffffff !important;
+                font-family: "Times New Roman", Tinos, Times, serif !important;
+                font-size: clamp(30px, 3.7vw, 56px) !important;
+                font-weight: 400 !important;
+                line-height: 1.1 !important;
+                letter-spacing: 2px !important;
+            }
+
+            /* progress bar: form er box gulor soman chora, number dan pashe */
+            .progress-row {
+                gap: 10px !important;
+                margin-bottom: clamp(22px, 2.4vw, 34px) !important;
+            }
+
+            .progress-track {
+                height: 10px !important;
+                border-radius: 30px !important;
+                background: #3d3d3d !important;
+                overflow: hidden !important;
+                display: flex !important;
+                justify-content: flex-end !important;   /* bhorat DAN theke shuru */
+            }
+
+            /* gold bar DAN theke BAM dike ashe (step barle bam dike lomba hoy) */
+            .progress-bar {
+                margin-left: auto !important;
+                background: #d4aa6c !important;
+                border-radius: 30px !important;
+                transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+                animation: raaveBarIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+                transform-origin: right center;
+            }
+
+            @keyframes raaveBarIn {
+                from { transform: scaleX(0); }
+                to   { transform: scaleX(1); }
+            }
+
+            .progress-number {
+                color: #b5b5b5 !important;
+                font-size: 14px !important;
+                min-width: 22px;
+            }
+
+            /* form + banner er majhe page er baki jaygar moto same gap (55px / mobile 40px) */
+            .request-section {
+                margin-bottom: var(--gap) !important;
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .progress-bar { animation: none; }
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== FORM: double frame bad + First Name / Email nicher box gulor moto ===== -->
+        <style>
+            /* click korle shudhu ekta sonali border (bairer 2nd frame / outline / shadow bad) */
+            .request-content .form-control:focus,
+            .request-content .form-control:focus-visible,
+            .request-content .form-control:active {
+                outline: none !important;
+                box-shadow: none !important;
+                border: 1px solid var(--gold-light) !important;
+            }
+
+            /* First Name + Email: nicher select box gulor moto lekha (shada, same size, same faka) */
+            .request-content #firstName,
+            .request-content #email {
+                padding-left: 31px !important;
+                color: #ffffff !important;
+                font-size: 15px !important;
+                font-weight: 600 !important;
+            }
+            .request-content #firstName::placeholder,
+            .request-content #email::placeholder {
+                color: #ffffff !important;
+                opacity: 1 !important;
+                font-weight: 600 !important;
+            }
+
+            /* browser autofill e box er rong bodlay na */
+            .request-content #firstName:-webkit-autofill,
+            .request-content #email:-webkit-autofill {
+                -webkit-text-fill-color: #ffffff !important;
+                -webkit-box-shadow: 0 0 0 1000px #0a0a0a inset !important;
+                caret-color: #ffffff;
+                transition: background-color 9999s ease 0s;
+            }
+        </style>
+    </head>
+
+<body class="hero-page">
+    <header class="raave-header">
+        <div class="header-inner">
+            <!-- LEFT SIDE -->
+            <div class="header-left">
+                <button class="header-link" id="menuButton" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>Menu</span>
+                </button>
+                <!-- <button class="header-link" id="searchButton" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button> -->
+                <a class="header-link" href="midnight__authoraty.html">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+            </div>
+            <!-- =============================================
+         CENTER LOGO - logo1.png
+    ============================================== -->
+            <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+            </a>
+            <!-- RIGHT SIDE -->
+            <div class="header-right">
+                <button aria-label="Wishlist" class="header-icon" type="button">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button aria-label="Shopping Bag" class="header-icon" type="button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+                <a class="login-link" href="login.html">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Log In</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    <!-- =========================================================
+     SIDE MENU
+========================================================= -->
+
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-top">
+            <div class="side-menu-logo">
+                RAAVE
+            </div>
+            <div class="menu-close" id="menuClose">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+        <nav>
+            <a href="home.html">
+                Home
+            </a>
+            <a href="aboutus.html">
+                About Us
+            </a>
+            <a href="#">
+                Service
+            </a>
+            <a href="#">
+                Collections
+            </a>
+            <a href="#">
+                Private Advisor
+            </a>
+            <a class="active" href="#">
+                Private Access
+            </a>
+            <a href="#">
+                Journal
+            </a>
+        </nav>
+    </aside>
+    <!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+    <!-- =========================================================
+     HERO
+     Change picture64.png if your filename is different
+========================================================= -->
+    <section class="private-access-hero">
+        <div class="hero-image">
+            <img alt="RAAVE Private Access" src="assets/images/picture64.png" />
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-small-title">
+                    Not Everyone Enters. Some Are Chosen.
+                </p>
+                <h1 class="hero-title">
+
+                    Private
+                    <span>Access</span>
+                </h1>
+                <p class="hero-description">
+
+                    RAAVE Private Access Is An Exclusive World Of
+                    Experiences, Crafted For Women Who Live With
+                    Intention, Presence And Quiet Power.
+
+                </p>
+                <button class="gold-btn" id="requestInvitation" type="button">
+
+                    Request Invitation
+
+                </button>
+                <div class="invitation-only">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>
+                        Invitation Only
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- BLACK GAP -->
+    <div class="black-gap"></div>
+    <!-- =========================================================
+     PRIVATE ACCESS CARDS
+========================================================= -->
+    <section class="access-section">
+        <h2 class="section-title">
+            Private Access
+        </h2>
+        <div class="access-grid">
+            <!-- CARD 01 -->
+            <article class="access-card">
+                <div class="access-card-image">
+                    <img alt="Secret" src="assets/images/picture65.png" />
+                </div>
+                <div class="access-card-content">
+                    <h3>
+                        Secret
+                    </h3>
+                    <p>
+                        Personalized Wardrobe Curation That
+                        Reflects Your Identity.
+                    </p>
+                    <!-- Click -> raave_website4.html -->
+                    <a aria-label="Secret" class="card-arrow" href="raave_website4.html">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            <!-- CARD 02 -->
+            <article class="access-card">
+                <div class="access-card-image">
+                    <img alt="Elite" src="assets/images/picture66.png" />
+                </div>
+                <div class="access-card-content">
+                    <h3>
+                        Elite
+                    </h3>
+                    <p>
+                        The Right Look For The Right Room.
+                        Corporate, Social, Or Private.
+                    </p>
+                    <!-- Click -> raave_website4.html -->
+                    <a aria-label="Elite" class="card-arrow" href="raave_website4.html">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            <!-- CARD 03 -->
+            <article class="access-card">
+                <div class="access-card-image">
+                    <img alt="Intimate" src="assets/images/picture67.png" />
+                </div>
+                <div class="access-card-content">
+                    <h3>
+                        Intimate
+                    </h3>
+                    <p>
+                        Posture, Energy, And Aura That
+                        Command Attention Without Nods.
+                    </p>
+                    <!-- Click -> raave_website4.html -->
+                    <a aria-label="Intimate" class="card-arrow" href="raave_website4.html">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            <!-- CARD 04 -->
+            <article class="access-card">
+                <div class="access-card-image">
+                    <img alt="Emotionally Magnetic" src="assets/images/picture68.png" />
+                </div>
+                <div class="access-card-content">
+                    <h3>
+                        Emotionally<br />
+                        Magnetic
+                    </h3>
+                    <p>
+                        Personalized Wardrobe Curation That
+                        Reflects Your Identity.
+                    </p>
+                    <a aria-label="Emotionally Magnetic" class="card-arrow" href="raave_website4.html">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </section>
+    <!-- BLACK GAP -->
+    <div class="black-gap"></div>
+    <!-- =========================================================
+     REQUEST PRIVATE ACCESS
+========================================================= -->
+    <section class="request-section" id="requestSection">
+        <!-- LEFT IMAGE -->
+        <div class="request-image">
+            <img alt="Request Private Access" src="assets/images/picture69.png" />
+        </div>
+        <!-- RIGHT FORM -->
+        <div class="request-content">
+            <h2>
+                Request Private Access
+            </h2>
+            <!-- PROGRESS -->
+            <div class="progress-row">
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <span class="progress-number" id="progressNumber">
+
+                    1/3
+
+                </span>
+            </div>
+            <form class="private-form" id="privateAccessForm">
+                <!-- =================================================
+                 STEP 1
+            ================================================== -->
+                <div class="form-step active" data-step="1">
+                    <input class="form-control" id="firstName" placeholder="First Name" type="text" />
+                    <input class="form-control" id="email" placeholder="Email" type="email" />
+                    <select class="form-control" id="lifestyle">
+                        <option value="">
+                            What Defines Your Lifestyle?
+                        </option>
+                        <option value="Luxury &amp; Private">
+                            Luxury &amp; Private
+                        </option>
+                        <option value="Corporate">
+                            Corporate
+                        </option>
+                        <option value="Creative">
+                            Creative
+                        </option>
+                        <option value="Travel">
+                            Travel
+                        </option>
+                        <option value="Social">
+                            Social
+                        </option>
+                    </select>
+                    <select class="form-control" id="experience">
+                        <option value="">
+                            Which Experiences Matter Most To You?
+                        </option>
+                        <option value="Private Styling">
+                            Private Styling
+                        </option>
+                        <option value="Exclusive Events">
+                            Exclusive Events
+                        </option>
+                        <option value="Luxury Gifting">
+                            Luxury Gifting
+                        </option>
+                        <option value="Wardrobe Advisory">
+                            Wardrobe Advisory
+                        </option>
+                    </select>
+                    <textarea class="form-control" id="interest"
+                        placeholder="Why Are You Interested In RAAVE Private Access?"></textarea>
+                </div>
+                <!-- =================================================
+                 STEP 2
+            ================================================== -->
+                <div class="form-step" data-step="2">
+                    <select class="form-control" id="city">
+                        <option value="">
+                            Preferred City / Location
+                        </option>
+                        <option value="Dhaka">
+                            Dhaka
+                        </option>
+                        <option value="Chattogram">
+                            Chattogram
+                        </option>
+                        <option value="Sylhet">
+                            Sylhet
+                        </option>
+                        <option value="International">
+                            International
+                        </option>
+                    </select>
+                    <select class="form-control" id="occasion">
+                        <option value="">
+                            Preferred Private Experience
+                        </option>
+                        <option value="Private Styling">
+                            Private Styling
+                        </option>
+                        <option value="Private Event">
+                            Private Event
+                        </option>
+                        <option value="Wardrobe Advisory">
+                            Wardrobe Advisory
+                        </option>
+                        <option value="Luxury Gifting">
+                            Luxury Gifting
+                        </option>
+                    </select>
+                    <input class="form-control" id="contact" placeholder="Preferred Contact Number" type="text" />
+                    <textarea class="form-control" id="expectation"
+                        placeholder="Tell Us What You Expect From RAAVE"></textarea>
+                </div>
+                <!-- =================================================
+                 STEP 3
+            ================================================== -->
+                <div class="form-step" data-step="3">
+                    <select class="form-control" id="contactMethod">
+                        <option value="">
+                            Preferred Contact Method
+                        </option>
+                        <option value="Email">
+                            Email
+                        </option>
+                        <option value="Phone">
+                            Phone
+                        </option>
+                        <option value="Private Meeting">
+                            Private Meeting
+                        </option>
+                    </select>
+                    <input class="form-control" id="preferredDate" onblur="if(!this.value)this.type='text'"
+                        onfocus="this.type='datetime-local'" placeholder="Preferred Date / Time" type="text" />
+                    <textarea class="form-control" id="message"
+                        placeholder="Anything Else You Would Like Us To Know?"></textarea>
+                </div>
+                <!-- BUTTONS -->
+                <div class="form-buttons">
+                    <button class="back-btn" id="backButton" type="button">
+
+                        Back
+
+                    </button>
+                    <button class="next-btn" id="nextButton" type="button">
+
+                        Next
+
+                    </button>
+                </div>
+                <button class="submit-btn" id="submitButton" type="submit">
+
+                    Request Submit
+
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- =========================================================
+     BLACK ROSE BANNER
+     YOUR MARKED IMAGE AREA
+========================================================= -->
+    <!-- <section class="belonging-section">
+
+    <img src="assets/images/picture70.png"
+         alt="RAAVE Private Access - This Is More Than Access"
+         class="belonging-image">
+
+</section> -->
+    <section class="belonging-section">
+        <img alt="RAAVE Private Access" class="belonging-image" src="assets/images/picture70.png" />
+        <div class="belonging-content">
+            <h2>
+                THIS IS MORE THAN ACCESS.<br />
+                THIS IS BELONGING
+            </h2>
+            <div class="belonging-divider">
+                <span></span>
+                <i></i>
+                <span></span>
+            </div>
+            <p>RAAVE PRIVATE ACCESS</p>
+        </div>
+    </section>
+    <!-- =========================================================
+     BLACK GAP BEFORE FOOTER
+========================================================= -->
+    <div class="black-gap"></div>
+    <!-- =========================================================
+     FOOTER
+========================================================= -->
+
+    <!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+            /* =====================================================
+               SIDE MENU
+            ===================================================== */
+
+            const menuButton =
+                document.getElementById("menuButton");
+
+            const menuClose =
+                document.getElementById("menuClose");
+
+            const sideMenu =
+                document.getElementById("sideMenu");
+
+            const menuOverlay =
+                document.getElementById("menuOverlay");
+
+
+            function openMenu() {
+
+                sideMenu?.classList.add("active");
+
+                menuOverlay.classList.add("active");
+
+                document.body.style.overflow = "hidden";
+
+            }
+
+
+            function closeMenu() {
+
+                sideMenu?.classList.remove("active");
+
+                menuOverlay.classList.remove("active");
+
+                document.body.style.overflow = "";
+
+            }
+
+
+            if (menuButton) {
+
+                menuButton.addEventListener(
+                    "click",
+                    openMenu
+                );
+
+            }
+
+
+            if (menuClose) {
+
+                menuClose?.addEventListener(
+                    "click",
+                    closeMenu
+                );
+
+            }
+
+
+            if (menuOverlay) {
+
+                menuOverlay?.addEventListener(
+                    "click",
+                    closeMenu
+                );
+
+            }
+
+
+            document.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (event.key === "Escape") {
+
+                        closeMenu();
+
+                    }
+
+                }
+            );
+
+
+            /* =====================================================
+               REQUEST INVITATION
+            ===================================================== */
+
+            const requestInvitation =
+                document.getElementById(
+                    "requestInvitation"
+                );
+
+            const requestSection =
+                document.getElementById(
+                    "requestSection"
+                );
+
+
+            if (requestInvitation && requestSection) {
+
+                requestInvitation.addEventListener(
+                    "click",
+                    function () {
+
+                        requestSection.scrollIntoView({
+
+                            behavior: "smooth",
+
+                            block: "start"
+
+                        });
+
+                    }
+                );
+
+            }
+
+
+            /* =====================================================
+               MULTI STEP FORM
+            ===================================================== */
+
+            const steps =
+                document.querySelectorAll(
+                    ".form-step"
+                );
+
+            const nextButton =
+                document.getElementById(
+                    "nextButton"
+                );
+
+            const backButton =
+                document.getElementById(
+                    "backButton"
+                );
+
+            const progressBar =
+                document.getElementById(
+                    "progressBar"
+                );
+
+            const progressNumber =
+                document.getElementById(
+                    "progressNumber"
+                );
+
+            const privateAccessForm =
+                document.getElementById(
+                    "privateAccessForm"
+                );
+
+
+            let currentStep = 1;
+
+
+            function updateStep() {
+
+                steps.forEach(function (step) {
+
+                    const stepNumber =
+                        Number(step.dataset.step);
+
+                    step.classList.toggle(
+                        "active",
+                        stepNumber === currentStep
+                    );
+
+                });
+
+
+                if (progressNumber) {
+
+                    progressNumber.textContent =
+                        currentStep + "/3";
+
+                }
+
+
+                if (progressBar) {
+
+                    progressBar.style.width =
+                        ((currentStep / 3) * 100) + "%";
+
+                }
+
+
+                if (backButton) {
+
+                    if (currentStep === 1) {
+
+                        backButton.style.opacity = ".65";
+
+                        backButton.disabled = true;
+
+                    } else {
+
+                        backButton.style.opacity = "1";
+
+                        backButton.disabled = false;
+
+                    }
+
+                }
+
+
+                if (nextButton) {
+
+                    if (currentStep === 3) {
+
+                        nextButton.style.display = "none";
+
+                    } else {
+
+                        nextButton.style.display = "block";
+
+                    }
+
+                }
+
+            }
+
+
+            function validateFirstStep() {
+
+                if (currentStep !== 1) {
+
+                    return true;
+
+                }
+
+
+                const firstName =
+                    document
+                        .getElementById("firstName")
+                        .value
+                        .trim();
+
+
+                const email =
+                    document
+                        .getElementById("email")
+                        .value
+                        .trim();
+
+
+                const lifestyle =
+                    document
+                        .getElementById("lifestyle")
+                        .value;
+
+
+                const experience =
+                    document
+                        .getElementById("experience")
+                        .value;
+
+
+                const interest =
+                    document
+                        .getElementById("interest")
+                        .value
+                        .trim();
+
+
+                if (
+                    !firstName ||
+                    !email ||
+                    !lifestyle ||
+                    !experience ||
+                    !interest
+                ) {
+
+                    alert(
+                        "Please complete all required fields before continuing."
+                    );
+
+                    return false;
+
+                }
+
+
+                return true;
+
+            }
+
+
+            if (nextButton) {
+
+                nextButton.addEventListener(
+                    "click",
+                    function () {
+
+                        if (!validateFirstStep()) {
+
+                            return;
+
+                        }
+
+
+                        if (currentStep < 3) {
+
+                            currentStep++;
+
+                            updateStep();
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+            if (backButton) {
+
+                backButton.addEventListener(
+                    "click",
+                    function () {
+
+                        if (currentStep > 1) {
+
+                            currentStep--;
+
+                            updateStep();
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+            if (privateAccessForm) {
+
+                privateAccessForm.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+
+                        if (!validateFirstStep()) {
+
+                            currentStep = 1;
+
+                            updateStep();
+
+                            return;
+
+                        }
+
+
+                        alert(
+                            "Thank you. Your RAAVE Private Access request has been submitted."
+                        );
+
+
+                        privateAccessForm.reset();
+
+
+                        currentStep = 1;
+
+                        updateStep();
+
+
+                        const preferredDate =
+                            document.getElementById(
+                                "preferredDate"
+                            );
+
+
+                        if (preferredDate) {
+
+                            preferredDate.type = "text";
+
+                        }
+
+                    }
+                );
+
+            }
+
+
+            updateStep();
+
+
+            /* =====================================================
+               NEWSLETTER
+            ===================================================== */
+
+            const newsletterForm =
+                document.getElementById(
+                    "newsletterForm"
+                );
+
+
+            if (newsletterForm) {
+
+                newsletterForm?.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+
+                        const newsletterEmail =
+                            document
+                                .getElementById(
+                                    "newsletterEmail"
+                                )
+                                .value
+                                .trim();
+
+
+                        if (!newsletterEmail) {
+
+                            alert(
+                                "Please enter your email."
+                            );
+
+                            return;
+
+                        }
+
+
+                        alert(
+                            "Thank you for joining RAAVE."
+                        );
+
+
+                        newsletterForm.reset();
+
+                    }
+                );
+
+            }
+
+
+            /* =====================================================
+               IMAGE ERROR CHECK
+            ===================================================== */
+
+            const allImages =
+                document.querySelectorAll("img");
+
+
+            allImages.forEach(function (image) {
+
+                image.addEventListener(
+                    "error",
+                    function () {
+
+                        console.warn(
+                            "Image not found:",
+                            image.getAttribute("src")
+                        );
+
+                    }
+                );
+
+            });
+
+        });
+    </script>
+    <footer class="footer" id="footer">
+        <!-- TOP DECORATION -->
+        <div class="footer-top-line">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+        </div>
+        <div class="footer-grid">
+            <!-- =================================================
+         HELP
+    ================================================== -->
+            <div class="footer-column">
+                <h3>HELP</h3>
+                <p class="footer-help-text">
+                    You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                </p>
+                <a href="Ravve_website4.html">
+                    <i class="fa-regular fa-circle-question"></i>
+                    Faq's
+                </a>
+                <a href="raave_website9.html">
+                    <i class="fa-solid fa-cube"></i>
+                    Product care
+                </a>
+                <a href="raave_website10.html">
+                    <i class="fa-solid fa-headphones"></i>
+                    Client Care
+                </a>
+            </div>
+            <!-- =================================================
+         SERVICE
+    ================================================== -->
+            <div class="footer-column">
+                <h3>SERVICE</h3>
+                <a href="raave_website2.html">
+                    <i class="fa-regular fa-user"></i>
+                    Private Consultation
+                </a>
+                <a href="raave_website8.html">
+                    <i class="fa-solid fa-gift"></i>
+                    Art Of Gifting
+                </a>
+                <a href="raave_website3.html">
+                    <i class="fa-solid fa-key"></i>
+                    Private Access
+                </a>
+            </div>
+            <!-- =================================================
+         ABOUT US
+    ================================================== -->
+            <div class="footer-column">
+                <!-- <h3>
+                    <u>
+                        ABOUT US
+                    </u>
+                </h3> -->
+                <h3>
+                    <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                        <u>ABOUT US</u>
+                    </a>
+                </h3>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-map"></i>
+                    Our Story
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-solid fa-lines-leaning"></i>
+                    Behind the Brand
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-newspaper"></i>
+                    Journal
+                </a>
+            </div>
+            <!-- =================================================
+         EMAIL SIGN UP
+    ================================================== -->
+            <div class="footer-column email-column">
+                <h3>EMAIL SIGN UP</h3>
+                <!-- <p>
+                    <u>
+                        Sign up
+                    </u>
+                    for Raave emails and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p> -->
+                <p>
+                    <a href="email1.html" class="footer-hover-link">Sign up</a>
+                    for Raave
+                    <a href="email1.html" class="footer-hover-link">emails</a>
+                    and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p>
+                <button aria-controls="followSocial"
+                        aria-expanded="false"
+                        class="follow-toggle"
+                        id="followToggle"
+                        type="button">Follow Us</button>
+            </div>
+        </div>
+        <div class="footer-social" id="followSocial" hidden>
+            <button aria-label="Close Follow Us" class="follow-close" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a aria-label="Instagram"
+                   href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a aria-label="Facebook"
+                   href="https://www.facebook.com/profile.php?id=61585353377336"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a aria-label="YouTube"
+                   href="https://www.youtube.com/@CustomizeYourLifestyle"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a aria-label="LinkedIn"
+                   href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        <!-- =================================================
+     FOOTER BOTTOM
+    ================================================== -->
+        <div class="footer-bottom">
+            <!-- <p>© International English</p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+            <p>
+                <i class="fa-solid fa-globe"></i>
+                International (English)
+            </p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p>
+            <div>
+                <a href="home.html#footer">Sitemap</a>
+                <a href="home.html#footer">Legal &amp; Privacy</a>
+                <a href="home.html#footer">Cookies</a>
+            </div>
+        </div>
+        <!-- Developer Credit -->
+        <div class="developer-credit">
+            <span>Designed &amp; Developed by</span>
+            <a class="developer-name"
+               href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+               rel="noopener noreferrer"
+               target="_blank">Md. Tajuddin</a>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/raave-final-fixes.js" defer></script>
+        <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+    </body>
+
+</html>

@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Private Ritual | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <!-- FONT AWESOME -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <style>
+        /* =========================================================
+           01. RESET + VARIABLES
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --black: #080808;
+            --black-soft: #0c0b0a;
+
+            --gold: #c89a5d;
+            --gold-light: #ddb477;
+
+            --white: #ffffff;
+            --text: #d7d7d7;
+            --muted: #999999;
+
+            /* SAME BLACK GAP BETWEEN SECTIONS */
+            --section-gap: 55px;
+
+            --container: 1450px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+
+            background: var(--black);
+            color: var(--white);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            border: 0;
+        }
+
+        .header-item {
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            color: #e6e6e6;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition:
+                color .3s ease,
+                transform .3s ease;
+        }
+
+        .header-item i {
+            color: var(--gold-light);
+
+            transition:
+                color .3s ease,
+                transform .3s ease;
+        }
+
+        .header-item:hover {
+            color: var(--gold-light);
+        }
+
+        .header-item:hover i {
+            color: var(--gold-light);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* CENTER LOGO */
+
+        .header-logo {
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            width: 55px;
+            height: 55px;
+
+            object-fit: contain;
+        }
+
+        .side-menu {
+            position: fixed;
+
+            top: 0;
+            left: -420px;
+
+            width: 380px;
+            max-width: 88%;
+
+            height: 100vh;
+
+            padding: 50px 38px;
+
+            background: #050505;
+
+            border-right: 1px solid rgba(200, 154, 93, .35);
+
+            transition: left .4s ease;
+
+            z-index: 1999;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            margin-bottom: 60px;
+        }
+
+        .side-menu-logo {
+            color: var(--gold-light);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 22px;
+            letter-spacing: 4px;
+        }
+
+        .menu-close {
+            color: #fff;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+            transition: .3s ease;
+        }
+
+        .menu-close:hover {
+            color: var(--gold-light);
+
+            transform: rotate(90deg);
+        }
+
+        .side-menu nav {
+            display: flex;
+            flex-direction: column;
+
+            gap: 28px;
+        }
+
+        .side-menu nav a {
+            color: #fff;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 25px;
+
+            transition:
+                color .3s ease,
+                transform .3s ease;
+        }
+
+        .side-menu nav a:hover,
+        .side-menu nav a.active {
+            color: var(--gold-light);
+
+            transform: translateX(6px);
+        }
+
+
+        /* =========================================================
+           04. HERO
+        ========================================================= */
+
+        .private-hero {
+            width: 100%;
+
+            height: 640px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #17100c;
+        }
+
+        .private-hero-image {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            z-index: 1;
+        }
+
+        .private-hero-overlay {
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, .22),
+                    rgba(0, 0, 0, .08),
+                    rgba(0, 0, 0, .15));
+
+            z-index: 2;
+        }
+
+        .private-hero-content {
+            position: absolute;
+
+            left: 50%;
+            top: 79% !important;
+
+            transform: translate(-50%, -50%);
+
+            width: 90%;
+
+            text-align: center;
+
+            z-index: 3;
+        }
+
+        .hero-kicker {
+            margin-bottom: 20px;
+
+            color: #e5d2b5;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 16px;
+
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            margin-bottom: 30px;
+
+            color: #fff;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(40px, 5vw, 70px);
+
+            font-weight: 400;
+
+            letter-spacing: 2px;
+        }
+
+        .hero-link {
+            display: inline-block;
+
+            color: #fff;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 14px;
+
+            text-decoration: underline;
+            text-underline-offset: 6px;
+
+            transition: color .3s ease;
+        }
+
+        .hero-link:hover {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           05. BLACK GAP
+        ========================================================= */
+
+        .section-gap {
+            display: block;
+
+            width: 100%;
+
+            height: var(--section-gap);
+            min-height: var(--section-gap);
+
+            background: var(--black);
+
+            flex: 0 0 var(--section-gap);
+        }
+
+
+        /* =========================================================
+           06. PRIVATE RITUAL COLLECTION
+        ========================================================= */
+
+        .ritual-section {
+            width: 100%;
+
+            background: var(--black);
+
+            padding: 0 5%;
+        }
+
+        .ritual-container {
+            width: 100%;
+            max-width: var(--container);
+
+            margin: 0 auto;
+        }
+
+        .ritual-title {
+            padding-top: 8px;
+            margin-bottom: 55px;
+
+            text-align: center;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(40px, 4vw, 62px);
+
+            font-weight: 400;
+
+            letter-spacing: 1px;
+        }
+
+
+        /* =========================================================
+           07. FEATURED PRODUCT ROW
+        ========================================================= */
+
+        .featured-layout {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+
+            margin-bottom: 35px;
+        }
+
+        .featured-large {
+            min-height: 810px;
+        }
+
+        .featured-side {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* =========================================================
+           08. PRODUCT CARD
+        ========================================================= */
+
+        .product-card {
+            width: 100%;
+
+            text-align: center;
+        }
+
+        .product-image {
+            position: relative;
+
+            width: 100%;
+
+            overflow: hidden;
+
+            background: #17100b;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: top center;
+
+            transition:
+                transform .55s ease,
+                filter .4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.025);
+
+            filter: brightness(.9);
+        }
+
+        .featured-large .product-image {
+            height: 760px;
+        }
+
+        .featured-side .product-image {
+            height: 345px;
+        }
+
+        .product-name {
+            margin-top: 13px;
+
+            color: #f2f2f2;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 16px;
+            font-weight: 400;
+
+            transition: color .3s ease;
+        }
+
+        .product-card:hover .product-name {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           09. STANDARD FOUR COLUMN PRODUCT GRID
+        ========================================================= */
+
+        .product-grid-four {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+
+            margin-bottom: 35px;
+        }
+
+        .product-grid-four .product-image {
+            height: 540px;
+        }
+
+
+        /* =========================================================
+           10. SECOND FEATURED LAYOUT
+        ========================================================= */
+
+        .featured-layout.second {
+            margin-top: 15px;
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================================================
+           11. FINAL PRODUCT ROW
+        ========================================================= */
+
+        .final-product-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .final-product-grid .product-image {
+            height: 540px;
+        }
+
+        .footer-title {
+            margin-bottom: 22px;
+
+            color: var(--gold-light);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 18px;
+            font-weight: 400;
+
+            text-transform: uppercase;
+        }
+
+        .footer-title.underline {
+            text-decoration: underline;
+
+            text-underline-offset: 4px;
+        }
+
+        .footer-links {
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+
+            color: #e3e3e3;
+
+            font-size: 14px;
+
+            transition:
+                color .3s ease,
+                transform .3s ease;
+        }
+
+        .footer-links i {
+            width: 25px;
+
+            color: var(--gold-light);
+
+            transition:
+                color .3s ease,
+                transform .3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+
+            transform: translateX(5px);
+        }
+
+        .footer-links a:hover i {
+            transform: scale(1.1);
+        }
+
+
+        /* EMAIL */
+
+        .email-text {
+            max-width: 290px;
+
+            margin-bottom: 20px;
+
+            color: #e3e3e3;
+
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .email-text a {
+            text-decoration: underline;
+        }
+
+        .email-text a:hover {
+            color: var(--gold-light);
+        }
+
+        .newsletter-form {
+            display: flex;
+
+            width: 100%;
+            max-width: 320px;
+
+            height: 48px;
+
+            border: 1px solid rgba(200, 154, 93, .55);
+
+            border-radius: 7px;
+
+            overflow: hidden;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 0 15px;
+
+            border: 0;
+            outline: 0;
+
+            background: transparent;
+
+            color: #fff;
+        }
+
+        .newsletter-form input::placeholder {
+            color: #888;
+        }
+
+        .newsletter-form button {
+            width: 58px;
+
+            background: var(--gold-light);
+
+            color: #fff;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            transition:
+                background .3s ease,
+                color .3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #fff;
+
+            color: #080808;
+        }
+
+
+
+        /* new add start */
+        /* =========================================================
+   PRODUCT IMAGE WITH BACKGROUND - FINAL FIX
+========================================================= */
+
+        .product-image-wrap {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+
+            background-color: #17100b;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            isolation: isolate;
+        }
+
+
+        /* =========================================================
+   BACKGROUND IMAGE
+   Picture114.png
+========================================================= */
+
+        .product-image-wrap .product-background {
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            display: block;
+
+            z-index: 1;
+
+            pointer-events: none;
+
+            transform: none !important;
+            filter: none !important;
+
+            transition: none !important;
+        }
+
+
+        /* =========================================================
+   MAIN PRODUCT IMAGE
+========================================================= */
+
+        .product-image-wrap .product-main-picture {
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: contain;
+            object-position: center bottom;
+
+            background: transparent;
+
+            z-index: 2;
+
+            transition:
+                transform 0.55s ease,
+                filter 0.4s ease;
+        }
+
+
+        /* =========================================================
+   PRODUCT HOVER
+========================================================= */
+
+        .product-card:hover .product-image-wrap .product-main-picture {
+            transform: scale(1.025);
+            filter: brightness(0.95);
+        }
+
+
+        /* The background should not be zoomed in. */
+        .product-card:hover .product-image-wrap .product-background {
+            transform: none !important;
+            filter: none !important;
+        }
+
+
+        /* =========================================================
+   BIG FEATURED PRODUCT
+   Robes / Blazer Dresses
+========================================================= */
+
+        .featured-large .product-image-wrap {
+            height: 760px;
+        }
+
+
+        /* =========================================================
+   SMALL FEATURED PRODUCTS
+   Satin Slip / Bodysuit etc.
+========================================================= */
+
+        .featured-side .product-image-wrap {
+            height: 345px;
+        }
+
+
+        /* =========================================================
+   FOUR COLUMN PRODUCTS
+========================================================= */
+
+        .product-grid-four .product-image-wrap {
+            height: 540px;
+        }
+
+
+        /* =========================================================
+   FINAL PRODUCT GRID
+========================================================= */
+
+        .final-product-grid .product-image-wrap {
+            height: 540px;
+        }
+
+
+        /* =========================================================
+   LAPTOP
+========================================================= */
+
+        @media (max-width: 1200px) {
+
+            .featured-large .product-image-wrap {
+                height: 680px;
+            }
+
+            .featured-side .product-image-wrap {
+                height: 305px;
+            }
+
+            .product-grid-four .product-image-wrap,
+            .final-product-grid .product-image-wrap {
+                height: 440px;
+            }
+        }
+
+
+        /* =========================================================
+   TABLET
+========================================================= */
+
+        @media (max-width: 900px) {
+
+            .featured-large .product-image-wrap {
+                height: 720px;
+            }
+
+            .featured-side .product-image-wrap {
+                height: 420px;
+            }
+
+            .product-grid-four .product-image-wrap,
+            .final-product-grid .product-image-wrap {
+                height: 500px;
+            }
+        }
+
+
+        /* =========================================================
+   MOBILE
+========================================================= */
+
+        @media (max-width: 650px) {
+
+            .featured-large .product-image-wrap {
+                height: 540px;
+            }
+
+            .featured-side .product-image-wrap {
+                height: 280px;
+            }
+
+            .product-grid-four .product-image-wrap,
+            .final-product-grid .product-image-wrap {
+                height: 300px;
+            }
+
+            .product-image-wrap .product-background {
+                object-position: center;
+            }
+
+            .product-image-wrap .product-main-picture {
+                object-position: center bottom;
+            }
+        }
+
+
+        /* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+        @media (max-width: 420px) {
+
+            .featured-large .product-image-wrap {
+                height: 450px;
+            }
+
+            .featured-side .product-image-wrap {
+                height: 230px;
+            }
+
+            .product-grid-four .product-image-wrap,
+            .final-product-grid .product-image-wrap {
+                height: 250px;
+            }
+        }
+
+        .footer-language {
+            transition: color .3s ease;
+        }
+
+        .footer-language:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-copyright {
+            text-align: center;
+        }
+
+        .footer-legal {
+            display: flex;
+            justify-content: flex-end;
+
+            gap: 22px;
+        }
+
+        .footer-legal a {
+            transition: color .3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--gold-light);
+        }
+
+
+        /*  */
+        /* =========================================================
+   LINGERIE IMAGE - FULL IMAGE + MOVE UP
+========================================================= */
+
+        .product-card.lingerie-card .product-image-wrap {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #17100b;
+        }
+
+        /* Background image */
+        .product-card.lingerie-card .product-background {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center;
+
+            z-index: 1;
+        }
+
+        /* Lingerie main image */
+        .product-card.lingerie-card .product-main-picture {
+            position: absolute;
+
+            left: 50%;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            transform: translateX(-50%);
+
+            object-fit: contain;
+            object-position: center top;
+
+            z-index: 2;
+        }
+
+        /*  */
+
+
+
+
+
+        /* =========================================================
+           16. RESPONSIVE - LAPTOP
+        ========================================================= */
+
+        @media (max-width: 1200px) {
+
+            .private-hero {
+                height: 570px;
+            }
+
+            .featured-large .product-image {
+                height: 680px;
+            }
+
+            .featured-side .product-image {
+                height: 305px;
+            }
+
+            .product-grid-four .product-image,
+            .final-product-grid .product-image {
+                height: 440px;
+            }
+        }
+
+
+        /* =========================================================
+           17. RESPONSIVE - TABLET
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            :root {
+                --section-gap: 45px;
+            }
+
+            .featured-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-large .product-image {
+                height: 720px;
+            }
+
+            .featured-side {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .featured-side .product-image {
+                height: 420px;
+            }
+
+            .product-grid-four,
+            .final-product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-grid-four .product-image,
+            .final-product-grid .product-image {
+                height: 500px;
+            }
+        }
+
+
+        /* =========================================================
+           18. RESPONSIVE - MOBILE
+        ========================================================= */
+
+        @media (max-width: 650px) {
+
+            :root {
+                --section-gap: 35px;
+            }
+
+            .header-item span {
+                display: none;
+            }
+
+            .header-logo,
+            .header-logo img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .private-hero {
+                height: 430px;
+            }
+
+            .private-hero-image {
+                object-position: center;
+            }
+
+            .hero-kicker {
+                font-size: 12px;
+
+                margin-bottom: 13px;
+            }
+
+            .hero-title {
+                font-size: 37px;
+
+                margin-bottom: 20px;
+            }
+
+            .hero-link {
+                font-size: 11px;
+            }
+
+            .ritual-section {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .ritual-title {
+                font-size: 36px;
+
+                margin-bottom: 35px;
+            }
+
+            .featured-large {
+                min-height: 0;
+            }
+
+            .featured-large .product-image {
+                height: 540px;
+            }
+
+            .featured-side {
+                gap: 18px 12px;
+            }
+
+            .featured-side .product-image {
+                height: 280px;
+            }
+
+            .product-grid-four,
+            .final-product-grid {
+                gap: 22px 12px;
+            }
+
+            .product-grid-four .product-image,
+            .final-product-grid .product-image {
+                height: 300px;
+            }
+
+            .product-name {
+                margin-top: 9px;
+
+                font-size: 12px;
+            }
+
+            .footer-legal {
+                justify-content: center;
+
+                flex-wrap: wrap;
+            }
+        }
+
+
+        /* =========================================================
+           19. VERY SMALL MOBILE
+        ========================================================= */
+
+        @media (max-width: 420px) {
+
+            .private-hero {
+                height: 380px;
+            }
+
+            .hero-title {
+                font-size: 30px;
+            }
+
+            .featured-large .product-image {
+                height: 450px;
+            }
+
+            .featured-side .product-image {
+                height: 230px;
+            }
+
+            .product-grid-four .product-image,
+            .final-product-grid .product-image {
+                height: 250px;
+            }
+        }
+
+
+        /* =========================================================
+           LINGERIE IMAGE FIX - NO TOP GAP
+        ========================================================= */
+
+        /* ROW 02: Lingerie / Sheer Dresses / Two-Piece Sets / Corset Top
+           All four images fill the full card the same way, so nothing looks small or cut */
+
+        .product-grid-four .product-image-wrap .product-main-picture {
+            top: 0 !important;
+            bottom: auto !important;
+            left: 0 !important;
+
+            width: 100% !important;
+            height: 100% !important;
+
+            transform: none !important;
+
+            object-fit: cover !important;
+            object-position: center top !important;
+        }
+
+        /* Sheer Dresses + Corset Top: keep feet visible at the bottom */
+        .product-grid-four .product-image-wrap .product-main-picture[src*="picture38"],
+        .product-grid-four .product-image-wrap .product-main-picture[src*="picture40"] {
+            object-position: center bottom !important;
+        }
+
+        .product-grid-four .product-card:hover .product-image-wrap .product-main-picture {
+            transform: scale(1.025) !important;
+        }
+        </style>
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== HOVER: midnight_authority.html er moto =====
+             Age shudhu dress er chobi zoom hoto, background thik thakto.
+             Ekhon frame er size thik thake, vitore background + dress eksathe zoom hoy.
+             (hover: hover) shorto nei, tai touch screen laptop eo kaj kore. -->
+        <style>
+            body .product-card .product-image-wrap {
+                overflow: hidden;
+            }
+            body .product-card .product-image-wrap img.product-background,
+            body .product-card .product-image-wrap img.product-main-picture {
+                transition: transform .45s ease !important;
+            }
+            body .product-card:hover .product-image-wrap img.product-background,
+            body .product-card:hover .product-image-wrap img.product-main-picture,
+            body .product-grid-four .product-card:hover .product-image-wrap img.product-main-picture {
+                transform: scale(1.055) !important;
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+    </head>
+    <body class="hero-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+         SIDE MENU
+    ========================================================= -->
+        <aside class="side-menu" id="sideMenu">
+            <div class="side-menu-top">
+                <div class="side-menu-logo">RAAVE</div>
+                <div class="menu-close" id="menuClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="home.html#atmosphere">Service</a>
+                <a class="active" href="#">Collections</a>
+                <a href="#">Experiences</a>
+                <a href="#">Journal</a>
+            </nav>
+        </aside>
+        <!-- =========================================================
+         NAVBAR
+    ========================================================= -->
+        <!-- =========================================================
+         HERO
+         Replace picture31.png with your actual hero image
+    ========================================================= -->
+        <section class="private-hero">
+            <img alt="Power Begins in Private"
+                 class="private-hero-image"
+                 src="assets/images/picture31.png" />
+            <div class="private-hero-overlay"></div>
+            <div class="private-hero-content">
+                <p class="hero-kicker">Product</p>
+                <h1 class="hero-title">Power Begins in Private</h1>
+                <!-- <a class="hero-link" href="#privateRitual">Discover the Collection</a> -->
+            </div>
+        </section>
+        <!-- =========================================================
+         BLACK GAP 01
+    ========================================================= -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         PRIVATE RITUAL
+    ========================================================= -->
+        <section class="ritual-section" id="privateRitual">
+            <div class="ritual-container">
+                <h2 class="ritual-title">Private Ritual</h2>
+                <!-- =================================================
+                 ROW 01
+                 LEFT BIG + RIGHT 4 SMALL
+            ================================================== -->
+                <div class="featured-layout">
+                    <!-- BIG -->
+                    <article class="product-card featured-large">
+                        <!-- <div class="product-image">
+                        <img alt="Robes" src="assets/images/picture32.png" />
+                    </div> -->
+                        <!-- Click -> private_ritual2.html page (upore theke) -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Robes - Private Ritual">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture32.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                        </a>
+                        <h3 class="product-name">Robes</h3>
+                    </article>
+                    <!-- RIGHT SIDE -->
+                    <div class="featured-side">
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Satin Slip" src="assets/images/picture33.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Satin Slip">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture33.png"
+                                     alt="Satin Slip">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Satin Slip</h3>
+                        </article>
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Bodysuit" src="assets/images/picture34.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture34.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Bodysuit</h3>
+                        </article>
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Bodycon" src="assets/images/picture35.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture35.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Bodycon</h3>
+                        </article>
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Structured Evening" src="assets/images/picture36.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture36.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Structured Evening</h3>
+                        </article>
+                    </div>
+                </div>
+                <!-- =================================================
+                 ROW 02 - FOUR PRODUCTS
+            ================================================== -->
+                <div class="product-grid-four" id="ritualRowTwo">
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Lingerie" src="assets/images/picture37.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture37.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Lingerie</h3>
+                    </article>
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Sheer Dresses" src="assets/images/picture38.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture38.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Sheer Dresses</h3>
+                    </article>
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Two-Piece Sets" src="assets/images/picture39.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture39.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Two-Piece Sets</h3>
+                    </article>
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Corset Top" src="assets/images/picture40.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture40.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Corset Top</h3>
+                    </article>
+                </div>
+                <!-- =================================================
+                 ROW 03
+                 BIG LEFT + 4 SMALL RIGHT
+            ================================================== -->
+                <div class="featured-layout second">
+                    <article class="product-card featured-large">
+                        <!-- <div class="product-image">
+                        <img alt="Blazer Dresses" src="assets/images/picture41.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture41.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Blazer Dresses</h3>
+                    </article>
+                    <div class="featured-side">
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Structured Evening" src="assets/images/picture42.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture42.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Structured Evening</h3>
+                        </article>
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Sculpted Mini" src="assets/images/picture43.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture43.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Sculpted Mini</h3>
+                        </article>
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="StyleCast" src="assets/images/picture44.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture44.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">StyleCast</h3>
+                        </article>
+                        <article class="product-card">
+                            <!-- <div class="product-image">
+                            <img alt="Blazer Style Pleated Dress" src="assets/images/picture45.png" />
+                        </div> -->
+                            <!-- Click -> home.html -->
+                            <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                            <div class="product-image-wrap">
+                                <img class="product-background"
+                                     src="assets/images/Picture114.png"
+                                     alt=""
+                                     aria-hidden="true">
+                                <img class="product-main-picture"
+                                     src="assets/images/picture45.png"
+                                     alt="Mint Ombre Minimal Gown">
+                            </div>
+                            </a>
+                            <h3 class="product-name">Blazer Style Pleated Dress</h3>
+                        </article>
+                    </div>
+                </div>
+                <!-- =================================================
+                 FINAL ROW
+            ================================================== -->
+                <div class="final-product-grid">
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Statement Back" src="assets/images/picture46.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture46.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Statement Back</h3>
+                    </article>
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Anime" src="assets/images/picture47.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture47.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Anime</h3>
+                    </article>
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="One-Shoulder Embellished" src="assets/images/picture48.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture48.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">One-Shoulder Embellished</h3>
+                    </article>
+                    <article class="product-card">
+                        <!-- <div class="product-image">
+                        <img alt="Blazer Style Pleated Dress" src="assets/images/picture49.png" />
+                    </div> -->
+                        <!-- Click -> home.html -->
+                        <a class="card-link" href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown">
+                        <div class="product-image-wrap">
+                            <img class="product-background"
+                                 src="assets/images/Picture114.png"
+                                 alt=""
+                                 aria-hidden="true">
+                            <img class="product-main-picture"
+                                 src="assets/images/picture49.png"
+                                 alt="Mint Ombre Minimal Gown">
+                        </div>
+                        </a>
+                        <h3 class="product-name">Blazer Style Pleated Dress</h3>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- =========================================================
+         BLACK GAP 02
+    ========================================================= -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+        <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+        <script>
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                /* =================================================
+                   SIDE MENU
+                ================================================= */
+
+                const menuButton =
+                    document.getElementById("menuButton");
+
+                const menuClose =
+                    document.getElementById("menuClose");
+
+                const sideMenu =
+                    document.getElementById("sideMenu");
+
+                const menuOverlay =
+                    document.getElementById("menuOverlay");
+
+
+                function openMenu() {
+
+                    sideMenu?.classList.add("active");
+
+                    menuOverlay.classList.add("active");
+
+                    document.body.style.overflow = "hidden";
+                }
+
+
+                function closeMenu() {
+
+                    sideMenu?.classList.remove("active");
+
+                    menuOverlay.classList.remove("active");
+
+                    document.body.style.overflow = "";
+                }
+
+
+                if (menuButton) {
+
+                    menuButton.addEventListener(
+                        "click",
+                        openMenu
+                    );
+                }
+
+
+                if (menuClose) {
+
+                    menuClose?.addEventListener(
+                        "click",
+                        closeMenu
+                    );
+                }
+
+
+                if (menuOverlay) {
+
+                    menuOverlay?.addEventListener(
+                        "click",
+                        closeMenu
+                    );
+                }
+
+
+                document.addEventListener(
+                    "keydown",
+                    function (event) {
+
+                        if (event.key === "Escape") {
+
+                            closeMenu();
+                        }
+
+                    }
+                );
+
+
+                /* CLOSE MENU AFTER CLICKING LINK */
+
+                const menuLinks =
+                    document.querySelectorAll(
+                        ".side-menu nav a"
+                    );
+
+
+                menuLinks.forEach(
+                    function (link) {
+
+                        link.addEventListener(
+                            "click",
+                            function () {
+
+                                closeMenu();
+                            }
+                        );
+
+                    }
+                );
+
+
+                /* =================================================
+                   NEWSLETTER
+                ================================================= */
+
+                const newsletterForm =
+                    document.getElementById(
+                        "newsletterForm"
+                    );
+
+
+                if (newsletterForm) {
+
+                    newsletterForm?.addEventListener(
+                        "submit",
+                        function (event) {
+
+                            event.preventDefault();
+
+
+                            const emailInput =
+                                document.getElementById(
+                                    "newsletterEmail"
+                                );
+
+
+                            const email =
+                                emailInput.value.trim();
+
+
+                            if (email === "") {
+
+                                alert(
+                                    "Please enter your email."
+                                );
+
+                                return;
+                            }
+
+
+                            alert(
+                                "Thank you for joining RAAVE."
+                            );
+
+
+                            newsletterForm.reset();
+
+                        }
+                    );
+
+                }
+
+
+                /* =================================================
+                   IMAGE ERROR CHECK
+                ================================================= */
+
+                const images =
+                    document.querySelectorAll("img");
+
+
+                images.forEach(
+                    function (image) {
+
+                        image.addEventListener(
+                            "error",
+                            function () {
+
+                                console.warn(
+                                    "Image not found:",
+                                    image.getAttribute("src")
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+            }
+        );
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+
+        <script>
+            /* Browser Back button: always return to home.html from this page */
+            (function () {
+                if (!window.__privateRitualBackHandlerAdded) {
+                    window.__privateRitualBackHandlerAdded = true;
+                    try {
+                        history.pushState({ privateRitualPage: true }, "", location.href);
+                    } catch (e) {}
+
+                    window.addEventListener("popstate", function () {
+                        window.location.replace("home.html");
+                    });
+                }
+            })();
+        </script>
+    </body>
+</html>

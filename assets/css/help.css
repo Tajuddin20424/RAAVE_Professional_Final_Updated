@@ -1,0 +1,89 @@
+/* =========================================================
+   HELP PAGES (contact_us.html, email_us.html) - Louis Vuitton style
+========================================================= */
+.help-body{background:#f7f7f7}
+.help-main{padding-top:70px;color:#000;font-family:"Times New Roman", Tinos, Times, serif}
+
+/* NEED HELP bar */
+.help-bar{display:flex;align-items:stretch;justify-content:space-between;background:#fff;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5;padding-left:4%}
+.help-bar-title{margin:0;align-self:center;padding:34px 0;font-size:22px;font-weight:400;letter-spacing:.3px}
+.help-tabs{display:flex}
+.help-tabs a{display:flex;align-items:center;justify-content:center;min-width:134px;padding:0 24px;border-left:1px solid #e5e5e5;border-bottom:3px solid transparent;color:#000;font-size:14px;text-decoration:none;transition:background .2s}
+.help-tabs a:hover{background:#f7f7f7}
+.help-tabs a.active{border-bottom-color:#000}
+
+/* page */
+.help-wrap{max-width:1054px;margin:0 auto;padding:50px 20px 40px}
+.help-wrap-narrow{max-width:960px;position:relative;padding-bottom:70px}
+.help-title{margin:50px 0 24px;font-size:36px;font-weight:400}
+.help-lead{margin:0 0 40px;font-size:18px;line-height:1.6}
+
+/* FAQ card */
+.faq-card{display:flex;align-items:stretch;background:#fff;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.08);overflow:hidden;color:#000;text-decoration:none}
+.faq-logo{display:flex;align-items:center;justify-content:center;width:70px;background:#000}
+.faq-logo img{width:46px;height:auto}
+.faq-text{display:flex;flex-direction:column;gap:10px;padding:20px;font-size:16px}
+.faq-text u{text-underline-offset:4px}
+
+/* country select */
+.help-select,.field-select{position:relative}
+.help-select{max-width:517px;margin-bottom:20px}
+.help-select select,.field-select select{width:100%;height:60px;padding:0 50px 0 20px;border:1px solid #6b6b6b;border-radius:4px;background:#f7f7f7;color:#000;font:inherit;font-size:17px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.help-select::after,.field-select::after{content:"";position:absolute;right:22px;top:50%;width:9px;height:9px;border-right:1.5px solid #000;border-bottom:1.5px solid #000;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+
+/* contact cards */
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;background:#fff}
+.contact-card{display:flex;flex-direction:column;padding:40px}
+.contact-card + .contact-card{border-left:1px solid #e5e5e5}
+.contact-card h2{margin:0 0 28px;font-size:24px;font-weight:400}
+.contact-zone,.contact-sub{margin:0 0 20px;color:#6b6b6b;font-size:16px}
+.contact-zone{font-weight:600}
+.contact-hours{margin:0 0 auto;padding-left:22px;color:#6b6b6b;font-size:16px;line-height:1.9}
+.contact-btn{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:50px;padding:20px;border:1px solid #000;border-radius:40px;background:#fff;color:#000;font:inherit;font-size:20px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.contact-btn:hover{background:#000;color:#fff}
+.contact-card .contact-sub + .contact-btn{margin-top:auto}
+
+/* email page */
+.help-back{position:absolute;left:20px;top:50px;color:#000;font-size:18px}
+.help-wrap-narrow .help-title{margin-top:110px}
+.help-box{margin-bottom:20px;padding:30px;background:#fff;font-size:18px;line-height:1.7}
+.help-box p{margin:0}
+.help-box a{color:#000;text-decoration:underline;text-underline-offset:4px}
+.help-box label{display:block;margin:22px 0 10px;font-size:16px}
+.help-box input,.help-box textarea{width:100%;height:60px;padding:0 20px;border:1px solid #6b6b6b;border-radius:4px;background:#fff;color:#000;font:inherit;font-size:17px;box-sizing:border-box}
+.help-box textarea{height:auto;padding:16px 20px;resize:vertical}
+.help-box input:focus,.help-box textarea:focus,.help-box select:focus{outline:2px solid #000;outline-offset:0}
+.mandatory{text-align:right;font-size:16px}
+.form-error{margin-top:20px !important;color:#c0392b;font-size:15px}
+.form-success{font-size:18px}
+.submit-btn{width:100%;margin-top:30px;background:#000;color:#fff}
+.submit-btn:hover{background:#333}
+[hidden]{display:none !important}
+
+/* FAQ band (contact_us.html) */
+.faq-band{margin:0 0 30px;padding:40px 2%;background:#fff;color:#000;font-family:"Times New Roman", Tinos, Times, serif}
+.faq-band-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:60px}
+.faq-band h2{margin:0;font-size:28px;font-weight:400}
+.faq-search{display:flex;align-items:center;gap:16px;width:420px;max-width:100%;height:55px;padding:0 20px;border-radius:4px;background:#f7f7f7}
+.faq-search input{flex:1;border:0;outline:0;background:none;color:#000;font:inherit;font-size:17px;font-style:italic}
+.faq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 40px;margin-bottom:40px}
+.faq-q{color:#000;font-size:17px;line-height:1.6;text-decoration:none}
+.faq-q:hover{text-decoration:underline;text-underline-offset:4px}
+.faq-all{margin-top:0}
+
+/* privacy text (email_us.html) */
+.help-privacy{margin-top:50px;padding-top:40px;border-top:1px solid #e5e5e5;font-size:18px;line-height:1.7}
+.help-privacy p{margin:0}
+
+@media (max-width:768px){
+  .faq-band-top{flex-direction:column;align-items:stretch;margin-bottom:30px}
+  .faq-grid{grid-template-columns:1fr}
+  .help-bar{flex-direction:column;padding-left:0}
+  .help-bar-title{padding:22px 20px}
+  .help-tabs a{flex:1;min-width:0;padding:18px 8px;border-top:1px solid #e5e5e5}
+  .help-title{font-size:28px}
+  .contact-cards{grid-template-columns:1fr}
+  .contact-card + .contact-card{border-left:0;border-top:1px solid #e5e5e5}
+  .contact-card{padding:28px 20px}
+  .help-back{left:16px}
+}

@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>Signature Dress | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <!-- VIDEO TAROTARI: YouTube er sathe age theke connection (video druto load hobe) -->
+        <link rel="preconnect" href="https://www.youtube.com">
+        <link rel="preconnect" href="https://www.google.com">
+        <link rel="preconnect" href="https://i.ytimg.com">
+        <link rel="preconnect" href="https://s.ytimg.com">
+        <!-- VIDEO SUPER FAST: YouTube API age theke download (main.js er "VIDEO SUPER FAST START") -->
+        <link rel="preload" href="https://www.youtube.com/iframe_api" as="script">
+        <link rel="preconnect" href="https://www.youtube-nocookie.com">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --black: #080808;
+            --black-soft: #0c0b0a;
+            --gold: #c89a5d;
+            --gold-light: #ddb477;
+            --white: #ffffff;
+            --text: #d7d7d7;
+
+            /* BLACK GAP BETWEEN EVERY MAIN SECTION */
+            --section-gap: 55px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--black);
+            color: var(--white);
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .header-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #e6e6e6;
+            font-size: 14px;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .header-item i {
+            color: var(--gold-light);
+        }
+
+        .header-item:hover {
+            color: var(--gold-light);
+        }
+
+        .header-logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+
+            transform: translate(-50%, -50%);
+
+            width: 55px;
+            height: 55px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+        }
+
+        .side-menu {
+            position: fixed;
+            left: -420px;
+            top: 0;
+
+            width: 380px;
+            max-width: 88%;
+            height: 100vh;
+
+            background: #050505;
+
+            border-right: 1px solid rgba(200, 154, 93, 0.35);
+
+            z-index: 1999;
+
+            padding: 50px 38px;
+
+            transition: left 0.4s ease;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 60px;
+        }
+
+        .side-menu-logo {
+            color: var(--gold-light);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 22px;
+            letter-spacing: 4px;
+        }
+
+        .menu-close {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .side-menu nav {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .side-menu nav a {
+            color: #ffffff;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 25px;
+
+            transition: 0.3s;
+        }
+
+        .side-menu nav a:hover,
+        .side-menu nav a.active {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           BLACK GAP
+        ========================================================= */
+        .section-gap {
+            display: block;
+
+            width: 100%;
+            height: var(--section-gap);
+
+            min-height: var(--section-gap);
+            flex: 0 0 var(--section-gap);
+
+            background: #080808;
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+        /*
+           HERO (নতুন class: mh-hero)
+           * পুরো screen জুড়ে (width 100% + height 100vh)
+           * ছবির ওপরের অংশ (face) সবসময় দেখা যাবে
+           * ডান দিকটা বেশি দেখাবে
+           * আগের class (product-hero) এ বাইরের CSS এ zoom ছিল,
+             তাই নতুন class ব্যবহার করা হয়েছে
+        */
+        .mh-hero {
+            width: 100%;
+            height: max(100vh, 520px);
+
+            position: relative;
+            overflow: hidden;
+
+            background: #0b0907;
+        }
+
+        .mh-hero .mh-hero-img {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+            max-width: none;
+
+            display: block;
+
+            object-fit: cover;
+            object-position: 75% top;
+
+            transform: none;
+            animation: none;
+        }
+
+        .product-hero-overlay {
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, 0.78) 0%,
+                    rgba(0, 0, 0, 0.50) 27%,
+                    rgba(0, 0, 0, 0.10) 58%,
+                    rgba(0, 0, 0, 0.02) 100%);
+
+            z-index: 1;
+        }
+
+        .product-hero-container {
+            width: 90%;
+            max-width: 1450px;
+            height: 100%;
+
+            align-self: stretch;
+
+            margin: auto;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-hero-content {
+            width: 430px;
+            max-width: 42%;
+        }
+
+        .product-kicker {
+            color: var(--gold-light);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 16px;
+
+            margin-bottom: 18px;
+        }
+
+        .product-hero-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(48px, 5vw, 76px);
+            line-height: 0.95;
+
+            font-weight: 400;
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 24px;
+        }
+
+        .product-hero-description {
+            max-width: 390px;
+
+            color: #f0f0f0;
+
+            font-size: 15px;
+            line-height: 1.45;
+
+            margin-bottom: 30px;
+        }
+
+        .explore-link {
+            display: inline-block;
+
+            color: #ffffff;
+
+            font-size: 13px;
+
+            text-decoration: underline;
+            text-underline-offset: 5px;
+
+            transition: 0.3s;
+        }
+
+        .explore-link:hover {
+            color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           FIRST COLLECTION
+        ========================================================= */
+        .collection-section {
+            width: 100%;
+
+            background: var(--black);
+
+            padding: 0 5%;
+        }
+
+        .collection-inner {
+            width: 100%;
+            max-width: 1450px;
+
+            margin: auto;
+        }
+
+        .collection-title {
+            text-align: center;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(38px, 4vw, 58px);
+            font-weight: 400;
+
+            padding-top: 10px;
+            margin-bottom: 50px;
+        }
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns: repeat(6, 1fr);
+
+            gap: 30px 20px;
+
+            align-items: start;
+        }
+
+        .product-card {
+            text-align: center;
+        }
+
+        /* ROW 1 = 3 PRODUCTS */
+        .product-grid .product-card:nth-child(1),
+        .product-grid .product-card:nth-child(2),
+        .product-grid .product-card:nth-child(3) {
+            grid-column: span 2;
+        }
+
+        /* ROW 2 = 2 PRODUCTS CENTERED */
+        .product-grid .product-card:nth-child(4) {
+            grid-column: 2 / span 2;
+        }
+
+        .product-grid .product-card:nth-child(5) {
+            grid-column: 4 / span 2;
+        }
+
+        /* ROW 3 = 3 PRODUCTS */
+        .product-grid .product-card:nth-child(6),
+        .product-grid .product-card:nth-child(7),
+        .product-grid .product-card:nth-child(8) {
+            grid-column: span 2;
+        }
+
+        .product-image-wrap {
+            width: 100%;
+            height: 520px;
+
+            background: #17100b;
+
+            overflow: hidden;
+        }
+
+        .product-image-wrap img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: top center;
+
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image-wrap img {
+            transform: scale(1.025);
+        }
+
+        .product-name {
+            margin-top: 15px;
+
+            color: #f0f0f0;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+
+        /* =========================================================
+           VIDEO  (AUTOPLAY - FULL WIDTH + FULL HEIGHT)
+        ========================================================= */
+        .video-section {
+            width: 100%;
+
+            padding: 0 !important;
+
+            background: #000000;
+        }
+
+        .video-fullscreen {
+            width: 100%;
+            height: 100vh;
+
+            position: relative;
+            overflow: hidden;
+
+            /* video load howar age picture25.png dekhabe */
+            background:
+                #000000 url("assets/images/picture25.png") center center / cover no-repeat;
+        }
+
+        .video-player {
+            position: absolute;
+            inset: 0;
+
+            overflow: hidden;
+
+            /* click korle pause hoye jabe na, background video er moto cholbe */
+            pointer-events: none;
+        }
+
+        /* 16:9 video ke full screen cover korbe (kono black bar thakbe na) */
+        .video-player iframe {
+            position: absolute;
+
+            top: 50%;
+            left: 50%;
+
+            width: 100vw;
+            height: 56.25vw;
+
+            min-width: 177.78vh;
+            min-height: 100%;
+
+            transform: translate(-50%, -50%);
+
+            border: 0;
+            display: block;
+        }
+
+        /* Sound on / off button */
+        .sound-toggle {
+            position: absolute;
+
+            right: 4%;
+            bottom: 35px;
+
+            z-index: 5;
+
+            width: 46px;
+            height: 46px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+
+            background: rgba(0, 0, 0, 0.4);
+
+            color: #ffffff;
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(200, 154, 93, 0.85);
+            border-color: var(--gold-light);
+        }
+
+
+        /* =========================================================
+           SECOND COLLECTION
+        ========================================================= */
+        .second-collection {
+            width: 100%;
+
+            background: var(--black);
+
+            padding: 0 5%;
+        }
+
+        .second-product-grid {
+            width: 100%;
+            max-width: 1450px;
+
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+
+            gap: 30px 20px;
+        }
+
+        /* FIRST ROW 3 PRODUCTS */
+        .second-product-grid .product-card:nth-child(1),
+        .second-product-grid .product-card:nth-child(2),
+        .second-product-grid .product-card:nth-child(3) {
+            grid-column: span 2;
+        }
+
+        /* SECOND ROW 2 PRODUCTS CENTERED */
+        .second-product-grid .product-card:nth-child(4) {
+            grid-column: 2 / span 2;
+        }
+
+        .second-product-grid .product-card:nth-child(5) {
+            grid-column: 4 / span 2;
+        }
+
+        .footer-title {
+            color: var(--gold-light);
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 18px;
+            font-weight: 400;
+
+            text-transform: uppercase;
+
+            margin-bottom: 22px;
+        }
+
+        .footer-title.underline {
+            text-decoration: underline;
+        }
+
+        .footer-links {
+            list-style: none;
+
+            display: flex;
+            flex-direction: column;
+
+            gap: 14px;
+        }
+
+        .footer-links a {
+            color: #e3e3e3;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-links i {
+            width: 22px;
+            color: var(--gold-light);
+        }
+
+        .email-text {
+            max-width: 270px;
+
+            font-size: 14px;
+            line-height: 1.5;
+
+            margin-bottom: 20px;
+        }
+
+        .email-text a {
+            text-decoration: underline;
+        }
+
+        .newsletter-form {
+            display: flex;
+
+            max-width: 300px;
+            height: 48px;
+
+            border: 1px solid rgba(200, 154, 93, 0.55);
+            border-radius: 7px;
+
+            overflow: hidden;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+
+            padding: 0 15px;
+
+            color: #ffffff;
+            background: transparent;
+
+            border: 0;
+            outline: 0;
+        }
+
+        .newsletter-form button {
+            width: 55px;
+
+            border: 0;
+
+            background: var(--gold-light);
+            color: #ffffff;
+
+            font-size: 20px;
+
+            cursor: pointer;
+        }
+
+        .footer-copyright {
+            text-align: center;
+        }
+
+        .footer-legal {
+            display: flex;
+            justify-content: flex-end;
+
+            gap: 22px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE - TABLET
+        ========================================================= */
+        @media (max-width: 1100px) {
+
+            .product-hero {
+                height: 560px;
+            }
+
+            .product-image-wrap {
+                height: 430px;
+            }
+        }
+
+
+        /* =========================================================
+           RESPONSIVE - MOBILE/TABLET
+        ========================================================= */
+        @media (max-width: 800px) {
+
+            :root {
+                --section-gap: 40px;
+            }
+
+            .header-item span {
+                display: none;
+            }
+
+            .header-logo,
+            .header-logo img {
+                width: 45px;
+                height: 45px;
+            }
+
+            .product-hero {
+                height: 620px;
+            }
+
+            .product-hero-image {
+                object-position: 65% center;
+            }
+
+            .product-hero-overlay {
+                background: linear-gradient(90deg,
+                        rgba(0, 0, 0, 0.88),
+                        rgba(0, 0, 0, 0.42));
+            }
+
+            .product-hero-content {
+                max-width: 60%;
+            }
+
+            .product-hero-title {
+                font-size: 50px;
+            }
+
+            .product-grid,
+            .second-product-grid {
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 28px 16px;
+            }
+
+            .product-grid .product-card:nth-child(n),
+            .second-product-grid .product-card:nth-child(n) {
+                grid-column: auto;
+            }
+
+            .product-image-wrap {
+                height: 460px;
+            }
+
+            .footer-legal {
+                justify-content: center;
+            }
+        }
+
+
+
+
+        /* new add start */
+        /* =========================================================
+   PRODUCT IMAGE WITH BACKGROUND
+========================================================= */
+
+        .product-image-wrap {
+            width: 100%;
+            height: 520px;
+
+            position: relative;
+
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+
+            overflow: hidden;
+
+            background: #080808;
+        }
+
+
+        /* BACKGROUND IMAGE */
+
+        .product-image-wrap .product-background {
+            width: 100%;
+            height: 100%;
+
+            position: absolute;
+            inset: 0;
+
+            z-index: 1;
+
+            display: block;
+
+            object-fit: cover;
+            object-position: center;
+
+            pointer-events: none;
+        }
+
+
+        /* MAIN IMAGE – ABOVE THE BACKGROUND */
+
+        .product-image-wrap .product-main-picture {
+            width: 100%;
+            height: 100%;
+
+            position: relative;
+
+            z-index: 2;
+
+            display: block;
+
+            object-fit: contain;
+            object-position: center bottom;
+
+            background: transparent;
+
+            transition: transform 0.5s ease;
+        }
+
+
+        /* HOVER */
+
+        .product-image-wrap:hover .product-main-picture {
+            transform: scale(1.025);
+        }
+
+
+        /* =========================================================
+   TABLET
+========================================================= */
+
+        @media (max-width: 992px) {
+
+            .product-image-wrap {
+                height: 460px;
+            }
+        }
+
+
+        /* =========================================================
+   MOBILE
+========================================================= */
+
+        @media (max-width: 700px) {
+
+            .product-image-wrap {
+                height: 430px;
+            }
+
+            .product-image-wrap .product-background {
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .product-image-wrap .product-main-picture {
+                object-fit: contain;
+                object-position: center bottom;
+            }
+        }
+
+
+        /* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+        @media (max-width: 480px) {
+
+            .product-image-wrap {
+                height: 380px;
+            }
+        }
+
+        /* new add end */
+
+        /* =========================================================
+           RESPONSIVE - PHONE
+        ========================================================= */
+        @media (max-width: 520px) {
+
+            :root {
+                --section-gap: 35px;
+            }
+
+            .header-item {
+                font-size: 13px;
+            }
+
+            .header-logo,
+            .header-logo img {
+                width: 42px;
+                height: 42px;
+            }
+
+            .product-hero {
+                height: 430px;
+            }
+
+            .product-hero-image {
+                object-position: 62% center;
+            }
+
+            .product-hero-container {
+                width: 90%;
+
+                align-items: center;
+            }
+
+            .product-hero-content {
+                width: 48%;
+                max-width: 48%;
+            }
+
+            .product-kicker {
+                font-size: 11px;
+                margin-bottom: 10px;
+            }
+
+            .product-hero-title {
+                font-size: 31px;
+                line-height: 1;
+                margin-bottom: 13px;
+            }
+
+            .product-hero-description {
+                font-size: 9px;
+                line-height: 1.35;
+                margin-bottom: 14px;
+            }
+
+            .explore-link {
+                font-size: 9px;
+            }
+
+            .collection-section,
+            .second-collection,
+            .video-section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .collection-title {
+                font-size: 34px;
+
+                margin-bottom: 30px;
+            }
+
+            .product-grid,
+            .second-product-grid {
+                grid-template-columns: repeat(2, 1fr);
+
+                gap: 25px 12px;
+            }
+
+            .product-image-wrap {
+                height: 300px;
+            }
+
+            .product-name {
+                font-size: 11px;
+                margin-top: 9px;
+            }
+
+            .play-button {
+                width: 55px;
+                height: 55px;
+
+                font-size: 18px;
+            }
+
+            .video-cover-text {
+                top: calc(50% + 42px);
+
+                font-size: 15px;
+            }
+        }
+
+
+        /* =========================================================
+           VERY SMALL PHONE
+        ========================================================= */
+        @media (max-width: 390px) {
+
+            .product-hero {
+                height: 390px;
+            }
+
+            .product-hero-title {
+                font-size: 27px;
+            }
+
+            .product-hero-description {
+                font-size: 8px;
+            }
+
+            .product-image-wrap {
+                height: 260px;
+            }
+
+            .collection-title {
+                font-size: 30px;
+            }
+        }
+
+        /* =========================================================
+           FINAL RESPONSIVE OVERRIDES  (HERO + VIDEO)
+        ========================================================= */
+        @media (max-width: 800px) {
+
+            /* phone / tablet */
+            .mh-hero {
+                height: 620px;
+            }
+
+            .mh-hero .mh-hero-img {
+                object-position: 65% center;
+            }
+
+            /* video: 16:9 full width */
+            .video-fullscreen {
+                height: auto;
+                aspect-ratio: 16 / 9;
+            }
+
+            .video-player iframe {
+                top: 0;
+                left: 0;
+
+                width: 100%;
+                height: 100%;
+
+                min-width: 0;
+                min-height: 0;
+
+                transform: none;
+            }
+
+            .sound-toggle {
+                width: 40px;
+                height: 40px;
+
+                right: 5%;
+                bottom: 14px;
+
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 520px) {
+
+            .mh-hero {
+                height: 430px;
+            }
+
+            .mh-hero .mh-hero-img {
+                object-position: 62% center;
+            }
+        }
+
+        @media (max-width: 390px) {
+
+            .mh-hero {
+                height: 390px;
+            }
+        }
+        </style>
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+
+        <style>
+        /* =========================================================
+           SIGNATURE DRESS PAGE  (hero video + product grid)
+           All class names start with "sd-" so nothing else is touched.
+           Navbar / menu / footer CSS is NOT changed.
+        ========================================================= */
+
+        /* ---------- HERO VIDEO (home.html er moto, LV style) ----------
+           Structure + id home.html er moto (#videoContainer), tai
+           assets/js/main.js ei video ta-o home er motoi chalay:
+           page khulei muted play, kalo porda (YouTube title/logo/
+           pause chinho dheke rakhe), dan-niche Pause + Sound, loop.
+           Baki style (iframe, porda, button) styles.css e ache. */
+        .sd-hero#videoContainer {
+            width: 100%;
+            max-width: none;
+            height: auto;
+            aspect-ratio: 16 / 9;   /* video er nijer map: matha kata jabe na */
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+            background: #000000;
+            border: 0;
+            border-radius: 0;
+        }
+
+        /* ---------- PRODUCT SECTION ---------- */
+        .sd-collection {
+            width: 100%;
+            background: var(--black);
+            padding: 0 5%;
+        }
+        .sd-inner {
+            width: 100%;
+            max-width: 1450px;
+            margin: 0 auto;
+        }
+        .sd-title {
+            margin: 0 0 54px;
+            padding-top: 10px;
+            text-align: center;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(34px, 4vw, 58px);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .sd-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 34px;
+        }
+
+        /* row with 3 products */
+        .sd-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+            align-items: start;
+        }
+        /* row with 2 bigger products, centered */
+        .sd-row-2 {
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+        }
+        .sd-row-2 .sd-card { width: calc((100% - 52px) * 0.405); }
+
+        .sd-card {
+            display: block;
+            min-width: 0;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .sd-img {
+            width: 100%;
+            aspect-ratio: 5 / 8;
+            position: relative;
+            overflow: hidden;
+            background: #080808;
+        }
+        .sd-row-2 .sd-img { aspect-ratio: 5 / 7; }
+
+        .sd-img .sd-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            pointer-events: none;
+        }
+        .sd-img .sd-main {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: block;
+            object-fit: contain;
+            object-position: center bottom;
+            background: transparent;
+            transition: transform .5s ease;
+        }
+        .sd-card:hover .sd-main { transform: scale(1.03); }
+
+        .sd-name {
+            margin: 14px 0 0;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(14px, 1.25vw, 19px);
+            font-weight: 400;
+            letter-spacing: .3px;
+            line-height: 1.3;
+            transition: color .3s ease;
+        }
+        .sd-card:hover .sd-name { color: var(--gold-light); }
+
+        /* ---------- TABLET ---------- */
+        @media (max-width: 992px) {
+            .sd-row, .sd-row-2 { gap: 16px; }
+            .sd-row-2 .sd-card { width: calc((100% - 32px) * 0.405); }
+            .sd-grid { gap: 26px; }
+            .sd-title { margin-bottom: 38px; }
+        }
+
+        /* ---------- MOBILE: one tidy 2-column grid ---------- */
+        @media (max-width: 700px) {
+            .sd-hero#videoContainer { margin-top: 64px; }
+
+            .sd-collection { padding: 0 4%; }
+            .sd-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px 12px;
+            }
+            .sd-row,
+            .sd-row-2 { display: contents; }
+            .sd-row-2 .sd-card { width: auto; }
+            .sd-row-2 .sd-img { aspect-ratio: 5 / 8; }
+            .sd-name { font-size: 14px; margin-top: 10px; }
+        }
+        </style>
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== HOVER: midnight_authority.html er moto =====
+             Frame er size thik thake, vitore background + dress eksathe zoom hoy.
+             (hover: hover) shorto nei, tai touch screen laptop eo kaj kore. -->
+        <style>
+            .sd-collection .sd-img {
+                overflow: hidden;
+            }
+            .sd-collection .sd-img .sd-bg,
+            .sd-collection .sd-img .sd-main {
+                transition: transform .45s ease !important;
+            }
+            .sd-collection .sd-card:hover .sd-img .sd-bg,
+            .sd-collection .sd-card:hover .sd-img .sd-main {
+                transform: scale(1.055);
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+    </head>
+    <body class="hero-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+         SIDE MENU
+    ========================================================= -->
+        <aside class="side-menu" id="sideMenu">
+            <div class="side-menu-top">
+                <div class="side-menu-logo">RAAVE</div>
+                <div class="menu-close" id="menuClose">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="#">Service</a>
+                <a class="active" href="#">Collections</a>
+                <a href="#">Experiences</a>
+                <a href="#">Journal</a>
+            </nav>
+        </aside>
+        <!-- =========================================================
+         NAVBAR
+    ========================================================= -->
+        <!-- =========================================================
+         HERO VIDEO (home.html er moto, LV style)
+         - Video: https://www.youtube.com/watch?v=VFPVn66GB0U
+         - Video change korte: data-video-id er value bodlan
+         - Code: assets/js/main.js -> "VIDEO (FULL SCREEN, LV STYLE)"
+    ========================================================= -->
+        <section class="sd-hero video-container" id="videoContainer" data-video-id="VFPVn66GB0U" data-video-start="12" data-video-src="assets/vedio/vedio3.mp4">
+            <!-- YOUTUBE PLAYER: main.js ekhane iframe boshabe -->
+            <div class="youtube-player">
+                <div id="youtubePlayer"></div>
+            </div>
+            <!-- KALO PORDA: YouTube er title/logo/button dheke rakhe -->
+            <div class="video-veil"></div>
+            <!-- NICHER HALKA SHADE: button gulo sposto dekhay -->
+            <div class="video-shade"></div>
+            <!-- CONTROLS (dan-niche) -->
+            <div class="video-controls">
+                <button aria-label="Pause video"
+                        class="video-control-btn"
+                        id="videoPlayPause"
+                        type="button">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+                <button aria-label="Turn sound on"
+                        class="video-control-btn"
+                        id="videoSound"
+                        type="button">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+        </section>
+        <!-- =========================================================
+         BLACK GAP
+    ========================================================= -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         SIGNATURE DRESS COLLECTION
+    ========================================================= -->
+        <section class="sd-collection" id="collection">
+            <div class="sd-inner">
+                <h2 class="sd-title">Signature Dress</h2>
+                <div class="sd-grid">
+                <div class="sd-row">
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Jumpsuits" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Jumpsuits" class="sd-main" src="assets/images/picture22.png" />
+                        </div>
+                        <h3 class="sd-name">Jumpsuits</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Bodycon" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Bodycon" class="sd-main" src="assets/images/picture23.png" />
+                        </div>
+                        <h3 class="sd-name">Bodycon</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Date Night" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Date Night" class="sd-main" src="assets/images/picture24.png" />
+                        </div>
+                        <h3 class="sd-name">Date Night</h3>
+                        </a>
+                    </article>
+                </div>
+                <div class="sd-row sd-row-2">
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Astrid Bodysuit" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Astrid Bodysuit" class="sd-main" src="assets/images/picture20.png" />
+                        </div>
+                        <h3 class="sd-name">ASTRID BODYSUIT</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Short Sleeve" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Short Sleeve" class="sd-main" src="assets/images/picture21.png" />
+                        </div>
+                        <h3 class="sd-name">Short-Sleeve</h3>
+                        </a>
+                    </article>
+                </div>
+                <div class="sd-row">
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Mint Ombre Minimal Gown" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Mint Ombre Minimal Gown" class="sd-main" src="assets/images/picture17.png" />
+                        </div>
+                        <h3 class="sd-name">Mint Ombre Minimal Gown</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Sheath Dress" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Sheath Dress" class="sd-main" src="assets/images/picture18.png" />
+                        </div>
+                        <h3 class="sd-name">sheath dress</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Draped Batwing Midi Dress" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Draped Batwing Midi Dress" class="sd-main" src="assets/images/picture19.png" />
+                        </div>
+                        <h3 class="sd-name">Draped Batwing Midi Dress</h3>
+                        </a>
+                    </article>
+                </div>
+                <div class="sd-row">
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Bianca Robe" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Bianca Robe" class="sd-main" src="assets/images/picture26.png" />
+                        </div>
+                        <h3 class="sd-name">Bianca Robe</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Simkhai" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Simkhai" class="sd-main" src="assets/images/picture_1_19.png" />
+                        </div>
+                        <h3 class="sd-name">SIMKHAI</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Wedding Gowns" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Wedding Gowns" class="sd-main" src="assets/images/picture_1_20.png" />
+                        </div>
+                        <h3 class="sd-name">Wedding Gowns</h3>
+                        </a>
+                    </article>
+                </div>
+                <div class="sd-row">
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Miikka" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Miikka" class="sd-main" src="assets/images/picture_1_21.png" />
+                        </div>
+                        <h3 class="sd-name">Miikka</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Private Ritual" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Private Ritual" class="sd-main" src="assets/images/picture_1_22.png" />
+                        </div>
+                        <h3 class="sd-name">Private Ritual</h3>
+                        </a>
+                    </article>
+                    <article class="sd-card">
+                        <!-- Click -> home.html -->
+                        <a href="private_ritual2.html" aria-label="Limited 20" style="display: block; color: inherit;">
+                        <div class="sd-img">
+                            <img alt="" aria-hidden="true" class="sd-bg" src="assets/images/Picture114.png" />
+                            <img alt="Limited 20" class="sd-main" src="assets/images/picture28.png" />
+                        </div>
+                        <h3 class="sd-name">Limited 20</h3>
+                        </a>
+                    </article>
+                </div>
+                </div>
+            </div>
+        </section>
+        <!-- =========================================================
+         BLACK GAP
+    ========================================================= -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         FOOTER
+    ========================================================= -->
+        <!-- =========================================================
+         JAVASCRIPT
+    ========================================================= -->
+        <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            /* =====================================================
+               SIDE MENU
+            ===================================================== */
+            const menuButton =
+                document.getElementById("menuButton");
+
+            const menuClose =
+                document.getElementById("menuClose");
+
+            const sideMenu =
+                document.getElementById("sideMenu");
+
+            const menuOverlay =
+                document.getElementById("menuOverlay");
+
+
+            function openMenu() {
+
+                sideMenu?.classList.add("active");
+                menuOverlay.classList.add("active");
+
+                document.body.style.overflow = "hidden";
+            }
+
+
+            function closeMenu() {
+
+                sideMenu?.classList.remove("active");
+                menuOverlay.classList.remove("active");
+
+                document.body.style.overflow = "";
+            }
+
+
+            if (menuButton) {
+
+                menuButton.addEventListener(
+                    "click",
+                    openMenu
+                );
+            }
+
+
+            if (menuClose) {
+
+                menuClose?.addEventListener(
+                    "click",
+                    closeMenu
+                );
+            }
+
+
+            if (menuOverlay) {
+
+                menuOverlay?.addEventListener(
+                    "click",
+                    closeMenu
+                );
+            }
+
+
+            document.addEventListener(
+                "keydown",
+                function (event) {
+
+                    if (event.key === "Escape") {
+                        closeMenu();
+                    }
+                }
+            );
+
+
+            /* =====================================================
+               SIDE MENU LINK
+            ===================================================== */
+            const menuLinks =
+                document.querySelectorAll(
+                    ".side-menu nav a"
+                );
+
+
+            menuLinks.forEach(function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        closeMenu();
+                    }
+                );
+
+            });
+
+
+            /* =====================================================
+               HERO VIDEO
+               Video ekhon assets/js/main.js chalay (home.html er moto).
+               Ekhane alada video code ar nei.
+            ===================================================== */
+
+
+            /* =====================================================
+               NEWSLETTER
+            ===================================================== */
+            const newsletterForm =
+                document.getElementById(
+                    "newsletterForm"
+                );
+
+
+            if (newsletterForm) {
+
+                newsletterForm?.addEventListener(
+                    "submit",
+                    function (event) {
+
+                        event.preventDefault();
+
+
+                        const email =
+                            document
+                                .getElementById(
+                                    "newsletterEmail"
+                                )
+                                .value
+                                .trim();
+
+
+                        if (email === "") {
+
+                            alert(
+                                "Please enter your email."
+                            );
+
+                            return;
+                        }
+
+
+                        alert(
+                            "Thank you for joining RAAVE."
+                        );
+
+
+                        newsletterForm.reset();
+
+                    }
+                );
+
+            }
+
+
+            /* =====================================================
+               IMAGE ERROR CHECK
+            ===================================================== */
+            document
+                .querySelectorAll("img")
+                .forEach(function (image) {
+
+                    image.addEventListener(
+                        "error",
+                        function () {
+
+                            console.warn(
+                                "Image not found:",
+                                image.getAttribute(
+                                    "src"
+                                )
+                            );
+
+                        }
+                    );
+
+                });
+
+        });
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js?v=45"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,573 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    margin: 0;
+
+    background: #202020;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+}
+
+
+/* =========================================
+   PAGE WRAPPER
+========================================= */
+
+.page-wrapper {
+    width: 100%;
+
+    padding:
+        38px
+        20px
+        55px;
+}
+
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.page-title {
+    width: min(1450px, calc(100vw - 40px));
+
+    margin:
+        0
+        auto
+        14px;
+
+    color: #666666;
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   MAIN PANEL
+========================================= */
+
+.search-panel {
+    position: relative;
+
+    width: min(1450px, calc(100vw - 40px));
+
+    aspect-ratio: 900 / 508;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: #080502;
+}
+
+
+/* =========================================
+   BACKGROUND IMAGE
+========================================= */
+.search-background {
+    position: absolute;
+    inset: 0;
+
+    background-image: url("../images/picture_1_34.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   DARK OVERLAY
+========================================= */
+
+.search-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.78) 0%,
+            rgba(0, 0, 0, 0.65) 35%,
+            rgba(0, 0, 0, 0.35) 56%,
+            rgba(0, 0, 0, 0.05) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.search-logo {
+    position: absolute;
+
+    top: 4.2%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 6;
+}
+
+
+.search-logo img {
+    display: block;
+
+    width: 52px;
+    height: auto;
+}
+
+
+/* =========================================
+   CLOSE
+========================================= */
+
+.search-close {
+    position: absolute;
+
+    top: 4%;
+
+    right: 2%;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+
+.close-icon {
+    color: #c89b58;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.search-content {
+    position: absolute;
+
+    left: 5.5%;
+
+    top: 31%;
+
+    z-index: 5;
+
+    width: 45%;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.search-content h1 {
+    margin: 0 0 10px;
+
+    white-space: nowrap;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(30px, 3.4vw, 54px);
+
+    line-height: 1.1;
+
+    font-weight: 400;
+
+    color: #ffffff;
+}
+
+
+.search-content h1 em {
+    color: #c89b58;
+
+    font-weight: 400;
+}
+
+
+/* =========================================
+   SEARCH LINE
+========================================= */
+
+.search-line {
+    width: min(570px, 100%);
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border: 1px solid #c89b58;
+    border-radius: 30px;
+    background: rgba(8, 8, 8, .78);
+}
+
+
+.search-line button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 13px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.search-line .search-arrow {
+    margin: 0 0 0 13px;
+    color: #ffffff;
+}
+
+
+.search-line input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #ffffff;
+    font-family: "Times New Roman", Tinos, Times, serif;
+    font-size: 16px;
+    caret-color: #c89b58;
+}
+
+
+.search-line input::placeholder {
+    color: #bdbdbd;
+}
+
+
+.search-line input:focus-visible {
+    outline: 0;
+    outline-offset: 0;
+}
+
+
+/* =========================================
+   POPULAR
+========================================= */
+
+.popular-search {
+    margin-top: 20px;
+}
+
+
+.popular-search > p {
+    margin-bottom: 14px;
+
+    color: #626262;
+
+    font-size: 13px;
+
+    font-weight: 400;
+}
+
+
+.popular-links {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 11px;
+}
+
+
+.popular-links a {
+    color: #d0d0d0;
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+    transition: color 0.25s ease;
+}
+
+
+.popular-links a:hover {
+    color: #c89b58;
+}
+
+
+.popular-links span {
+    display: block;
+
+    width: 1px;
+    height: 11px;
+
+    background: #544b43;
+}
+
+
+/* =========================================
+   BOTTOM TEXT
+========================================= */
+
+.bottom-text {
+    position: absolute;
+
+    left: 18%;
+
+    bottom: 4.5%;
+
+    z-index: 6;
+
+    color: #a77c43;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   MODEL IMAGE
+========================================= */
+
+.model-image {
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    z-index: 3;
+
+    width: 47%;
+
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+/* blend left edge */
+.model-image::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 28%;
+
+    z-index: 2;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 4, 2, 1) 0%,
+            rgba(7, 4, 2, 0.65) 35%,
+            rgba(7, 4, 2, 0) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+.model-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position:
+        center top;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .search-panel {
+        aspect-ratio: auto;
+
+        height: 650px;
+    }
+
+
+    .model-image {
+        width: 55%;
+
+        opacity: 0.75;
+    }
+
+
+    .search-content {
+        width: 57%;
+    }
+
+
+    .search-content h1 {
+        white-space: normal;
+
+        font-size: 39px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .page-wrapper {
+        padding: 0;
+    }
+
+
+    .page-title {
+        display: none;
+    }
+
+
+    .search-panel {
+        width: 100%;
+
+        height: 100vh;
+
+        min-height: 650px;
+    }
+
+
+    .search-background {
+        background-position:
+            65% center;
+    }
+
+
+    .search-overlay {
+        background:
+            rgba(0, 0, 0, 0.58);
+    }
+
+
+    .search-logo {
+        top: 25px;
+    }
+
+
+    .search-close {
+        top: 25px;
+
+        right: 20px;
+    }
+
+
+    .model-image {
+        width: 100%;
+
+        opacity: 0.35;
+    }
+
+
+    .model-image::before {
+        width: 100%;
+
+        background:
+            linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 0.90),
+                rgba(0, 0, 0, 0.35)
+            );
+    }
+
+
+    .search-content {
+        left: 7%;
+
+        top: 30%;
+
+        width: 86%;
+    }
+
+
+    .search-content h1 {
+        white-space: normal;
+
+        margin-bottom: 32px;
+
+        font-size: 36px;
+    }
+
+
+    .bottom-text {
+        left: 7%;
+
+        bottom: 30px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .search-content h1 {
+        font-size: 31px;
+    }
+
+
+    .popular-links a {
+        font-size: 13px;
+    }
+
+}

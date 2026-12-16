@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>RAAVE | Emotionally Magnetic</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <!-- Font Awesome -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <!-- Google Fonts -->
+        <style>
+
+/* new add start */
+
+/* ==========================================
+   RAAVE - HERO, PSYCHOLOGY & PRODUCT FIX
+   Navbar and Footer remain unchanged
+========================================== */
+
+/* HERO: picture115 background */
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    min-height: 575px;
+    overflow: hidden;
+    background-color: #050505;
+    background-image:
+        linear-gradient(90deg,
+            #050505 0%,
+            rgba(5,5,5,.95) 25%,
+            rgba(5,5,5,.55) 52%,
+            rgba(5,5,5,.08) 100%),
+        url("assets/images/picture115.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* picture116 above background */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 53%;
+    background-image: url("assets/images/picture115.png");
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-copy {
+    width: 48%;
+    max-width: 650px;
+}
+
+/* PSYCHOLOGY ALIGNMENT */
+.psychology-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+    align-items: center;
+    gap: 30px;
+}
+
+.psychology-copy {
+    min-width: 0;
+}
+
+.pyramid-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.pyramid-image img {
+    width: 100%;
+    max-width: 520px;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+}
+
+.psychology-points {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    min-width: 0;
+}
+
+.psychology-point {
+    position: relative;
+    padding-left: 15px;
+}
+
+.psychology-point::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    left: -85px;
+    width: 85px;
+    height: 1px;
+    background: rgba(210,175,120,.6);
+}
+
+/* FOUR PRODUCT BACKGROUNDS */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.product-image {
+    position: relative;
+    height: 340px;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #101010;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.product-card:nth-child(1) .product-image {
+    background-image: url("assets/images/picture117.png");
+}
+
+.product-card:nth-child(2) .product-image {
+    background-image: url("assets/images/picture118.png");
+}
+
+.product-card:nth-child(3) .product-image {
+    background-image: url("assets/images/picture119.png");
+}
+
+.product-card:nth-child(4) .product-image {
+    background-image: url("assets/images/picture120.png");
+}
+
+.product-image img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    transition: transform .5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.045);
+}
+
+.product-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-content .circle-arrow {
+    margin-top: auto;
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+    .psychology-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .psychology-points {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .psychology-point::before {
+        display: none;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE AND SMALL TABLET */
+@media (max-width: 800px) {
+    .hero-section {
+        min-height: 680px;
+        background-image:
+            linear-gradient(180deg,
+                rgba(5,5,5,.1) 0%,
+                rgba(5,5,5,.3) 45%,
+                #050505 95%),
+            url("assets/images/picture115.png");
+        background-position: center;
+        background-size: cover;
+    }
+
+    .hero-section::before {
+        width: 100%;
+        height: 65%;
+        bottom: auto;
+        background-position: center top;
+        background-size: contain;
+        opacity: .85;
+    }
+
+    .hero-content {
+        min-height: 680px;
+        align-items: flex-end;
+        padding-bottom: 80px;
+    }
+
+    .hero-copy {
+        width: 100%;
+        max-width: 580px;
+    }
+
+    .psychology-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .psychology-copy {
+        text-align: center;
+    }
+
+    .pyramid-image img {
+        max-height: 430px;
+    }
+
+    .psychology-points {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .psychology-point {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .psychology-point p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-section::before {
+        height: 55%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-image {
+        height: 430px;
+    }
+}
+
+/* new add end */
+
+
+
+        /* =========================================================
+           ROOT
+        ========================================================= */
+
+        :root {
+            --black: #050505;
+            --black-2: #090909;
+            --black-3: #101010;
+
+            --white: #f5f1e9;
+            --muted: #aaa6a0;
+
+            --gold: #c89a55;
+            --gold-light: #e2ba79;
+            --gold-dark: #76552d;
+
+            --line: rgba(200, 154, 85, 0.32);
+
+            --section-gap: 55px;
+            --container: 1420px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--black);
+            color: var(--white);
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(92%, var(--container));
+            margin: 0 auto;
+        }
+
+        .serif {
+            font-family: "Times New Roman", Tinos, Times, serif;
+        }
+
+
+        /* =========================================================
+           SECTION GAP
+        ========================================================= */
+
+        .section-gap {
+            width: 100%;
+            height: var(--section-gap);
+            background: #050505;
+        }
+
+        .nav-container {
+            width: min(92%, 1450px);
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+        }
+
+        .nav-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #dedede;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .nav-action:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-action i {
+            font-size: 15px;
+        }
+
+        .nav-logo {
+            width: 72px;
+            display: block;
+        }
+
+        .nav-logo img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+
+        /* =========================================================
+           SIDE MENU
+        ========================================================= */
+
+        .side-menu-overlay {
+            position: fixed;
+            inset: 0;
+
+            background: rgba(0, 0, 0, 0.65);
+
+            opacity: 0;
+            visibility: hidden;
+
+            transition: 0.35s;
+            z-index: 1998;
+        }
+
+        .side-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-menu {
+            position: fixed;
+
+            top: 0;
+            left: -380px;
+
+            width: 350px;
+            max-width: 88%;
+            height: 100vh;
+
+            background: #0c0c0c;
+
+            border-right:
+                1px solid rgba(200, 154, 85, 0.25);
+
+            padding: 35px;
+
+            transition: 0.4s ease;
+
+            z-index: 1999;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding-bottom: 25px;
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .08);
+        }
+
+        .side-menu-top img {
+            width: 65px;
+        }
+
+        .close-menu {
+            background: none;
+            border: none;
+
+            color: white;
+            font-size: 23px;
+        }
+
+        .side-links {
+            display: flex;
+            flex-direction: column;
+
+            gap: 23px;
+
+            margin-top: 40px;
+        }
+
+        .side-links a {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: 27px;
+            color: #eee;
+
+            transition: 0.3s;
+        }
+
+        .side-links a:hover {
+            color: var(--gold);
+            transform: translateX(7px);
+        }
+
+
+        /* =========================================================
+           HERO SECTION
+        ========================================================= */
+
+        .hero-section {
+            min-height: 575px;
+
+            position: relative;
+            overflow: hidden;
+
+            background-color: #050505;
+
+            /*
+                MARKED TOP IMAGE
+                Change only this filename if needed.
+            */
+
+            background-image:
+                linear-gradient(90deg,
+                    #050505 0%,
+                    #050505 35%,
+                    rgba(5, 5, 5, .90) 42%,
+                    rgba(5, 5, 5, .40) 53%,
+                    rgba(5, 5, 5, .08) 70%,
+                    rgba(5, 5, 5, 0) 100%),
+                url("assets/images/emotionally-magnetic-hero.png");
+
+            background-repeat:
+                no-repeat,
+                no-repeat;
+
+            background-position:
+                left center,
+                right center;
+
+            background-size:
+                100% 100%,
+                auto 100%;
+        }
+
+        .hero-content {
+            min-height: 575px;
+
+            display: flex;
+            align-items: center;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-copy {
+            width: 48%;
+            max-width: 650px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+
+            font-size: 12px;
+            font-weight: 600;
+
+            text-transform: uppercase;
+            letter-spacing: .5px;
+
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+
+            font-size: clamp(48px, 5vw, 72px);
+
+            line-height: .98;
+
+            font-weight: 500;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+        }
+
+        .hero-title .gold {
+            display: block;
+            color: var(--gold-light);
+        }
+
+        .hero-description {
+            max-width: 600px;
+
+            margin-top: 28px;
+
+            color: #e0e0e0;
+
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .gold-button {
+            margin-top: 30px;
+
+            min-width: 220px;
+            min-height: 55px;
+
+            padding: 14px 28px;
+
+            color: white;
+            font-weight: 600;
+
+            background:
+                linear-gradient(90deg,
+                    #896638,
+                    #d0a661);
+
+            border: 1px solid #d7ad6c;
+            border-radius: 7px;
+
+            transition: .3s;
+        }
+
+        .gold-button:hover {
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 25px rgba(198, 150, 80, .25);
+
+            color: #050505;
+        }
+
+
+        /* =========================================================
+           FEATURE PANEL
+        ========================================================= */
+
+        .feature-wrapper {
+            position: relative;
+            z-index: 20;
+
+            margin-top: -54px;
+        }
+
+        .feature-panel {
+            width: min(90%, 1360px);
+
+            margin: auto;
+
+            padding: 42px 30px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            background:
+                linear-gradient(180deg,
+                    rgba(25, 25, 25, .98),
+                    rgba(10, 10, 10, .98));
+
+            border:
+                1px solid #85663c;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 0 14px rgba(255, 255, 255, .28),
+                inset 0 1px 2px rgba(255, 255, 255, .16);
+        }
+
+        .feature-item {
+            min-height: 150px;
+
+            padding: 5px 35px;
+
+            border-right:
+                1px solid rgba(255, 255, 255, .11);
+        }
+
+        .feature-item:last-child {
+            border-right: none;
+        }
+
+        .feature-icon {
+            color: var(--gold-light);
+
+            font-size: 32px;
+
+            margin-bottom: 17px;
+        }
+
+        .feature-item h3 {
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size: 24px;
+
+            font-weight: 500;
+
+            text-transform: uppercase;
+
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #a9a9a9;
+
+            font-size: 14px;
+
+            line-height: 1.55;
+        }
+
+
+        /* =========================================================
+           PSYCHOLOGY
+        ========================================================= */
+
+        .psychology-section {
+            background: #050505;
+
+            padding: 55px 0 20px;
+        }
+
+        .psychology-layout {
+            min-height: 560px;
+
+            display: grid;
+
+            grid-template-columns:
+                .95fr 1.1fr .95fr;
+
+            align-items: center;
+
+            gap: 40px;
+        }
+
+        .psychology-copy .eyebrow {
+            margin-bottom: 7px;
+        }
+
+        .psychology-copy h2 {
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size:
+                clamp(48px, 5vw, 68px);
+
+            line-height: .95;
+
+            font-weight: 500;
+
+            text-transform: uppercase;
+        }
+
+        .psychology-copy p {
+            color: #aaa;
+
+            line-height: 1.65;
+
+            font-size: 14px;
+
+            max-width: 420px;
+
+            margin-top: 26px;
+        }
+
+        .philosophy-link {
+            display: inline-block;
+
+            margin-top: 26px;
+
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size: 21px;
+
+            text-transform: uppercase;
+
+            transition: .3s;
+        }
+
+        .philosophy-link:hover {
+            color: var(--gold-light);
+        }
+
+        .pyramid-image {
+            position: relative;
+        }
+
+        .pyramid-image img {
+            width: 100%;
+
+            max-height: 510px;
+
+            object-fit: contain;
+        }
+
+        .psychology-points {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 31px;
+        }
+
+        .psychology-point {
+            position: relative;
+
+            padding-left: 25px;
+        }
+
+        .psychology-point::before {
+            content: "";
+
+            position: absolute;
+
+            width: 115px;
+            height: 1px;
+
+            background:
+                rgba(210, 175, 120, .6);
+
+            left: -125px;
+
+            top: 17px;
+        }
+
+        .psychology-point h3 {
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size: 24px;
+
+            font-weight: 600;
+
+            text-transform: uppercase;
+        }
+
+        .psychology-point p {
+            color: #aaa;
+
+            font-size: 14px;
+
+            line-height: 1.55;
+
+            max-width: 260px;
+        }
+
+
+        /* =========================================================
+           PRODUCTS
+        ========================================================= */
+
+        .product-section {
+            background: #111;
+
+            padding: 80px 0 95px;
+        }
+
+        .section-heading {
+            text-align: center;
+
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size:
+                clamp(38px, 4vw, 57px);
+
+            font-weight: 500;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 58px;
+        }
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+        .product-card {
+            border:
+                1px solid rgba(194, 149, 83, .55);
+
+            background: #070707;
+
+            transition: .35s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+
+            border-color: var(--gold-light);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .4);
+        }
+
+        .product-image {
+            height: 340px;
+
+            overflow: hidden;
+
+            background: #0d0d0d;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition:
+                transform .5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.035);
+        }
+
+        .product-content {
+            padding:
+                25px 24px 28px;
+        }
+
+        .product-content h3 {
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size: 25px;
+
+            font-weight: 500;
+
+            text-transform: uppercase;
+
+            margin-bottom: 9px;
+        }
+
+        .product-content p {
+            color: #aaa;
+
+            font-size: 14px;
+
+            line-height: 1.55;
+
+            max-width: 220px;
+
+            min-height: 65px;
+        }
+
+        .circle-arrow {
+            width: 40px;
+            height: 40px;
+
+            margin-top: 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border:
+                1px solid var(--gold-light);
+
+            border-radius: 50%;
+
+            color: white;
+
+            background: transparent;
+
+            transition: .3s;
+        }
+
+        .circle-arrow:hover {
+            background: var(--gold);
+
+            color: #000;
+        }
+
+
+        /* =========================================================
+           BELONGING SECTION
+        ========================================================= */
+
+        .belonging-section {
+            background: #050505;
+        }
+
+        .belonging-layout {
+            min-height: 410px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1.45fr;
+
+            background: #050505;
+        }
+
+        /*
+        ============================================================
+        MARKED BOTTOM IMAGE
+        ============================================================
+        */
+
+        .belonging-image {
+            min-height: 410px;
+
+            background-color: #050505;
+
+            background-image:
+                url("assets/images/picture77.png");
+
+            background-repeat:
+                no-repeat;
+
+            background-position:
+                center center;
+
+            background-size:
+                cover;
+        }
+
+        .belonging-content {
+            min-height: 410px;
+
+            padding:
+                55px 70px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            background:
+                radial-gradient(circle at 30% 50%,
+                    rgba(117, 76, 34, .09),
+                    transparent 45%),
+                #050505;
+        }
+
+        .belonging-label {
+            color: var(--gold);
+
+            font-size: 11px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+        .belonging-content h2 {
+            font-family:
+                "Times New Roman", Tinos, Times, serif;
+
+            font-size:
+                clamp(35px, 4vw, 52px);
+
+            line-height: .98;
+
+            font-weight: 500;
+
+            text-transform: uppercase;
+        }
+
+        .belonging-content p {
+            color: #aaa;
+
+            max-width: 620px;
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            margin-top: 24px;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        .site-footer {
+            background: #0a0a0a;
+
+            padding:
+                70px 0 20px;
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+
+            background:
+                var(--line);
+
+            position: relative;
+
+            margin-bottom: 55px;
+        }
+
+        .footer-divider::after {
+            content: "✦";
+
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            background: #0a0a0a;
+
+            padding: 0 18px;
+
+            color:
+                var(--gold-light);
+        }
+
+        .footer-links {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 13px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+
+            font-size: 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            transition: .3s;
+        }
+
+        .footer-links a i {
+            width: 15px;
+
+            color: var(--gold);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold-light);
+
+            transform:
+                translateX(4px);
+        }
+
+        .newsletter-text {
+            color: #e2e2e2;
+
+            font-size: 13px;
+
+            line-height: 1.55;
+
+            max-width: 260px;
+
+            margin-bottom: 20px;
+        }
+
+        .newsletter-text a {
+            text-decoration: underline;
+        }
+
+        .newsletter-form {
+            display: flex;
+
+            width: 100%;
+
+            max-width: 310px;
+
+            border:
+                1px solid #8c6738;
+
+            border-radius: 6px;
+
+            overflow: hidden;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+
+            min-width: 0;
+
+            background: transparent;
+
+            color: white;
+
+            border: 0;
+
+            outline: 0;
+
+            padding: 15px;
+        }
+
+        .newsletter-form button {
+            width: 62px;
+
+            border: 0;
+
+            background: #d6a85f;
+
+            color: white;
+
+            font-size: 20px;
+
+            transition: .3s;
+        }
+
+        .newsletter-form button:hover {
+            background: #efc57f;
+
+            color: #000;
+        }
+
+        .footer-bottom-center {
+            text-align: center;
+        }
+
+        .footer-bottom-right {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 20px;
+        }
+
+
+        /* =========================================================
+           RESPONSIVE 1100
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .hero-copy {
+                width: 58%;
+            }
+
+            .feature-panel {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .feature-item {
+                border-right: 0;
+
+                border-bottom:
+                    1px solid rgba(255, 255, 255, .1);
+            }
+
+            .feature-item:nth-last-child(-n+2) {
+                border-bottom: 0;
+            }
+
+            .psychology-layout {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .psychology-points {
+                grid-column:
+                    1 / -1;
+
+                display: grid;
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .psychology-point::before {
+                display: none;
+            }
+
+            .product-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+        }
+
+
+        /* =========================================================
+           TABLET
+        ========================================================= */
+
+        @media (max-width: 800px) {
+
+            :root {
+                --section-gap: 40px;
+            }
+
+            .nav-container {
+                grid-template-columns:
+                    1fr auto 1fr;
+            }
+
+            .nav-action span {
+                display: none;
+            }
+
+            .nav-left,
+            .nav-right {
+                gap: 17px;
+            }
+
+            .nav-logo {
+                width: 58px;
+            }
+
+            .hero-section {
+                min-height: 680px;
+
+                background-image:
+                    linear-gradient(180deg,
+                        rgba(5, 5, 5, .10) 0%,
+                        rgba(5, 5, 5, .30) 40%,
+                        #050505 88%),
+                    url("assets/images/emotionally-magnetic-hero.png");
+
+                background-position:
+                    center,
+                    65% center;
+
+                background-size:
+                    100% 100%,
+                    cover;
+            }
+
+            .hero-content {
+                min-height: 680px;
+
+                align-items: flex-end;
+
+                padding-bottom: 80px;
+            }
+
+            .hero-copy {
+                width: 100%;
+
+                max-width: 580px;
+            }
+
+            .feature-wrapper {
+                margin-top: 0;
+            }
+
+            .feature-panel {
+                width: 92%;
+
+                grid-template-columns:
+                    1fr;
+
+                padding: 20px;
+            }
+
+            .feature-item,
+            .feature-item:nth-last-child(-n+2) {
+                border-bottom:
+                    1px solid rgba(255, 255, 255, .1);
+
+                padding:
+                    25px 15px;
+            }
+
+            .feature-item:last-child {
+                border-bottom: none;
+            }
+
+            .psychology-layout {
+                grid-template-columns:
+                    1fr;
+
+                padding:
+                    25px 0;
+            }
+
+            .psychology-copy {
+                text-align: center;
+            }
+
+            .psychology-copy p {
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .pyramid-image img {
+                max-height: 430px;
+            }
+
+            .psychology-points {
+                grid-column: auto;
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .psychology-point {
+                text-align: center;
+
+                padding-left: 0;
+            }
+
+            .psychology-point p {
+                margin: auto;
+            }
+
+            .belonging-layout {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .belonging-image {
+                min-height: 420px;
+
+                background-size: contain;
+            }
+
+            .belonging-content {
+                min-height: auto;
+
+                padding:
+                    60px 30px;
+
+                text-align: center;
+            }
+
+            .belonging-content p {
+                margin-left: auto;
+
+                margin-right: auto;
+            }
+
+            .footer-bottom-right {
+                justify-content: center;
+            }
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 560px) {
+
+            .container {
+                width: 90%;
+            }
+
+            .nav-left .search-action {
+                display: none;
+            }
+
+            .nav-right .wishlist-action {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 46px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .gold-button {
+                width: 100%;
+            }
+
+            .psychology-copy h2 {
+                font-size: 45px;
+            }
+
+            .product-section {
+                padding:
+                    60px 0;
+            }
+
+            .section-heading {
+                font-size: 36px;
+
+                margin-bottom: 40px;
+            }
+
+            .product-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .product-image {
+                height: 430px;
+            }
+
+            .belonging-image {
+                min-height: 340px;
+
+                background-size: contain;
+
+                background-position:
+                    center center;
+            }
+
+            .newsletter-form {
+                max-width: 100%;
+            }
+
+            .footer-bottom-right {
+                flex-wrap: wrap;
+            }
+        }
+
+/* new add start*/
+
+/* ==========================================
+   HERO FOREGROUND IMAGE FIX
+========================================== */
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    /* Existing background unchanged */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 3;
+    width: 48%;
+    max-width: 650px;
+}
+
+/* RIGHT SIDE PICTURE116 */
+.hero-foreground {
+    position: absolute;
+    z-index: 1;
+
+    right: 0;
+    bottom: 0;
+
+    width: 53%;
+    height: 100%;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    pointer-events: none;
+}
+
+.hero-foreground img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    display: block;
+}
+
+/* TABLET */
+@media (max-width: 800px) {
+
+    .hero-foreground {
+        width: 75%;
+        height: 70%;
+        right: 0;
+        top: 0;
+        bottom: auto;
+    }
+
+    .hero-copy {
+        width: 100%;
+    }
+
+}
+
+/* MOBILE */
+@media (max-width: 560px) {
+
+    .hero-foreground {
+        width: 100%;
+        height: 55%;
+        top: 0;
+        right: 0;
+    }
+
+    .hero-foreground img {
+        object-fit: contain;
+        object-position: center top;
+    }
+
+    .hero-content {
+        align-items: flex-end;
+    }
+
+    .hero-copy {
+        width: 100%;
+        padding-bottom: 20px;
+    }
+
+}
+
+/* new add end */
+
+/* new add start */
+
+/* ==========================================
+   HERO FIX - text left aligned + picture
+   slightly to the right (as marked)
+   Navbar and Footer remain unchanged
+========================================== */
+
+/* TEXT: left aligned, same left edge as the page container */
+body .hero-section .hero-copy {
+    text-align: left;
+    align-items: flex-start;
+    margin-left: 0;
+    margin-right: auto;
+}
+
+body .hero-section .hero-copy .eyebrow,
+body .hero-section .hero-copy .hero-title,
+body .hero-section .hero-copy .hero-description {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+body .hero-section .hero-copy .hero-description {
+    max-width: 480px;
+}
+
+body .hero-section .hero-copy .gold-button {
+    display: inline-block;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* PICTURE: move a little to the right (desktop / tablet only) */
+@media (min-width: 801px) {
+
+    body .hero-section {
+        background-position:
+            left center,
+            calc(100% + 5vw) center;
+    }
+
+    body .hero-section::before {
+        transform: translateX(5vw);
+    }
+
+    body .hero-section .hero-foreground {
+        transform: translateX(5vw);
+    }
+}
+
+/* MOBILE: text stays left aligned too */
+@media (max-width: 800px) {
+
+    body .hero-section .hero-copy,
+    body .hero-section .hero-copy .eyebrow,
+    body .hero-section .hero-copy .hero-title,
+    body .hero-section .hero-copy .hero-description {
+        text-align: left;
+    }
+}
+
+/* new add end */
+
+/* new add start - PSYCHOLOGY SECTION (pyramid + text aligned, scales together) */
+
+body .psychology-section {
+    background: #000;
+    padding: 55px 0 40px;
+    overflow: hidden;
+}
+
+/*
+   Pyramid ta ekhon boro (height barano), ar text gulo pyramid er
+   protita tier er sathe align kora. Sob kichu .psychology-layout er
+   width onujayi scale hoy, tai kono screen e line/tier mismatch hobe na.
+*/
+body .psychology-section .psychology-layout {
+    --gap: 24px;
+    --img-w: calc((100cqw - 2 * var(--gap)) * 1.6 / 3.6);
+
+    container-type: inline-size;
+    position: relative;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--gap);
+}
+
+/* LEFT */
+body .psychology-section .psychology-copy {
+    min-width: 0;
+    align-self: center;
+    text-align: left;
+}
+
+body .psychology-section .psychology-copy .eyebrow {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: .3px;
+    margin-bottom: 8px;
+}
+
+body .psychology-section .psychology-copy h2 {
+    font-family: "Times New Roman", Tinos, Times, serif;
+    font-size: 62px;
+    font-size: clamp(44px, 4.37cqw, 62px);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+body .psychology-section .psychology-copy p {
+    max-width: 340px;
+    margin-top: 30px;
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+body .psychology-section .philosophy-link {
+    display: inline-block;
+    margin-top: 28px;
+    font-family: "Times New Roman", Tinos, Times, serif;
+    font-size: 19px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* CENTER: pyramid (height auto = picture er original ratio, boro kore) */
+body .psychology-section .pyramid-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+}
+
+body .psychology-section .pyramid-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+}
+
+/* RIGHT: row height = pyramid height, tai % diye tier er sathe milano */
+body .psychology-section .psychology-points {
+    position: relative;
+    z-index: 2;
+    display: block;
+    align-self: stretch;
+    min-width: 0;
+    gap: 0;
+}
+
+body .psychology-section .psychology-point {
+    position: absolute;
+    left: 0;
+    top: calc(var(--y) * 100%);
+    width: 100%;
+    padding: 0;
+    transform: translateY(-50%);
+    text-align: left;
+}
+
+body .psychology-section .psychology-point h3 {
+    font-family: "Times New Roman", Tinos, Times, serif;
+    font-size: 20px;
+    font-size: clamp(14px, 1.41cqw, 20px);
+    line-height: 1.2;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+body .psychology-section .psychology-point p {
+    max-width: none;
+    color: #bdbdbd;
+    font-size: 13.5px;
+    font-size: clamp(11.5px, .95cqw, 13.5px);
+    line-height: 1.5;
+}
+
+/* connector line: pyramid er dan edge theke text er thik age porjonto */
+body .psychology-section .psychology-point::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: auto;
+    right: calc(100% + 8px);
+    width: 200px;
+    width: calc(var(--img-w) * var(--w) + 18px);
+    height: 1px;
+    background: rgba(255, 255, 255, .4);
+}
+
+/*
+   TUNING (jodi kono line ektu up/down ba lomba/choto lage):
+   --y = pyramid er height er koto % niche (0.21 = 21%)
+   --w = line er lomba (pyramid width er fraction)
+*/
+body .psychology-section .psychology-point:nth-child(1) { --y: .21;  --w: .439; }
+body .psychology-section .psychology-point:nth-child(2) { --y: .395; --w: .356; }
+body .psychology-section .psychology-point:nth-child(3) { --y: .585; --w: .271; }
+body .psychology-section .psychology-point:nth-child(4) { --y: .775; --w: .186; }
+
+/* TABLET */
+@media (max-width: 1100px) {
+    body .psychology-section .psychology-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+    }
+    body .psychology-section .psychology-copy h2 {
+        font-size: 50px;
+    }
+    body .psychology-section .psychology-points {
+        position: static;
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        align-self: auto;
+    }
+    body .psychology-section .psychology-point {
+        position: static;
+        transform: none;
+        width: auto;
+    }
+    body .psychology-section .psychology-point h3 {
+        font-size: 20px;
+    }
+    body .psychology-section .psychology-point p {
+        font-size: 14px;
+        max-width: 260px;
+    }
+    body .psychology-section .psychology-point::before {
+        display: none;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+    body .psychology-section .psychology-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+    body .psychology-section .psychology-copy,
+    body .psychology-section .psychology-point {
+        text-align: center;
+    }
+    body .psychology-section .psychology-copy p,
+    body .psychology-section .psychology-point p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    body .psychology-section .psychology-points {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* new add end */
+
+        </style>
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+            <!-- ===== FEATURE PANEL SHADOW + PSYCHOLOGY (Figma 1440 x 592 frame) ===== -->
+        <style>
+            /* ---------- FEATURE PANEL: Figma er 2 ta Inner shadow hubohu ----------
+               1) X 0, Y 10, Blur 24, #FFFFFF 50%
+               2) X 0, Y -4, Blur 4,  #000000 25%                                   */
+            .feature-panel {
+                box-shadow:
+                    inset 0 10px 24px 0 rgba(255, 255, 255, 0.50),
+                    inset 0 -4px 4px 0 rgba(0, 0, 0, 0.25) !important;
+            }
+
+            /* ---------- THIS IS BELONGING: halka boro (tablet 801-1100px) ---------- */
+            @media (min-width: 801px) and (max-width: 1100px) {
+                .belonging-layout,
+                .belonging-image,
+                .belonging-content {
+                    min-height: clamp(470px, 34vw, 600px) !important;
+                }
+
+                .belonging-content {
+                    padding: 60px 80px !important;
+                }
+
+                .belonging-label {
+                    font-size: 13px !important;
+                    margin-bottom: 10px !important;
+                }
+
+                .belonging-content h2 {
+                    font-size: clamp(40px, 4.4vw, 62px) !important;
+                }
+
+                .belonging-content p {
+                    font-size: 16px !important;
+                    margin-top: 28px !important;
+                }
+            }
+
+            /* ---------- THIS IS BELONGING: Figma frame (1440 x 420) er moto ----------
+               Chobi bam e (81px theke 536px chora, pura uchcho), lekha 718px theke.
+               --u = frame er 1px, tai boro screen e same onupate. 1101px+ screen e. */
+            @media (min-width: 1101px) {
+                body .belonging-section .container {
+                    width: 100% !important;
+                    max-width: 1600px !important;
+                }
+
+                body .belonging-section .belonging-layout {
+                    container-type: inline-size;
+                    position: relative !important;
+                    display: block !important;
+                    width: 100% !important;
+                    aspect-ratio: 1440 / 420;
+                    min-height: 0 !important;
+                    background: #050505 !important;
+                }
+
+                body .belonging-section .belonging-layout > * {
+                    --u: calc(100cqw / 1440);
+                }
+
+                body .belonging-section .belonging-image {
+                    position: absolute !important;
+                    left: calc(81 * var(--u));
+                    top: 0;
+                    width: calc(536 * var(--u));
+                    height: 100%;
+                    min-height: 0 !important;
+                    background-size: cover !important;
+                    background-position: center center !important;
+                }
+
+                body .belonging-section .belonging-content {
+                    position: absolute !important;
+                    left: calc(718 * var(--u));
+                    top: calc(125 * var(--u));
+                    width: calc(640 * var(--u));
+                    min-height: 0 !important;
+                    padding: 0 !important;
+                    display: block !important;
+                    background: transparent !important;
+                    text-align: left !important;
+                }
+
+                body .belonging-section .belonging-label {
+                    margin: 0 0 calc(2 * var(--u)) !important;
+                    color: #c89a55 !important;
+                    font-size: calc(11 * var(--u)) !important;
+                    line-height: calc(14 * var(--u)) !important;
+                    letter-spacing: 0.3px !important;
+                }
+
+                body .belonging-section .belonging-content h2 {
+                    margin: 0 !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(40 * var(--u)) !important;
+                    line-height: calc(43 * var(--u)) !important;
+                    font-weight: 400 !important;
+                    letter-spacing: calc(1.2 * var(--u)) !important;
+                    color: #fff !important;
+                }
+
+                body .belonging-section .belonging-content p {
+                    max-width: calc(570 * var(--u)) !important;
+                    margin: calc(27 * var(--u)) 0 0 !important;
+                    color: #bdbdbd !important;
+                    font-size: calc(17 * var(--u)) !important;
+                    line-height: calc(21 * var(--u)) !important;
+                    letter-spacing: 0.06em !important;
+                }
+            }
+
+            /* ---------- PSYCHOLOGY: Figma frame (1440 x 592) er moto ----------
+               Pura section ta ekta 1440:592 frame. Sob kichu oi frame er
+               px map e boshano (--u = frame er 1px), tai je kono boro
+               screen e same onupate thake. Shudhu 1101px+ screen e;
+               tablet / mobile age er motoi.                                     */
+            @media (min-width: 1101px) {
+                body .psychology-section {
+                    padding: 0 !important;
+                    background: #000 !important;
+                    overflow: hidden !important;
+                }
+
+                body .psychology-section .psychology-layout {
+                    container-type: inline-size;
+                    position: relative !important;
+                    display: block !important;
+                    width: 100% !important;
+                    max-width: 1600px !important;
+                    margin: 0 auto !important;
+                    aspect-ratio: 1440 / 592;
+                    min-height: 0 !important;
+                    gap: 0 !important;
+                }
+
+                body .psychology-section .psychology-layout > * {
+                    --u: calc(100cqw / 1440);
+                }
+
+                /* LEFT TEXT */
+                body .psychology-section .psychology-copy {
+                    position: absolute !important;
+                    left: calc(81 * var(--u));
+                    top: calc(157 * var(--u));
+                    width: calc(470 * var(--u));
+                    margin: 0 !important;
+                    text-align: left !important;
+                    z-index: 3;   /* pyramid chobir kalo pichon lekha dheke na dey */
+                }
+
+                body .psychology-section .psychology-copy .eyebrow {
+                    margin: 0 !important;
+                    color: #c89a55 !important;
+                    font-size: calc(11 * var(--u)) !important;
+                    line-height: 1.3 !important;
+                    letter-spacing: 0.5px !important;
+                }
+
+                body .psychology-section .psychology-copy h2 {
+                    margin: 0 !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(var(--title-fs, 58) * var(--u)) !important;
+                    line-height: calc(64 * var(--u)) !important;
+                    font-weight: 400 !important;
+                    letter-spacing: calc(2 * var(--u)) !important;
+                    color: #fff !important;
+                }
+
+                body .psychology-section .psychology-copy p {
+                    max-width: calc(400 * var(--u)) !important;
+                    margin: calc(26 * var(--u)) 0 0 !important;
+                    color: #bdbdbd !important;
+                    font-size: calc(18 * var(--u)) !important;
+                    line-height: calc(26.5 * var(--u)) !important;
+                }
+
+                body .psychology-section .philosophy-link {
+                    margin: calc(23 * var(--u)) 0 0 !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(24 * var(--u)) !important;
+                    line-height: 1.2 !important;
+                    letter-spacing: 0.3px !important;
+                    color: #fff !important;
+                }
+
+                /* CENTER: pyramid */
+                body .psychology-section .pyramid-image {
+                    position: absolute !important;
+                    left: calc(359 * var(--u));
+                    top: calc(40 * var(--u));
+                    width: calc(692 * var(--u)) !important;
+                    margin: 0 !important;
+                    z-index: 1;
+                }
+
+                body .psychology-section .pyramid-image img {
+                    display: block !important;
+                    width: 100% !important;
+                    height: auto !important;
+                    max-width: none !important;
+                    max-height: none !important;
+                }
+
+                /* RIGHT: 4 ta point */
+                body .psychology-section .psychology-points {
+                    position: absolute !important;
+                    left: calc(1034 * var(--u));
+                    top: 0;
+                    width: calc(360 * var(--u));
+                    height: 100%;
+                    display: block !important;
+                    z-index: 2;
+                }
+
+                body .psychology-section .psychology-point {
+                    position: absolute !important;
+                    left: 0 !important;
+                    width: 100% !important;
+                    padding: 0 !important;
+                    transform: none !important;
+                    text-align: left !important;
+                }
+
+                body .psychology-section .psychology-point:nth-child(1) { top: calc(87 * var(--u)) !important;  --ly: 43; --lx: 763; }
+                body .psychology-section .psychology-point:nth-child(2) { top: calc(205 * var(--u)) !important; --ly: 43; --lx: 848; }
+                body .psychology-section .psychology-point:nth-child(3) { top: calc(322 * var(--u)) !important; --ly: 44; --lx: 878; }
+                body .psychology-section .psychology-point:nth-child(4) { top: calc(440 * var(--u)) !important; --ly: 55; --lx: 934; }
+
+                body .psychology-section .psychology-point h3 {
+                    margin: 0 0 calc(4 * var(--u)) !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(23 * var(--u)) !important;
+                    line-height: calc(27.6 * var(--u)) !important;
+                    font-weight: 400 !important;
+                    color: #fff !important;
+                    white-space: nowrap;
+                }
+
+                body .psychology-section .psychology-point p {
+                    max-width: calc(245 * var(--u)) !important;
+                    margin: 0 !important;
+                    color: #bdbdbd !important;
+                    font-size: calc(18 * var(--u)) !important;
+                    line-height: calc(26.5 * var(--u)) !important;
+                }
+
+                /* connector line: pyramid theke text er 19px age porjonto, shurute choto bindu */
+                body .psychology-section .psychology-point::before {
+                    content: "" !important;
+                    display: block !important;
+                    position: absolute !important;
+                    top: calc(var(--ly) * var(--u)) !important;
+                    left: calc((var(--lx) - 1034) * var(--u)) !important;
+                    right: auto !important;
+                    width: calc((1015 - var(--lx)) * var(--u)) !important;
+                    height: 1px !important;
+                    background:
+                        radial-gradient(circle at 1.5px 50%, rgba(255, 255, 255, 0.85) 1.5px, transparent 2px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.35)) !important;
+                }
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== PSYCHOLOGY + PRODUCTS er majher kalo faka bad: "Curated For..." section upore uthe ashe ===== -->
+        <style>
+            body .psychology-section + .section-gap {
+                display: none !important;
+            }
+        </style>
+        <!-- ===== THIS IS BELONGING: Figma (1440 x 420) er moto =====
+             Products er card theke frame porjonto shudhu 100px faka (alada kalo patti bad),
+             lekha Figma er jaygay (frame er upor theke 132px) -->
+        <style>
+            /* Products + Belonging er majher kalo patti bad */
+            body .product-section + .section-gap {
+                display: none !important;
+            }
+            /* card er niche theke frame porjonto Figma er moto 100px */
+            body .product-section {
+                padding-bottom: 100px !important;
+            }
+            @media (max-width: 800px) {
+                body .product-section { padding-bottom: 60px !important; }
+            }
+            @media (min-width: 1101px) {
+                body .belonging-section .belonging-content {
+                    top: calc(132 * var(--u)) !important;
+                }
+            }
+        </style>
+        <!-- ===== THIS IS BELONGING: Figma er moto frame er background (Linear) =====
+             bam pashe (chobir age) Products section er moto dhushor, dan dike kalo.
+             onno css jate dheke na dey, tai beshi shokto selector -->
+        <style>
+            @media (min-width: 1101px) {
+                html body section.belonging-section,
+                html body section.belonging-section > .container {
+                    background: #050505 !important;
+                }
+                html body section.belonging-section > .container > .belonging-layout {
+                    background-color: #050505 !important;
+                    background-image: linear-gradient(90deg,
+                        #141414 0%,
+                        #141414 5.6%,
+                        #0c0c0c 22%,
+                        #050505 42%,
+                        #050505 100%) !important;
+                }
+            }
+        </style>
+    </head>
+    <body class="hero-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+     SIDE MENU
+========================================================= -->
+        <aside class="side-menu" id="sideMenu">
+            <div class="side-menu-top">
+                <img alt="RAAVE" src="assets/images/logo1.png" />
+                <button class="close-menu" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <nav class="side-links">
+                <a href="#">Home</a>
+                <a href="#">Collections</a>
+                <a href="#">Private Access</a>
+                <a href="#">Private Advisory</a>
+                <a href="aboutus.html">About Us</a>
+                <a href="#">Journal</a>
+                <a href="#">Contact</a>
+            </nav>
+        </aside>
+        <!-- =========================================================
+     NAVBAR
+========================================================= -->
+        <!-- =========================================================
+     HERO
+========================================================= -->
+        <!-- <section class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-copy">
+                    <div class="eyebrow">Private Access</div>
+                    <h1 class="hero-title">
+                        Emotionally
+                        <span class="gold">Magnetic</span>
+                    </h1>
+                    <p class="hero-description">
+                        Some Pieces Don't Just Complete Your Look —
+                        They Create An Unforgettable Presence.
+                    </p>
+                    <button class="gold-button" type="button">Explore The Collection</button>
+                    
+                </div>
+            </div>
+        </section> -->
+        <section class="hero-section">
+            <div class="container hero-content">
+                <!-- LEFT SIDE CONTENT -->
+                <div class="hero-copy">
+                    <div class="eyebrow">Private Access</div>
+                    <h1 class="hero-title">
+                        Emotionally
+                        <span class="gold">Magnetic</span>
+                    </h1>
+                    <p class="hero-description">
+                        Some Pieces Don't Just Complete Your Look —
+                        They Create An Unforgettable Presence.
+                    </p>
+                    <!-- <button class="gold-button" type="button">Explore The Collection</button> -->
+                     <button class="gold-button" type="button" onclick="window.location.href='raave_website3.html'">Explore The Collection</button>
+                </div>
+                <!-- RIGHT SIDE IMAGE -->
+                <div class="hero-foreground">
+                    <img src="assets/images/picture116.png" alt="RAAVE Collection" />
+                </div>
+            </div>
+        </section>
+        <!-- =========================================================
+     FEATURE PANEL
+========================================================= -->
+        <section class="feature-wrapper">
+            <div class="feature-panel">
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+                    <h3>Not For Everyone</h3>
+                    <p>
+                        Exclusively curated for women who understand
+                        presence and power.
+                    </p>
+                </article>
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3>Crafted With Intention</h3>
+                    <p>
+                        Each piece is designed to evoke emotion,
+                        confidence and lasting impact.
+                    </p>
+                </article>
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3>Private By Design</h3>
+                    <p>
+                        Access is limited. Privacy is protected.
+                        Experience is personal.
+                    </p>
+                </article>
+                <article class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fa-regular fa-sun"></i>
+                    </div>
+                    <h3>Presence Is Power</h3>
+                    <p>
+                        Access is limited. Privacy is protected.
+                        Experience is personal.
+                    </p>
+                </article>
+            </div>
+        </section>
+        <div class="section-gap"></div>
+        <!-- =========================================================
+     PSYCHOLOGY
+========================================================= -->
+        <section class="psychology-section">
+            <div class="container psychology-layout">
+                <!-- LEFT -->
+                <div class="psychology-copy">
+                    <div class="eyebrow">The Psychology</div>
+                    <h2>
+                        Beyond
+                        <br />
+                        Clothing
+                    </h2>
+                    <p>
+                        We design for the emotional experience behind
+                        every moment.Our pieces are created to activate
+                        confidence, attraction and unshakable self
+                        control.
+                    </p>
+                    <a class="philosophy-link" href="#">Discover Our Philosophy</a>
+                </div>
+                <!-- CENTER -->
+                <div class="pyramid-image">
+                    <img alt="RAAVE Psychology Pyramid" src="assets/images/picture72.png" />
+                </div>
+                <!-- RIGHT -->
+                <div class="psychology-points">
+                    <div class="psychology-point">
+                        <h3>Memorable Presence</h3>
+                        <p>
+                            You don’t chase attention,You<br />
+                            create a lasting impression,
+                        </p>
+                    </div>
+                    <div class="psychology-point">
+                        <h3>Emotional Connection</h3>
+                        <p>
+                            You don’t chase attention,You<br />
+                            create a lasting impression,
+                        </p>
+                    </div>
+                    <div class="psychology-point">
+                        <h3>Magnetic Energy</h3>
+                        <p>
+                            Your energy speaks before<br />
+                            you even enter the room.
+                        </p>
+                    </div>
+                    <div class="psychology-point">
+                        <h3>Private Confidence</h3>
+                        <p>
+                            It starts within, It shows<br />
+                            without,It stays with you always.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-gap"></div>
+        <!-- =========================================================
+     PRODUCTS
+========================================================= -->
+        <section class="product-section">
+            <div class="container">
+                <h2 class="section-heading">Curated For Your Most Powerful Moments</h2>
+                <div class="product-grid">
+                    <!-- PRODUCT 1 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img alt="Open Back Evening" src="assets/images/picture73.png" />
+                        </div>
+                        <div class="product-content">
+                            <h3>Oper Back Evening</h3>
+                            <p>
+                                Your Second Skin,
+                                Your Silent Power.
+                            </p>
+                            <!-- Click -> raave_website5.html -->
+                            <a class="circle-arrow" href="raave_website5.html">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PRODUCT 2 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img alt="Secret" src="assets/images/picture74.png" />
+                        </div>
+                        <div class="product-content">
+                            <h3>Secret</h3>
+                            <p>
+                                Personalized Wardrobe Curstion
+                                That Reflects Your Igantiy.
+                            </p>
+                            <!-- Click -> raave_website5.html -->
+                            <a class="circle-arrow" href="raave_website5.html">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PRODUCT 3 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img alt="Sculpted Bodycon" src="assets/images/picture75.png" />
+                        </div>
+                        <div class="product-content">
+                            <h3>Sculpted Bodycon</h3>
+                            <p>
+                                Sculpted To Empower.
+                                Designed To Command.
+                            </p>
+                            <!-- Click -> raave_website5.html -->
+                            <a class="circle-arrow" href="raave_website5.html">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                    <!-- PRODUCT 4 -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img alt="Satin Robe Set" src="assets/images/picture76.png" />
+                        </div>
+                        <div class="product-content">
+                            <h3>Satin Robe Set</h3>
+                            <p>
+                                For Your Private
+                                Moments Of Power.
+                            </p>
+                            <!-- Click -> raave_website5.html -->
+                            <a class="circle-arrow" href="raave_website5.html">
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <div class="section-gap"></div>
+        <!-- =========================================================
+     THIS IS BELONGING
+========================================================= -->
+        <section class="belonging-section">
+            <div class="container">
+                <div class="belonging-layout">
+                    <!-- =================================================
+                 MARKED BOTTOM IMAGE
+            ================================================== -->
+                    <div aria-label="RAAVE Luxury Gift Box" class="belonging-image" role="img"></div>
+                    <!-- RIGHT CONTENT -->
+                    <div class="belonging-content">
+                        <div class="belonging-label">This Is More Than Access</div>
+                        <h2>
+                            This Is More Than Access.
+                            <br />
+                            This Is Belonging
+                        </h2>
+                        <p>
+                            A Word Where Every Tail Intentions,
+                            Every Experience Is Private,
+                            And Every Woman S Unforgettable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-gap"></div>
+        <!-- =========================================================
+     FOOTER
+========================================================= -->
+        <!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+        <script>
+
+        /* =========================================================
+           SIDE MENU
+        ========================================================= */
+
+        const openMenu =
+            document.getElementById("openMenu");
+
+        const closeMenu =
+            document.getElementById("closeMenu");
+
+        const sideMenu =
+            document.getElementById("sideMenu");
+
+        const menuOverlay =
+            document.getElementById("menuOverlay");
+
+
+        function showMenu() {
+
+            sideMenu?.classList.add("active");
+
+            menuOverlay.classList.add("active");
+
+            document.body.style.overflow =
+                "hidden";
+        }
+
+
+        function hideMenu() {
+
+            sideMenu?.classList.remove("active");
+
+            menuOverlay.classList.remove("active");
+
+            document.body.style.overflow = "";
+        }
+
+
+        openMenu?.addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                showMenu();
+
+            }
+        );
+
+
+        closeMenu?.addEventListener(
+            "click",
+            hideMenu
+        );
+
+
+        menuOverlay?.addEventListener(
+            "click",
+            hideMenu
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Escape") {
+
+                    hideMenu();
+
+                }
+
+            }
+        );
+
+
+        /* =========================================================
+           SIDE MENU LINKS
+        ========================================================= */
+
+        document
+            .querySelectorAll(".side-links a")
+            .forEach(function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        hideMenu();
+
+                    }
+                );
+
+            });
+
+
+        /* =========================================================
+           NEWSLETTER
+        ========================================================= */
+
+        const newsletterForm =
+            document.getElementById(
+                "newsletterForm"
+            );
+
+
+        newsletterForm?.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById(
+                            "newsletterEmail"
+                        )
+                        .value
+                        .trim();
+
+
+                if (!email) {
+
+                    alert(
+                        "Please enter your email."
+                    );
+
+                    return;
+                }
+
+
+                alert(
+                    "Thank you for joining RAAVE."
+                );
+
+
+                newsletterForm.reset();
+
+            }
+        );
+
+
+        /* =========================================================
+           PRODUCT ARROWS
+        ========================================================= */
+
+        document
+            .querySelectorAll(".circle-arrow")
+            .forEach(function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function (event) {
+
+                        event.preventDefault();
+
+
+                        const card =
+                            this.closest(
+                                ".product-card"
+                            );
+
+
+                        const title =
+                            card
+                                .querySelector("h3")
+                                .textContent
+                                .trim();
+
+
+                        console.log(
+                            "Selected RAAVE product:",
+                            title
+                        );
+
+                    }
+                );
+
+            });
+
+
+        /* =========================================================
+           HERO BUTTON
+        ========================================================= */
+
+        const heroButton =
+            document.querySelector(
+                ".gold-button"
+            );
+
+
+        heroButton.addEventListener(
+            "click",
+            function () {
+
+                document
+                    .querySelector(
+                        ".product-section"
+                    )
+                    .scrollIntoView({
+                        behavior: "smooth"
+                    });
+
+            }
+        );
+
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+        <script>
+            /* PRODUCT ARROW (4 ta gol tir) chaple raave_website5.html e jabe.
+               Upore "PRODUCT ARROWS" script click atkiye dito (preventDefault),
+               tai eta age dhore link e pathay. Onno kothao click e page bodlabe na. */
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest ? e.target.closest(".product-card .circle-arrow") : null;
+                if (!a) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                window.location.href = a.getAttribute("href");
+            }, true);
+        </script>
+        <script>
+            /* BROWSER ER BACK (<-) BUTTON: ei page theke back chaple raave_website3.html e jabe.
+               Page khulle history te ekta "base" ar ekta "trap" ghor rakha hoy.
+               Back chaple base e ashe, tokhon raave_website3.html e pathano hoy.
+               */
+            (function () {
+                var BACK_URL = "raave_website3.html";
+                if (!window.history || !history.pushState) return;
+                var armed = false;
+                function arm() {
+                    if (armed) return;
+                    armed = true;
+                    try {
+                        history.replaceState({ raaveBase: 1 }, "", location.href);
+                        history.pushState({ raaveTrap: 1 }, "", location.href);
+                    } catch (e) {}
+                }
+                arm();
+                /* Chrome user er click chara deya history ghor back e skip kore,
+                   tai prothom click / key te arekbar trap ghor deya hoy */
+                function armOnUser() {
+                    try { history.pushState({ raaveTrap: 1 }, "", location.href); } catch (e) {}
+                    window.removeEventListener("pointerdown", armOnUser, true);
+                    window.removeEventListener("keydown", armOnUser, true);
+                }
+                window.addEventListener("pointerdown", armOnUser, true);
+                window.addEventListener("keydown", armOnUser, true);
+                window.addEventListener("popstate", function (e) {
+                    if (e.state && e.state.raaveBase) {
+                        location.replace(BACK_URL);
+                    } else if (e.state && e.state.raaveTrap) {
+                        history.back();   /* aro ekta trap ghor thakle base e chole jay */
+                    }
+                });
+            })();
+        </script>
+    </body>
+</html>

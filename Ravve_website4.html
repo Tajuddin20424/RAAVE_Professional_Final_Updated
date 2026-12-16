@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>FAQs | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <link href="assets/css/Ravve_website4.css" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <link href="assets/css/footer-credit.css" rel="stylesheet" />
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+        <style>
+        /* =========================================================
+           QUESTION PANEL - MOVED DOWN
+           Change 46px below to move it more (bigger) or less (smaller).
+           "top" moves the panel down, "margin-bottom" keeps the
+           FAQ section below from being covered.
+        ========================================================= */
+
+        .faq-content .question-panel {
+            position: relative !important;
+            top: 46px !important;
+            margin-bottom: 46px !important;
+        }
+
+        @media (max-width: 800px) {
+            .faq-content .question-panel {
+                top: 30px !important;
+                margin-bottom: 30px !important;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .faq-content .question-panel {
+                top: 20px !important;
+                margin-bottom: 20px !important;
+            }
+        }
+
+        /* =========================================================
+           FAQ ACCORDION (copied design from first FAQ page)
+           All classes start with "raave-faq" so nothing else is affected
+        ========================================================= */
+
+        .faq-section .raave-faq-accordion {
+            width: 100%;
+        }
+
+        .faq-section .raave-faq-item {
+            width: 100%;
+            background: linear-gradient(90deg, #292929, #262626);
+            border: 1px solid #666;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .faq-section .raave-faq-item:hover {
+            border-color: rgba(221, 177, 109, 0.75);
+        }
+
+        .faq-section .raave-faq-question {
+            width: 100%;
+            min-height: 78px;
+            margin: 0;
+            border: 0;
+            background: transparent;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 20px 20px 20px 24px;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+        }
+
+        .faq-section .raave-faq-question-text {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(20px, 2vw, 27px);
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        .faq-section .raave-faq-arrow {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #424242;
+            border: 1px solid #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #dcdcdc;
+            font-size: 18px;
+            transition: transform 0.35s ease, background 0.3s, color 0.3s;
+        }
+
+        .faq-section .raave-faq-item.active .raave-faq-arrow {
+            transform: rotate(180deg);
+            background: #111;
+            color: white;
+        }
+
+        /* ANSWER */
+
+        .faq-section .raave-faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+        }
+
+        .faq-section .raave-faq-answer-inner {
+            padding: 0 80px 25px 24px;
+            color: #d6d6d6;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-section .raave-faq-item.active .raave-faq-answer {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        /* RESPONSIVE 800 */
+
+        @media (max-width: 800px) {
+            .faq-section .raave-faq-question-text {
+                font-size: 21px;
+            }
+
+            .faq-section .raave-faq-answer-inner {
+                padding-right: 30px;
+            }
+        }
+
+        /* RESPONSIVE 520 */
+
+        @media (max-width: 520px) {
+            .faq-section .raave-faq-question {
+                padding: 17px 14px;
+            }
+
+            .faq-section .raave-faq-question-text {
+                font-size: 18px;
+            }
+
+            .faq-section .raave-faq-arrow {
+                width: 34px;
+                height: 34px;
+            }
+
+            .faq-section .raave-faq-answer-inner {
+                padding: 0 16px 20px;
+                font-size: 13px;
+            }
+        }
+        </style>
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== FAQ PAGE: Figma (1319 frame) er moto, 901px er upore ===== -->
+        <style>
+            .cat-icon { display: block; fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+            .cat-icon * { vector-effect: non-scaling-stroke; }
+            .category-card .cat-icon { width: 46px; height: 46px; }
+
+            @media (min-width: 901px) {
+                body { --u: calc(min(100vw, 1440px) / 1319); background: #0b0b0b; }
+
+                /* pura chora page, dhusor frame nei */
+                .page-wrapper { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; background: #0b0b0b !important; }
+                .page-wrapper .site-container { width: 100% !important; max-width: none !important; background: #0b0b0b !important; overflow: visible !important; }
+
+                /* hero: pura chora, 577 uchu, halka kalo */
+                .site-container .hero { height: calc(577 * var(--u)) !important; background: #202020 !important; }
+                .site-container .hero img { object-position: 50% calc(26px - 11.5vw) !important; } /* matha upore puro dekha jay, sob screen e */
+                .site-container .hero-overlay { background: rgba(0, 0, 0, .42) !important; }
+
+                /* boro kalo panel: 1083 chora, hero er upor 229 uthe ase */
+                .site-container .faq-content {
+                    width: calc(1083 * var(--u)) !important;
+                    max-width: none !important;
+                    margin: calc(-125 * var(--u)) auto 0 !important; /* panel ektu niche: thutni dekha jay */
+                    padding: 0 calc(55 * var(--u)) calc(55 * var(--u)) !important;
+                    background: #111111 !important;
+                }
+                .faq-content .question-panel {
+                    top: 0 !important;
+                    margin: 0 !important;
+                    padding: calc(108 * var(--u)) 0 0 !important;
+                    background: transparent !important;
+                }
+                .faq-content .question-panel h1 {
+                    margin: 0 !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(54 * var(--u)) !important;
+                    line-height: 1.1 !important;
+                    letter-spacing: calc(2 * var(--u)) !important;
+                    color: #ffffff !important;
+                }
+                .faq-content .question-description {
+                    max-width: calc(800 * var(--u)) !important;
+                    margin: calc(22 * var(--u)) auto calc(46 * var(--u)) !important;
+                    color: #f2f2f2 !important;
+                    font-size: calc(14.5 * var(--u)) !important;
+                    line-height: 1.55 !important;
+                }
+
+                /* 6 ta card: 309 x 218, faka 22 */
+                .faq-content .category-grid {
+                    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                    gap: calc(22 * var(--u)) !important;
+                }
+                .faq-content .category-card {
+                    height: calc(218 * var(--u)) !important;
+                    min-height: 0 !important;
+                    padding: calc(40 * var(--u)) calc(16 * var(--u)) calc(36 * var(--u)) !important;
+                    justify-content: space-between !important;
+                    gap: 0 !important;
+                    background: #292929 !important;
+                    border: 1px solid #4a4a4a !important;
+                    box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+                    color: #ffffff !important;
+                }
+                .faq-content .category-card:hover { border-color: #8e6c40 !important; }
+                .faq-content .category-card .cat-icon { width: calc(64 * var(--u)) !important; height: calc(64 * var(--u)) !important; }
+                .faq-content .category-card .mini-logo { width: calc(163 * var(--u)) !important; height: calc(163 * var(--u)) !important; max-width: none !important; margin: calc(-50 * var(--u)) 0 calc(-56 * var(--u)) !important; }
+                .faq-content .category-card span {
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(30 * var(--u)) !important;
+                    line-height: 1.1 !important;
+                    color: #ffffff !important;
+                }
+
+                /* FAQs */
+                .faq-content .faq-section { padding: calc(96 * var(--u)) 0 0 !important; background: transparent !important; }
+                .faq-content .faq-section h2 {
+                    margin: 0 0 calc(54 * var(--u)) !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: calc(54 * var(--u)) !important;
+                    font-weight: 400 !important;
+                    line-height: 1.1 !important;
+                    color: #ffffff !important;
+                }
+                .faq-section .raave-faq-item {
+                    margin-bottom: calc(22 * var(--u)) !important;
+                    background: linear-gradient(90deg, #282828 0%, #282828 75%, #2c2d30 100%) !important;
+                    border: 1px solid #5c5c5c !important;
+                    border-radius: calc(8 * var(--u)) !important;
+                }
+                .faq-section .raave-faq-item:last-child { margin-bottom: 0 !important; }
+                /* shudhu click kora (khola) box er border sonali, baki gulo normal */
+                .faq-section .raave-faq-item:hover { border-color: #5c5c5c !important; }
+                .faq-section .raave-faq-item.active,
+                .faq-section .raave-faq-item.active:hover { border-color: #d4aa6c !important; }
+                .faq-section .raave-faq-question {
+                    min-height: calc(86 * var(--u)) !important;
+                    padding: calc(16 * var(--u)) calc(22 * var(--u)) !important;
+                }
+                .faq-section .raave-faq-question-text { font-size: calc(30 * var(--u)) !important; line-height: 1.15 !important; }
+                .faq-section .raave-faq-arrow {
+                    width: calc(37 * var(--u)) !important;
+                    height: calc(37 * var(--u)) !important;
+                    background: #3f3f3f !important;
+                    border: 1px solid #777777 !important;
+                    color: #ffffff !important;
+                    font-size: calc(17 * var(--u)) !important;
+                }
+                .faq-section .raave-faq-item.active .raave-faq-arrow {
+                    align-self: flex-start !important;
+                    margin-right: calc(18 * var(--u)) !important;
+                    background: #0b0b0b !important;
+                    border-color: #0b0b0b !important;
+                }
+                .faq-section .raave-faq-item.active .raave-faq-question { min-height: 0 !important; padding-bottom: calc(10 * var(--u)) !important; }
+                .faq-section .raave-faq-answer-inner {
+                    padding: 0 calc(220 * var(--u)) calc(22 * var(--u)) calc(22 * var(--u)) !important;
+                    color: #e6e6e6 !important;
+                    font-size: calc(14.5 * var(--u)) !important;
+                    line-height: 1.55 !important;
+                }
+
+                /* panel er niche footer porjonto faka */
+                .site-container .faq-content + * , .page-wrapper { margin-bottom: 0; }
+                .page-wrapper { padding-bottom: calc(60 * var(--u)) !important; }
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+    </head>
+    <body>
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <div class="page-wrapper">
+            <div class="site-container">
+                <!-- =====================================
+             HERO
+        ====================================== -->
+                <section class="hero">
+                    <img alt="RAAVE" src="assets/images/picture_1_36.png" />
+                    <div class="hero-overlay"></div>
+                </section>
+                <!-- =====================================
+             QUESTION PANEL
+        ====================================== -->
+                <main class="faq-content">
+                    <section class="question-panel">
+                        <h1>Have a question?</h1>
+                        <p class="question-description">
+                            Some answers are just a click away.
+                            Explore our services and find what you need.
+                        </p>
+                        <!-- =================================
+                     CATEGORY CARDS
+                ================================== -->
+                        <div class="category-grid">
+                            <a class="category-card" href="#">
+                                <img alt="" class="mini-logo" src="assets/images/logo1.png" />
+                                <span>Corporate Information</span>
+                            </a>
+                            <a class="category-card" href="#">
+                                <svg class="cat-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 18h34v26H5z"/><path d="M39 26h11l9 10v8h-20"/><path d="M43 26v10h16"/><circle cx="14" cy="46" r="5"/><circle cx="49" cy="46" r="5"/></svg>
+                                <span>Delivery</span>
+                            </a>
+                            <a class="category-card" href="#">
+                                <svg class="cat-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14h40v40H12z"/><path d="M12 22h40"/><path d="M26 8h12v10H26z"/><path d="M22 34c2-4 6-5 10-5h8l-3-3M40 29l-3 3"/><path d="M42 40c-2 4-6 5-10 5h-8l3 3M24 45l3-3"/></svg>
+                                <span>Exchange &amp; Returns</span>
+                            </a>
+                            <a class="category-card" href="#">
+                                <svg class="cat-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M38 50H12V12h30v24"/><path d="M20 8h14v8H20z"/><path d="M17 22l2 2 4-4M26 22h11M17 30l2 2 4-4M26 30h11M17 38l2 2 4-4M26 38h7"/><path d="M34 42h4l3 10h13l3-8H40"/><circle cx="43" cy="56" r="2"/><circle cx="52" cy="56" r="2"/></svg>
+                                <span>Order</span>
+                            </a>
+                            <a class="category-card" href="#">
+                                <svg class="cat-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M27 6v8c0 3-2 4-2 7l2 9-9 20c-1 3 1 6 4 6h20c3 0 5-3 4-6l-9-20 2-9c0-3-2-4-2-7V6"/><path d="M27 21c3 1.5 7 1.5 10 0M27 30h10"/><path d="M20 52c2 1 4 1 6 0s4-1 6 0 4 1 6 0 4-1 6 0"/></svg>
+                                <span>Product</span>
+                            </a>
+                            <a class="category-card" href="#">
+                                <svg class="cat-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 18h34v26H5z"/><path d="M39 26h11l9 10v8h-20"/><path d="M43 26v10h16"/><circle cx="14" cy="46" r="5"/><circle cx="49" cy="46" r="5"/></svg>
+                                <span>Service</span>
+                            </a>
+                        </div>
+                    </section>
+                    <!-- =====================================
+                 FAQ
+            ====================================== -->
+                    <section class="faq-section" id="faqs">
+                        <h2>FAQs</h2>
+                        <div class="raave-faq-accordion">
+                            <!-- FAQ 1 -->
+                            <div class="raave-faq-item">
+                                <button class="raave-faq-question" type="button">
+                                    <span class="raave-faq-question-text">Can I Return Or Exchange Products?</span>
+                                    <span class="raave-faq-arrow">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                </button>
+                                <div class="raave-faq-answer">
+                                    <div class="raave-faq-answer-inner">
+                                        Yes, We Accept Returns And Exchanges Within
+                                        A Specific Period If The Product Remains
+                                        Unused And In Original Condition.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- FAQ 2 -->
+                            <div class="raave-faq-item">
+                                <button class="raave-faq-question" type="button">
+                                    <span class="raave-faq-question-text">Do You Offer International Shipping?</span>
+                                    <span class="raave-faq-arrow">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                </button>
+                                <div class="raave-faq-answer">
+                                    <div class="raave-faq-answer-inner">
+                                        International shipping availability depends
+                                        on the destination and selected delivery
+                                        service. Shipping information will be shown
+                                        during checkout.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- FAQ 3 -->
+                            <div class="raave-faq-item">
+                                <button class="raave-faq-question" type="button">
+                                    <span class="raave-faq-question-text">Do You Offer International Shipping?</span>
+                                    <span class="raave-faq-arrow">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                </button>
+                                <div class="raave-faq-answer">
+                                    <div class="raave-faq-answer-inner">
+                                        Available delivery options and estimated
+                                        shipping information are provided according
+                                        to the selected destination.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- FAQ 4 -->
+                            <div class="raave-faq-item">
+                                <button class="raave-faq-question" type="button">
+                                    <span class="raave-faq-question-text">How Can I Contact Raave Support?</span>
+                                    <span class="raave-faq-arrow">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                </button>
+                                <div class="raave-faq-answer">
+                                    <div class="raave-faq-answer-inner">
+                                        You can contact the RAAVE client care team
+                                        through the contact options provided on the
+                                        website.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- FAQ 5 -->
+                            <div class="raave-faq-item">
+                                <button class="raave-faq-question" type="button">
+                                    <span class="raave-faq-question-text">How Do I Track My Order?</span>
+                                    <span class="raave-faq-arrow">
+                                        <i class="fa-solid fa-arrow-up"></i>
+                                    </span>
+                                </button>
+                                <div class="raave-faq-answer">
+                                    <div class="raave-faq-answer-inner">
+                                        Once tracking information is available,
+                                        you can use the provided tracking details
+                                        to follow the delivery status of your order.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+                <!-- =====================================
+             FOOTER
+        ====================================== -->
+            </div>
+        </div>
+        <script src="assets/js/Ravve_website4.js"></script>
+        <script>
+        /* =========================================================
+           FAQ ACCORDION (open one at a time, click again to close)
+        ========================================================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const raaveFaqItems = document.querySelectorAll(".raave-faq-item");
+
+            raaveFaqItems.forEach(function (item) {
+
+                const question = item.querySelector(".raave-faq-question");
+
+                if (!question) {
+                    return;
+                }
+
+                question.addEventListener("click", function () {
+
+                    const isOpen = item.classList.contains("active");
+
+                    /* CLOSE ALL */
+                    raaveFaqItems.forEach(function (otherItem) {
+                        otherItem.classList.remove("active");
+                    });
+
+                    /* OPEN CLICKED */
+                    if (!isOpen) {
+                        item.classList.add("active");
+                    }
+
+                });
+
+            });
+
+        });
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+    </body>
+</html>

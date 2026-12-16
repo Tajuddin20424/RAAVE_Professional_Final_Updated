@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Private Advisor | RAAVE</title>
+    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Browser Tab Logo / Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Browser favicon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --black: #080808;
+            --section: #101010;
+            --gold: #b88a50;
+            --gold-light: #ddb16d;
+            --white: #ffffff;
+            --gray: #aaa;
+            --section-gap: 55px;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button, input, select { font: inherit; }
+
+        .header-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e6e6e6;
+            font-size: 14px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .header-item i { color: #eee; transition: .3s; }
+        .header-item:hover, .header-item:hover i { color: var(--gold-light); }
+
+        .header-logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+        .header-logo img { width: 55px; height: 55px; object-fit: contain; }
+
+        .side-menu {
+            position: fixed;
+            left: -420px;
+            top: 0;
+            width: 380px;
+            max-width: 88%;
+            height: 100vh;
+            background: #050505;
+            border-right: 1px solid rgba(200, 154, 93, .35);
+            padding: 50px 38px;
+            z-index: 1999;
+            transition: left .4s ease;
+        }
+
+        .side-menu.active { left: 0; }
+
+        .side-menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 60px;
+        }
+
+        .side-menu-logo { font-family: "Times New Roman", Tinos, Times, serif; color: var(--gold-light); letter-spacing: 4px; font-size: 22px; }
+        .menu-close { font-size: 24px; cursor: pointer; }
+
+        .side-menu nav { display: flex; flex-direction: column; gap: 28px; }
+        .side-menu nav a { font-family: "Times New Roman", Tinos, Times, serif; font-size: 25px; transition: .3s; }
+        .side-menu nav a:hover, .side-menu nav a.active { color: var(--gold-light); }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+        .private-hero {
+            width: 100%;
+            min-height: 560px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #080808;
+        }
+
+        .hero-picture {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 52%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            background: #080808;
+        }
+
+        .hero-picture img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+        .hero-picture::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                rgba(8, 8, 8, .52) 0%,
+                rgba(8, 8, 8, .20) 22%,
+                rgba(8, 8, 8, 0) 48%);
+            pointer-events: none;
+        }
+
+        .private-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 65%, rgba(0, 0, 0, .20));
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-container { width: 90%; max-width: 1450px; margin: auto; position: relative; z-index: 5; }
+        .hero-content { width: 56%; max-width: 850px; }
+
+        .hero-kicker { color: var(--gold-light); font-family: "Times New Roman", Tinos, Times, serif; font-size: 14px; margin-bottom: 20px; }
+
+        .hero-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-weight: 400;
+            font-size: clamp(44px, 4.6vw, 76px);
+            line-height: 1.3;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero-description { max-width: 650px; color: #eee; font-size: 15px; line-height: 1.65; margin-bottom: 28px; }
+
+        .gold-button {
+            min-width: 185px;
+            padding: 15px 28px;
+            border: 1px solid #d0a267;
+            border-radius: 7px;
+            background: linear-gradient(90deg, #8c6535, #d0a267);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .gold-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 8px 25px rgba(201, 154, 91, .20);
+        }
+
+        /* =========================================================
+           BLACK GAP
+        ========================================================= */
+        .section-gap { width: 100%; height: var(--section-gap); background: #080808; }
+
+        /* =========================================================
+           PHILOSOPHY
+        ========================================================= */
+        .philosophy-section { background: #101010; padding: 0 5% 30px; }
+
+        .philosophy-box {
+            width: 80%;
+            max-width: 1180px;
+            min-height: 210px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: radial-gradient(circle at top, #202020, #101010 65%);
+            border: 1px solid #8b7965;
+            border-radius: 16px;
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, .05), 0 0 14px rgba(221, 177, 109, .2);
+            overflow: hidden;
+        }
+
+        .philosophy-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 45px;
+            position: relative;
+        }
+
+        .philosophy-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 20%;
+            width: 1px;
+            height: 60%;
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .philosophy-item p { font-family: "Times New Roman", Tinos, Times, serif; font-size: 21px; line-height: 1.45; }
+        .philosophy-item span { color: var(--gold-light); }
+
+        /* =========================================================
+           RAAVE METHOD
+        ========================================================= */
+        .method-section { background: #101010; padding: 40px 5% 70px; }
+
+        .section-title {
+            text-align: center;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-weight: 400;
+            font-size: clamp(38px, 4vw, 58px);
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+        }
+
+        .method-grid {
+            width: 100%;
+            max-width: 1450px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .method-card {
+            position: relative;
+            padding: 12px 12px 35px;
+            background: #0c0c0c;
+            border: 2px solid #9d7544;
+            border-radius: 18px 18px 35px 18px;
+            transition: .35s;
+        }
+
+        .method-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold-light);
+            box-shadow: 0 12px 35px rgba(221, 177, 109, .12);
+        }
+
+        .method-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #ddd;
+        }
+
+        .method-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .method-card h3 { font-family: "Times New Roman", Tinos, Times, serif; font-weight: 400; font-size: 22px; margin: 18px 5px 10px; }
+        .method-card p { color: #aaa; font-size: 14px; line-height: 1.6; padding: 0 5px; }
+
+        /* =========================================================
+           MARKED IMAGE 01 - QUOTE / STATEMENT
+        ========================================================= */
+        .quote-section {
+            width: 90%;
+            max-width: 1450px;
+            min-height: 450px;
+            margin: auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* CHANGE picture62.png IF NEEDED */
+            background-image:
+                linear-gradient(rgba(0, 0, 0, .58), rgba(0, 0, 0, .58)),
+                url("assets/images/picture62.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+        }
+
+        .quote-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                rgba(0, 0, 0, .20),
+                rgba(0, 0, 0, .04),
+                rgba(0, 0, 0, .20));
+            pointer-events: none;
+        }
+
+        .quote-content { position: relative; z-index: 2; padding: 40px; }
+
+        .quote-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-weight: 400;
+            font-size: clamp(34px, 4vw, 58px);
+            line-height: 1.55;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, .75);
+        }
+
+        /* =========================================================
+           PRIVATE SESSION
+        ========================================================= */
+        .private-session {
+            width: 90%;
+            max-width: 1450px;
+            min-height: 570px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 42% 58%;
+            background: #111;
+            overflow: hidden;
+        }
+
+        /* MARKED IMAGE 02 - PRIVATE SESSION LEFT IMAGE */
+        .session-image {
+            min-height: 570px;
+            /* CHANGE picture63.png IF NEEDED */
+            background-image:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, .10) 0%,
+                    rgba(0, 0, 0, .12) 55%,
+                    rgba(17, 17, 17, .78) 100%),
+                url("assets/images/picture63.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .session-content {
+            padding: 50px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #111;
+        }
+
+        .session-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-weight: 400;
+            font-size: clamp(36px, 4vw, 56px);
+            margin-bottom: 30px;
+        }
+
+        .private-form { display: flex; flex-direction: column; gap: 20px; }
+
+        .private-form input,
+        .private-form select {
+            width: 100%;
+            height: 58px;
+            padding: 0 20px;
+            background: transparent;
+            color: #ddd;
+            border: 1px solid #666;
+            border-radius: 7px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .private-form input::placeholder { color: #aaa; }
+
+        .private-form input:focus,
+        .private-form select:focus {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 0 2px rgba(221, 177, 109, .05);
+        }
+
+        .private-form select { appearance: auto; }
+        .private-form option { background: #111; color: white; }
+
+        .submit-button {
+            width: 100%;
+            height: 58px;
+            border: 1px solid #d0a267;
+            border-radius: 7px;
+            background: linear-gradient(90deg, #7e5b32, #d0a267);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .submit-button:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+        .footer-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--gold-light);
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .footer-title.underline { text-decoration: underline; }
+
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+        .footer-links a { color: #e3e3e3; font-size: 14px; transition: .3s; }
+        .footer-links a:hover { color: var(--gold-light); padding-left: 4px; }
+        .footer-links i { width: 22px; color: var(--gold-light); }
+
+        .email-text { font-size: 14px; line-height: 1.55; max-width: 290px; margin-bottom: 20px; }
+        .email-text a { text-decoration: underline; }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 320px;
+            height: 48px;
+            border: 1px solid rgba(200, 154, 93, .55);
+            border-radius: 7px;
+            overflow: hidden;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: 0;
+            outline: 0;
+            color: white;
+            padding: 0 15px;
+        }
+
+        .newsletter-form button {
+            width: 55px;
+            border: 0;
+            background: var(--gold-light);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .newsletter-form button:hover { background: #c59454; }
+
+        .footer-copyright { text-align: center; }
+        .footer-legal { display: flex; justify-content: flex-end; gap: 22px; }
+        .footer-legal a { transition: .3s; }
+        .footer-legal a:hover { color: var(--gold-light); }
+
+        /* =========================================================
+           RESPONSIVE - 1100
+        ========================================================= */
+        @media (max-width: 1100px) {
+            .hero-picture { width: 58%; }
+            .hero-content { width: 58%; }
+            .philosophy-box { width: 90%; }
+            .method-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* =========================================================
+           RESPONSIVE - 800
+        ========================================================= */
+        @media (max-width: 800px) {
+            :root { --section-gap: 40px; }
+
+            .header-item span { display: none; }
+            .header-logo img { width: 45px; height: 45px; }
+
+            .private-hero { min-height: 650px; }
+            .hero-picture { width: 65%; opacity: .78; }
+
+            .hero-picture::after {
+                background: linear-gradient(90deg,
+                    rgba(8, 8, 8, .78),
+                    rgba(8, 8, 8, .25),
+                    transparent);
+            }
+
+            .hero-content { width: 75%; }
+            .hero-title { font-size: 46px; }
+
+            .philosophy-box { grid-template-columns: 1fr; }
+            .philosophy-item { padding: 35px 25px; }
+
+            .philosophy-item:not(:last-child)::after {
+                top: auto;
+                right: 10%;
+                bottom: 0;
+                width: 80%;
+                height: 1px;
+            }
+
+            .method-section { padding-left: 7%; padding-right: 7%; }
+            .method-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+            .quote-section { width: 90%; min-height: 360px; }
+
+            .private-session { grid-template-columns: 1fr; }
+            .session-image { min-height: 450px; background-position: center top; }
+
+            .footer-legal { justify-content: center; }
+        }
+
+        /* =========================================================
+           RESPONSIVE - MOBILE
+        ========================================================= */
+        @media (max-width: 520px) {
+            .private-hero { min-height: 620px; }
+            .hero-picture { width: 100%; opacity: .48; }
+            .hero-picture::after { background: rgba(0, 0, 0, .18); }
+            .hero-content { width: 100%; }
+            .hero-title { font-size: 38px; line-height: 1.25; }
+            .hero-description { font-size: 14px; }
+
+            .philosophy-section { padding-left: 20px; padding-right: 20px; }
+            .philosophy-box { width: 100%; }
+
+            .method-grid { grid-template-columns: 1fr; }
+
+            .quote-section { width: 100%; min-height: 330px; }
+            .quote-content { padding: 30px 20px; }
+            .quote-content h2 { font-size: 31px; }
+
+            .private-session { width: 100%; }
+            .session-image { min-height: 390px; background-position: center top; }
+            .session-content { padding: 45px 25px; }
+        }
+    </style>
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+
+    <!-- =========================================================
+         FIXES - 3 parts: Method cards / Quote banner / Private session
+         (this block must stay AFTER the css links above)
+         All 3 parts now have the SAME width and the SAME left/right edge.
+    ========================================================= -->
+    <style>
+        /* SAME WIDTH + SAME EDGES FOR ALL 3 PARTS */
+        .method-grid,
+        .quote-section,
+        .private-session {
+            width: min(92%, 1280px) !important;
+            max-width: none !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+        }
+
+        /* PART 1 - METHOD CARDS: equal size, straight borders, same line */
+        .method-section { padding: 40px 0 70px !important; }
+
+        .method-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 24px !important;
+            align-items: stretch !important;
+        }
+
+        .method-card {
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 12px 12px 30px !important;
+            border: 2px solid #9d7544 !important;
+            border-radius: 18px !important;
+            background: #0c0c0c !important;
+            transform: none;
+        }
+
+        .method-card:hover { transform: translateY(-6px) !important; }
+
+        .method-image {
+            width: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            flex-shrink: 0;
+            border-radius: 8px !important;
+        }
+
+        .method-image img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+        }
+
+        .method-card h3 { margin: 18px 5px 10px !important; }
+        .method-card p { margin: 0 !important; padding: 0 5px !important; }
+
+        /* PART 2 - QUOTE BANNER
+           - picture moved up (2nd value of background-position = picture, 1st = dark overlay)
+           - smaller, cleaner text */
+        .quote-section {
+            min-height: 480px !important;
+            border-radius: 0 !important;
+            background-size: cover, cover !important;
+            background-position: center top, center -70px !important;
+            background-repeat: no-repeat, no-repeat !important;
+        }
+
+        .quote-content { padding: 40px 30px !important; }
+
+        .quote-content h2 {
+            font-size: clamp(24px, 2.7vw, 40px) !important;
+            line-height: 1.5 !important;
+            letter-spacing: 2px !important;
+            font-weight: 400 !important;
+        }
+
+        /* PART 3 - PRIVATE SESSION: same width, image + form */
+        .private-session {
+            min-height: 600px !important;
+            grid-template-columns: 42% 58% !important;
+            border-radius: 0 !important;
+        }
+
+        .session-image {
+            min-height: 600px !important;
+            background-position: center top !important;
+            background-size: cover !important;
+        }
+
+        .private-form { width: 100%; max-width: 520px; }
+
+        @media (max-width: 1100px) {
+            .method-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+
+        @media (max-width: 800px) {
+            .method-grid { gap: 20px !important; }
+            .quote-section { min-height: 360px !important; }
+            .private-session { grid-template-columns: 1fr !important; }
+            .session-image { min-height: 420px !important; }
+        }
+
+        @media (max-width: 520px) {
+            .method-grid { grid-template-columns: 1fr !important; }
+            .quote-section { min-height: 330px !important; }
+            .session-image { min-height: 380px !important; }
+        }
+    </style>
+
+    <!-- FINAL REFERENCE MATCH: HERO TEXT + RAAVE METHOD CARDS -->
+    <style>
+        /* HERO: left-aligned copy, right-side image, compact proportions */
+        .private-hero {
+            min-height: clamp(310px, 40vw, 560px) !important;
+            height: auto !important;
+            align-items: center !important;
+            isolation: isolate;
+        }
+
+        .hero-picture {
+            width: 52% !important;
+            height: 100% !important;
+            right: 0 !important;
+            left: auto !important;
+        }
+
+        .hero-picture img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center center !important;
+        }
+
+        .hero-container {
+            width: 94% !important;
+            max-width: 1450px !important;
+            margin: 0 auto !important;
+            padding: 38px 0 !important;
+            text-align: left !important;
+        }
+
+        .hero-content {
+            width: 58% !important;
+            max-width: 780px !important;
+            margin: 0 !important;
+            text-align: left !important;
+        }
+
+        .hero-kicker {
+            margin: 0 0 12px !important;
+            text-align: left !important;
+            font-size: clamp(11px, 1vw, 15px) !important;
+        }
+
+        .hero-title {
+            width: 100% !important;
+            margin: 0 0 16px !important;
+            text-align: left !important;
+            font-size: clamp(29px, 3.65vw, 64px) !important;
+            line-height: 1.22 !important;
+            letter-spacing: 1.2px !important;
+            font-weight: 400 !important;
+        }
+
+        .hero-description {
+            max-width: 620px !important;
+            margin: 0 0 20px !important;
+            text-align: left !important;
+            font-size: clamp(11px, .92vw, 15px) !important;
+            line-height: 1.55 !important;
+        }
+
+        .gold-button {
+            min-width: 130px !important;
+            padding: 11px 18px !important;
+            font-size: 12px !important;
+        }
+
+        /* THE RAAVE METHOD: four matching image frames in one row */
+        .method-section {
+            padding: 28px 0 58px !important;
+            background: #101010 !important;
+        }
+
+        .method-section .section-title {
+            margin: 0 0 34px !important;
+            text-align: center !important;
+            font-size: clamp(27px, 2.35vw, 42px) !important;
+            line-height: 1.2 !important;
+            letter-spacing: 1.3px !important;
+        }
+
+        .method-grid {
+            width: min(88%, 1280px) !important;
+            max-width: 1280px !important;
+            margin: 0 auto !important;
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: clamp(12px, 1.5vw, 24px) !important;
+            align-items: stretch !important;
+        }
+
+        .method-card {
+            width: 100% !important;
+            min-width: 0 !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            margin: 0 !important;
+            padding: clamp(7px, .85vw, 13px) clamp(7px, .85vw, 13px) 22px !important;
+            background: #0c0c0c !important;
+            border: 2px solid #9d7544 !important;
+            border-radius: 11px 11px 17px 17px !important;
+            box-shadow: 0 2px 5px rgba(184, 138, 80, .18) !important;
+            overflow: hidden !important;
+            transform: none;
+        }
+
+        .method-card:hover { transform: translateY(-5px) !important; }
+
+        .method-image {
+            display: block !important;
+            width: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            height: auto !important;
+            flex: 0 0 auto !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+            border-radius: 6px !important;
+            background: #ddd !important;
+        }
+
+        .method-image img {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+        }
+
+        .method-card h3 {
+            margin: 9px 2px 5px !important;
+            padding: 0 !important;
+            color: #f3eee7 !important;
+            font-family: "Times New Roman", Tinos, Times, serif !important;
+            font-size: clamp(12px, 1.05vw, 18px) !important;
+            line-height: 1.25 !important;
+            font-weight: 400 !important;
+            text-align: left !important;
+        }
+
+        .method-card p {
+            margin: 0 !important;
+            padding: 0 2px !important;
+            color: #aaa !important;
+            font-size: clamp(9px, .72vw, 12px) !important;
+            line-height: 1.45 !important;
+            text-align: left !important;
+        }
+
+        /* Tablet: retain four cards while there is enough room */
+        @media (max-width: 800px) {
+            .private-hero { min-height: 310px !important; }
+            .hero-picture { width: 52% !important; opacity: 1 !important; }
+            .hero-picture::after {
+                background: linear-gradient(90deg, rgba(8,8,8,.48), rgba(8,8,8,.12), transparent) !important;
+            }
+            .hero-content { width: 60% !important; }
+            .hero-title { font-size: clamp(27px, 4.1vw, 34px) !important; line-height: 1.25 !important; }
+            .hero-description { font-size: 10px !important; }
+            .method-grid {
+                width: 88% !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 12px !important;
+            }
+            .method-section .section-title { margin-bottom: 28px !important; }
+            .method-card { padding: 7px 7px 18px !important; }
+            .method-card h3 { font-size: 12px !important; }
+            .method-card p { font-size: 9px !important; }
+        }
+
+        /* Small mobile screens: switch to a readable two-column grid */
+        @media (max-width: 560px) {
+            .private-hero { min-height: 430px !important; }
+            .hero-picture { width: 100% !important; opacity: .42 !important; }
+            .hero-picture::after { background: rgba(0,0,0,.35) !important; }
+            .hero-container { width: 88% !important; padding: 35px 0 !important; }
+            .hero-content { width: 100% !important; }
+            .hero-title { font-size: clamp(30px, 8vw, 40px) !important; }
+            .hero-description { max-width: 100% !important; font-size: 12px !important; }
+            .method-grid {
+                width: 90% !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 15px !important;
+            }
+            .method-section .section-title { font-size: 29px !important; }
+            .method-card h3 { font-size: 14px !important; }
+            .method-card p { font-size: 10px !important; }
+        }
+
+        @media (max-width: 360px) {
+            .method-grid { grid-template-columns: 1fr !important; }
+        }
+    </style>
+
+    <!-- =========================================================
+         METHOD CARDS - FRAME IMAGES (Frame1.png - Frame4.png)
+         Must stay LAST, after all the other style blocks.
+    ========================================================= -->
+    <style>
+        /* 4 columns sized like the 4 frame images (Frame1..Frame4) */
+        .method-grid {
+            width: min(89%, 1280px) !important;
+            max-width: 1280px !important;
+            display: grid !important;
+            grid-template-columns: 603fr 582fr 582fr 625fr !important;
+            gap: clamp(12px, 2.4vw, 32px) !important;
+            align-items: start !important;
+        }
+
+        /* every card = its frame picture as the background */
+        .method-card {
+            container-type: inline-size;
+            position: relative !important;
+            display: block !important;
+            width: 100% !important;
+            height: auto !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+            background-color: transparent !important;
+            background-repeat: no-repeat !important;
+            background-position: center center !important;
+            background-size: 100% 100% !important;
+        }
+
+        /* padding is in % of the card width, so the picture + text stay
+           exactly inside each frame at every screen size */
+        .method-card:nth-child(1) {
+            background-image: url("assets/images/Frame1.png") !important;
+            aspect-ratio: 603 / 908;
+            padding: 5.7% 13% 0 5.7% !important;
+        }
+        .method-card:nth-child(2) {
+            background-image: url("assets/images/Frame2.png") !important;
+            aspect-ratio: 582 / 862;
+            padding: 6.8% 8% 0 7.7% !important;
+        }
+        .method-card:nth-child(3) {
+            background-image: url("assets/images/Frame3.png") !important;
+            aspect-ratio: 582 / 862;
+            padding: 6.8% 7.2% 0 7.4% !important;
+        }
+        .method-card:nth-child(4) {
+            background-image: url("assets/images/Frame4.png") !important;
+            aspect-ratio: 314 / 464;
+            padding: 6.3% 4.6% 0 16.8% !important;
+            top: -1.3vw;
+        }
+
+        .method-card:hover { transform: translateY(-5px) !important; }
+
+        .method-card .method-image {
+            border-radius: 6px !important;
+            background: #e3e3e5 !important;
+        }
+
+        /* text scales with the card width (cqw) */
+        .method-card h3 {
+            margin: 14px 0 8px !important;
+            margin: 7.4cqw 0 4.2cqw !important;
+            padding: 0 !important;
+            color: #f3eee7 !important;
+            font-size: clamp(13px, 1.7vw, 22px) !important;
+            font-size: max(12px, 10.3cqw) !important;
+            line-height: 1.25 !important;
+            text-align: left !important;
+        }
+
+        .method-card p {
+            margin: 0 !important;
+            padding: 0 !important;
+            color: #b5b5b5 !important;
+            font-size: clamp(10px, 1.12vw, 14.5px) !important;
+            font-size: max(10px, 6.7cqw) !important;
+            line-height: 1.5 !important;
+            text-align: left !important;
+        }
+
+        /* tablet / mobile: two columns */
+        @media (max-width: 767px) {
+            .method-grid {
+                width: 86% !important;
+                max-width: 620px !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 22px 16px !important;
+            }
+            .method-card:nth-child(4) { top: 0; }
+        }
+
+        /* very small: one column */
+        @media (max-width: 360px) {
+            .method-grid {
+                width: 82% !important;
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+        }
+    </style>
+
+
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== RESPONSIVE FIX (all devices) ===== -->
+        <style>
+        /* Mobile: "Private Advisor" navbar er niche dhuke jacchilo, ekhon niche namano */
+        @media (max-width: 560px) {
+            body.hero-page .private-hero .hero-container {
+                padding-top: 96px !important;
+                padding-bottom: 40px !important;
+            }
+        }
+        </style>
+            <!-- ===== PHILOSOPHY BOX + "THE RAAVE METHOD" TITLE : Figma er moto =====
+             Box ta hero r niche ardhek dhuke thake, 3 ta column, majhe dag.
+             Shudhu boro screen (801px+) e; mobile / tablet age er motoi. -->
+        <style>
+            @media (min-width: 801px) {
+                /* hero -> box er majher kalo faka nei (Figma) */
+                .private-hero + .section-gap,
+                .philosophy-section + .section-gap {
+                    display: none !important;
+                }
+
+                /* hero er uchcho Figma er moto (1121px e 505px) */
+                body.hero-page .private-hero {
+                    height: clamp(330px, 45vw, 640px) !important;
+                    min-height: clamp(330px, 45vw, 640px) !important;
+                }
+
+                .philosophy-section {
+                    /* flow-root: box er minus margin section ke upore tane na,
+                       tai section er kalo rong hero r chobi dhake na - shudhu box ta
+                       hero r upore uthe (Figma er moto chobi box er pichone thake) */
+                    display: flow-root !important;
+                    position: relative !important;
+                    z-index: 6 !important;
+                    padding: 0 !important;
+                    background: #121212 !important;
+                }
+
+                /* Figma (1121px frame): box 846px chora, 189px uchu, hero te 39px dhuke */
+                .philosophy-box {
+                    width: 75.5% !important;
+                    max-width: 1200px !important;
+                    min-height: clamp(170px, 16.9vw, 250px) !important;
+                    margin: calc(-1 * clamp(30px, 3.5vw, 50px)) auto 0 !important;
+                    display: grid !important;
+                    grid-template-columns: minmax(0, 207fr) minmax(0, 308fr) minmax(0, 331fr) !important;
+                    /* Figma: bhitore ek rong #111, border upore halka sonali-dhushor -> niche gaarho badami */
+                    background:
+                        linear-gradient(#111111, #111111) padding-box,
+                        linear-gradient(180deg, #9a9084 0%, #7a6e61 45%, #4b4033 100%) border-box !important;
+                    border: 1.5px solid transparent !important;
+                    border-radius: 16px !important;
+                    /* Figma er 2 ta Inner shadow hubohu:
+                       1) X 0, Y 10, Blur 24, #FFFFFF 50%
+                       2) X 0, Y -4, Blur 4,  #000000 25% */
+                    box-shadow:
+                        inset 0 10px 24px 0 rgba(255, 255, 255, 0.50),
+                        inset 0 -4px 4px 0 rgba(0, 0, 0, 0.25) !important;
+                    overflow: hidden !important;
+                }
+
+                .philosophy-item {
+                    position: relative !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: flex-start !important;
+                    text-align: left !important;
+                    padding: 20px 12px 20px 4.9vw !important;
+                }
+
+                /* 1st column: lekha column er majhe */
+                .philosophy-item:first-child {
+                    justify-content: center !important;
+                    padding: 20px 12px !important;
+                }
+
+                /* majher dag: upore-niche 32px faka */
+                .philosophy-item:not(:last-child)::after {
+                    content: "" !important;
+                    position: absolute !important;
+                    top: clamp(24px, 2.85vw, 40px) !important;
+                    bottom: clamp(24px, 2.8vw, 40px) !important;
+                    right: 0 !important;
+                    left: auto !important;
+                    width: 1px !important;
+                    height: auto !important;
+                    background: #323232 !important;
+                }
+
+                .philosophy-item p {
+                    margin: 0 !important;
+                    color: #ffffff !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: clamp(15px, 1.6vw, 22px) !important;
+                    font-weight: 400 !important;
+                    line-height: 1.55 !important;
+                    text-align: left !important;
+                    white-space: nowrap !important;
+                }
+
+                .philosophy-item span {
+                    color: #c9a06a !important;
+                }
+
+                /* REQUEST PRIVATE SESSION: uchcho baralo (chobi + form) */
+                .private-session,
+                .session-image {
+                    min-height: clamp(640px, 48vw, 920px) !important;
+                }
+
+                .session-content {
+                    justify-content: center !important;
+                }
+
+                /* "The Raave Method": box theke 90px niche, cards theke 55px upore */
+                .method-section {
+                    padding-top: clamp(56px, 8vw, 115px) !important;
+                    background: #121212 !important;
+                }
+
+                .method-section .section-title {
+                    margin: 0 0 clamp(36px, 4.9vw, 70px) !important;
+                    font-family: "Times New Roman", Tinos, Times, serif !important;
+                    font-size: clamp(30px, 3.9vw, 56px) !important;
+                    font-weight: 400 !important;
+                    line-height: 1.15 !important;
+                    letter-spacing: 1.5px !important;
+                    color: #ffffff !important;
+                }
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+    </head>
+
+<body class="hero-page">
+    <header class="raave-header">
+        <div class="header-inner">
+            <!-- LEFT SIDE -->
+            <div class="header-left">
+                <button class="header-link" id="menuButton" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>Menu</span>
+                </button>
+                <!-- <button class="header-link" id="searchButton" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button> -->
+                <a class="header-link" href="midnight__authoraty.html">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+            </div>
+            <!-- =============================================
+         CENTER LOGO - logo1.png
+    ============================================== -->
+            <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+            </a>
+            <!-- RIGHT SIDE -->
+            <div class="header-right">
+                <button aria-label="Wishlist" class="header-icon" type="button">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button aria-label="Shopping Bag" class="header-icon" type="button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+                <a class="login-link" href="login.html">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Log In</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    <!-- =========================================================
+     SIDE MENU
+========================================================= -->
+
+    <aside class="side-menu" id="sideMenu">
+        <div class="side-menu-top">
+            <div class="side-menu-logo">
+                RAAVE
+            </div>
+            <div class="menu-close" id="menuClose">
+                <i class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+        <nav>
+            <a href="home.html">
+                Home
+            </a>
+            <a href="aboutus.html">
+                About Us
+            </a>
+            <a href="#">
+                Service
+            </a>
+            <a href="#">
+                Collections
+            </a>
+            <a class="active" href="#">
+                Private Advisor
+            </a>
+            <a href="#">
+                Journal
+            </a>
+        </nav>
+    </aside>
+
+    <!-- =========================================================
+     HERO
+========================================================= -->
+    <section class="private-hero">
+        <!-- RIGHT SIDE HERO PICTURE -->
+        <div class="hero-picture">
+            <img alt="RAAVE Private Advisor" src="assets/images/picture59.png" />
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-kicker">
+                    Private Advisor
+                </p>
+                <h1 class="hero-title">
+
+                    Style Is Personal. We<br />
+
+                    Make It Precision
+
+                </h1>
+                <p class="hero-description">
+
+                    RAAVE Private Advisory Is An Exclusive Service
+                    Where Fashion Specialists Craft Your Complete
+                    Presence For Every Part Of Your Life.
+
+                </p>
+                <button class="gold-button" id="requestAccessButton" type="button">
+
+                    Request Access
+
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- BLACK GAP -->
+    <div class="section-gap"></div>
+    <!-- =========================================================
+     PHILOSOPHY
+========================================================= -->
+    <section class="philosophy-section">
+        <div class="philosophy-box">
+            <div class="philosophy-item">
+                <p>
+
+                    This is not styling.<br />
+                    <span>
+                        This is refinement.
+                    </span>
+                </p>
+            </div>
+            <div class="philosophy-item">
+                <p>
+
+                    RAAVE offers a private space.<br />
+
+                    Where presence is not created<br />
+
+                    —   it is revealed.
+
+                </p>
+            </div>
+            <div class="philosophy-item">
+                <p>
+
+                    From corporate rooms   to<br />
+
+                    private evenings, every detail<br />
+
+                    is intentional.
+
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- BLACK GAP -->
+    <div class="section-gap"></div>
+    <!-- =========================================================
+     RAAVE METHOD  (with irregular SVG gold frames)
+========================================================= -->
+    <section class="method-section">
+        <h2 class="section-title">
+            The Raave Method
+        </h2>
+        <div class="method-grid">
+
+            <!-- CARD 01 -->
+            <article class="method-card">
+                <div class="method-image">
+                    <img alt="Private Styling" src="assets/images/picture37.png" />
+                </div>
+                <h3>Private Styling</h3>
+                <p>Personalized Wardrobe Curation That Reflects Your Identity.</p>
+            </article>
+
+            <!-- CARD 02 -->
+            <article class="method-card">
+                <div class="method-image">
+                    <img alt="Presence Alignment" src="assets/images/picture60.png" />
+                </div>
+                <h3>Presence Alignment</h3>
+                <p>Posture, Energy, And Aura That Command Attention Without Nods.</p>
+            </article>
+
+            <!-- CARD 03 -->
+            <article class="method-card">
+                <div class="method-image">
+                    <img alt="Occasion Dressing" src="assets/images/picture61.png" />
+                </div>
+                <h3>Occasion Dressing</h3>
+                <p>The Right Look For The Right Room. Corporate, Social, Or Private.</p>
+            </article>
+
+            <!-- CARD 04 -->
+            <article class="method-card">
+                <div class="method-image">
+                    <img alt="Private Moments" src="assets/images/picture40.png" />
+                </div>
+                <h3>Private Moments</h3>
+                <p>Personalized Wardrobe Curation That Reflects Your Identity.</p>
+            </article>
+
+        </div>
+    </section>
+    <!-- BLACK GAP -->
+    <div class="section-gap"></div>
+    <!-- =========================================================
+     MARKED IMAGE AREA 01
+     picture62.png
+========================================================= -->
+    <section class="quote-section">
+        <div class="quote-content">
+            <h2>
+
+                She Doesn't Ask How To Appear<br />
+
+                She Decides<br />
+
+                Raave Refines That Decision
+
+            </h2>
+        </div>
+    </section>
+    <!-- BLACK GAP (same size as the gap above the banner) -->
+    <div class="section-gap"></div>
+    <!-- =========================================================
+     REQUEST PRIVATE SESSION
+========================================================= -->
+    <section class="private-session" id="privateSession">
+        <!-- MARKED IMAGE AREA 02 - picture63.png -->
+        <div class="session-image"></div>
+        <div class="session-content">
+            <h2>
+                Request Private session
+            </h2>
+            <form class="private-form" id="privateForm">
+                <input id="firstName" placeholder="First Name" required="" type="text" />
+                <input id="email" placeholder="Email" required="" type="email" />
+                <select id="location" required="">
+                    <option value="">
+                        Preferred City / Location
+                    </option>
+                    <option value="Dhaka">
+                        Dhaka
+                    </option>
+                    <option value="Chattogram">
+                        Chattogram
+                    </option>
+                    <option value="Sylhet">
+                        Sylhet
+                    </option>
+                    <option value="Other">
+                        Other
+                    </option>
+                </select>
+                <input id="preferredDate" onblur="if(!this.value)this.type='text'" onfocus="this.type='datetime-local'"
+                    placeholder="Preferred Date / Time" required="" type="text" />
+                <button class="submit-button" type="submit">
+
+                    Request Submit
+
+                </button>
+            </form>
+        </div>
+    </section>
+    <!-- BLACK GAP -->
+    <div class="section-gap"></div>
+    <!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+
+            /* =====================================================
+               SIDE MENU
+            ===================================================== */
+
+            const menuButton = document.getElementById("menuButton");
+            const menuClose = document.getElementById("menuClose");
+            const sideMenu = document.getElementById("sideMenu");
+            const menuOverlay = document.getElementById("menuOverlay");
+
+
+            function openMenu() {
+                sideMenu?.classList.add("active");
+                menuOverlay.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+
+
+            function closeMenu() {
+                sideMenu?.classList.remove("active");
+                menuOverlay.classList.remove("active");
+                document.body.style.overflow = "";
+            }
+
+
+            if (menuButton) {
+                menuButton.addEventListener("click", openMenu);
+            }
+
+            if (menuClose) {
+                menuClose?.addEventListener("click", closeMenu);
+            }
+
+            if (menuOverlay) {
+                menuOverlay?.addEventListener("click", closeMenu);
+            }
+
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeMenu();
+                }
+            });
+
+
+            /* =====================================================
+               REQUEST ACCESS
+            ===================================================== */
+
+            const requestAccessButton = document.getElementById("requestAccessButton");
+            const privateSession = document.getElementById("privateSession");
+
+
+            if (requestAccessButton && privateSession) {
+
+                requestAccessButton.addEventListener("click", function () {
+
+                    privateSession.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                });
+
+            }
+
+
+            /* =====================================================
+               PRIVATE SESSION FORM
+            ===================================================== */
+
+            const privateForm = document.getElementById("privateForm");
+
+
+            if (privateForm) {
+
+                privateForm.addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+
+                    const firstName = document.getElementById("firstName").value.trim();
+                    const email = document.getElementById("email").value.trim();
+                    const location = document.getElementById("location").value;
+                    const preferredDate = document.getElementById("preferredDate").value;
+
+
+                    if (
+                        firstName === "" ||
+                        email === "" ||
+                        location === "" ||
+                        preferredDate === ""
+                    ) {
+
+                        alert("Please complete all fields.");
+
+                        return;
+
+                    }
+
+
+                    alert("Thank you. Your private session request has been submitted.");
+
+                    privateForm.reset();
+
+                    const dateField = document.getElementById("preferredDate");
+
+                    dateField.type = "text";
+
+                });
+
+            }
+
+
+            /* =====================================================
+               NEWSLETTER
+            ===================================================== */
+
+            const newsletterForm = document.getElementById("newsletterForm");
+
+
+            if (newsletterForm) {
+
+                newsletterForm?.addEventListener("submit", function (event) {
+
+                    event.preventDefault();
+
+                    const newsletterEmail = document.getElementById("newsletterEmail").value.trim();
+
+                    if (newsletterEmail === "") {
+
+                        alert("Please enter your email.");
+
+                        return;
+
+                    }
+
+                    alert("Thank you for joining RAAVE.");
+
+                    newsletterForm.reset();
+
+                });
+
+            }
+
+
+            /* =====================================================
+               IMAGE ERROR CHECK
+            ===================================================== */
+
+            const images = document.querySelectorAll("img");
+
+
+            images.forEach(function (image) {
+
+                image.addEventListener("error", function () {
+
+                    console.warn("Image not found:", image.getAttribute("src"));
+
+                });
+
+            });
+
+
+        });
+
+    </script>
+    <footer class="footer" id="footer">
+        <!-- TOP DECORATION -->
+        <div class="footer-top-line">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+        </div>
+        <div class="footer-grid">
+            <!-- =================================================
+         HELP
+    ================================================== -->
+            <div class="footer-column">
+                <h3>HELP</h3>
+                <p class="footer-help-text">
+                    You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                </p>
+                <a href="Ravve_website4.html">
+                    <i class="fa-regular fa-circle-question"></i>
+                    Faq's
+                </a>
+                <a href="raave_website9.html">
+                    <i class="fa-solid fa-cube"></i>
+                    Product care
+                </a>
+                <a href="raave_website10.html">
+                    <i class="fa-solid fa-headphones"></i>
+                    Client Care
+                </a>
+            </div>
+            <!-- =================================================
+         SERVICE
+    ================================================== -->
+            <div class="footer-column">
+                <h3>SERVICE</h3>
+                <a href="raave_website2.html">
+                    <i class="fa-regular fa-user"></i>
+                    Private Consultation
+                </a>
+                <a href="raave_website8.html">
+                    <i class="fa-solid fa-gift"></i>
+                    Art Of Gifting
+                </a>
+                <a href="raave_website3.html">
+                    <i class="fa-solid fa-key"></i>
+                    Private Access
+                </a>
+            </div>
+            <!-- =================================================
+         ABOUT US
+    ================================================== -->
+            <div class="footer-column">
+                <!-- <h3>
+                    <u>
+                        ABOUT US
+                    </u>
+                </h3> -->
+                <h3>
+                    <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                        <u>ABOUT US</u>
+                    </a>
+                </h3>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-map"></i>
+                    Our Story
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-solid fa-lines-leaning"></i>
+                    Behind the Brand
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-newspaper"></i>
+                    Journal
+                </a>
+            </div>
+            <!-- =================================================
+         EMAIL SIGN UP
+    ================================================== -->
+            <div class="footer-column email-column">
+                <h3>EMAIL SIGN UP</h3>
+                <!-- <p>
+                    <u>
+                        Sign up
+                    </u>
+                    for Raave emails and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p> -->
+                <p>
+                    <a href="email1.html" class="footer-hover-link">Sign up</a>
+                    for Raave
+                    <a href="email1.html" class="footer-hover-link">emails</a>
+                    and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p>
+                <button aria-controls="followSocial"
+                        aria-expanded="false"
+                        class="follow-toggle"
+                        id="followToggle"
+                        type="button">Follow Us</button>
+            </div>
+        </div>
+        <div class="footer-social" id="followSocial" hidden>
+            <button aria-label="Close Follow Us" class="follow-close" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a aria-label="Instagram"
+                   href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a aria-label="Facebook"
+                   href="https://www.facebook.com/profile.php?id=61585353377336"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a aria-label="YouTube"
+                   href="https://www.youtube.com/@CustomizeYourLifestyle"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a aria-label="LinkedIn"
+                   href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        <!-- =================================================
+     FOOTER BOTTOM
+    ================================================== -->
+        <div class="footer-bottom">
+            <!-- <p>© International English</p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+            <p>
+                <i class="fa-solid fa-globe"></i>
+                International (English)
+            </p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p>
+            <div>
+                <a href="home.html#footer">Sitemap</a>
+                <a href="home.html#footer">Legal &amp; Privacy</a>
+                <a href="home.html#footer">Cookies</a>
+            </div>
+        </div>
+        <!-- Developer Credit -->
+        <div class="developer-credit">
+            <span>Designed &amp; Developed by</span>
+            <a class="developer-name"
+               href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+               rel="noopener noreferrer"
+               target="_blank">Md. Tajuddin</a>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/raave-final-fixes.js" defer></script>
+        <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+        <script>
+            /* THE RAAVE METHOD: 4 ta card e click korle Ravve_website2.html (Welcome page) e jabe */
+            (function () {
+                document.querySelectorAll(".method-section .method-card").forEach(function (card) {
+                    card.style.cursor = "pointer";
+                    card.setAttribute("role", "link");
+                    card.setAttribute("tabindex", "0");
+                    function go() { window.location.href = "Ravve_website2.html"; }
+                    card.addEventListener("click", go);
+                    card.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+                    });
+                });
+            })();
+        </script>
+    </body>
+
+</html>

@@ -1,0 +1,4665 @@
+/* =========================================================
+   RAAVE WEBSITE
+   Main Stylesheet
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #080808;
+    --black-soft: #0d0c0b;
+    --black-light: #12100e;
+
+    --gold: #c89a5d;
+    --gold-light: #ddb477;
+    --gold-dark: #74532f;
+
+    --white: #f7f4ef;
+    --muted: #bcb5ad;
+
+    --border: #3e2e1d;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: var(--black);
+    color: var(--white);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    overflow-x: hidden;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.raave-header {
+    width: 100%;
+    height: 70px;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    background: #070707;
+}
+
+.header-inner {
+    width: 88%;
+    max-width: 1500px;
+    height: 100%;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+}
+
+.header-right {
+    justify-content: flex-end;
+}
+
+
+/* HEADER LEFT */
+
+.header-link {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 4px 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #d8d8d8;
+
+    font-size: 12px;
+
+    transition: color 0.3s ease;
+}
+
+.header-link:hover {
+    color: var(--gold);
+}
+
+.header-link i {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   NAVBAR CENTER LOGO
+========================================================= */
+
+.main-logo {
+    width: 78px;
+    height: 64px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    text-decoration: none;
+}
+
+
+/*
+   logo1.png যদি transparent logo হয়,
+   এই code সরাসরি perfect কাজ করবে।
+*/
+
+.main-logo-img {
+    width: 68px;
+    max-width: 68px;
+    height: 58px;
+
+    display: block;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    transition: transform 0.3s ease;
+}
+
+.main-logo:hover .main-logo-img {
+    transform: scale(1.05);
+}
+
+
+/* HEADER RIGHT */
+
+.header-icon {
+    padding: 4px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #d8d8d8;
+
+    font-size: 14px;
+
+    transition: color 0.3s ease;
+}
+
+.header-icon:hover {
+    color: var(--gold);
+}
+
+.login-link {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #d8d8d8;
+
+    font-size: 12px;
+
+    transition: color 0.3s ease;
+}
+
+.login-link:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+
+.hero-section {
+    width: 100%;
+
+    min-height: 575px;
+    height: 78vh;
+    /* min-height: 800px;
+    height: 78vh; */
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #080808;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+    inset: 0;
+
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background:
+        linear-gradient(to bottom,
+            rgba(0, 0, 0, 0.05) 0%,
+            rgba(0, 0, 0, 0.10) 40%,
+            rgba(0, 0, 0, 0.22) 65%,
+            rgba(0, 0, 0, 0.70) 100%);
+}
+
+.hero-content {
+    width: 90%;
+
+    position: relative;
+    z-index: 2;
+
+    padding-bottom: 65px;
+
+    text-align: center;
+}
+
+.hero-small {
+    margin-bottom: 7px;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 16px;
+
+    font-weight: 400;
+}
+
+.hero-content h1 {
+    margin: 0 auto 20px;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(34px, 4vw, 55px);
+
+    font-weight: 400;
+
+    line-height: 1.08;
+
+    letter-spacing: 1.5px;
+}
+
+.text-link {
+    position: relative;
+
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+
+    transition: color 0.3s ease;
+}
+
+.text-link:hover {
+    color: var(--gold-light);
+}
+
+
+/* =========================================================
+   OUR STORY
+========================================================= */
+
+.story-section {
+
+    border-top: 55px solid #080808;
+    width: 100%;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 38% 40%,
+            #1d160f 0%,
+            #100d09 30%,
+            #080808 65%);
+}
+
+.story-grid {
+    width: 100%;
+    min-height: 20px;
+
+    display: grid;
+
+    grid-template-columns: 46% 54%;
+}
+
+
+/* STORY IMAGE */
+
+.story-image-wrap {
+    min-height: 620px;
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.story-image {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+
+    position: relative;
+
+    z-index: 2;
+
+    object-fit: contain;
+
+    object-position: bottom center;
+}
+
+
+/* GOLD ARCH */
+
+.story-arch {
+    width: 75%;
+    height: 82%;
+
+    position: absolute;
+
+    left: 7%;
+    bottom: 0;
+
+    z-index: 1;
+
+    border: 1px solid #8b683a;
+
+    border-bottom: 0;
+
+    border-radius: 50% 50% 0 0;
+}
+
+
+/* =========================================================
+   STORY ROUND LOGO - logo2.png
+========================================================= */
+
+.story-badge {
+    width: 100px;
+    height: 100px;
+
+    position: absolute;
+
+    left: 20px;
+    bottom: 25px;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    overflow: visible;
+}
+
+.story-badge-img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    transition: transform 0.4s ease;
+}
+
+.story-badge:hover .story-badge-img {
+    transform: rotate(8deg) scale(1.04);
+}
+
+
+/* STORY CONTENT */
+
+.story-content {
+    padding: 80px 10% 70px 3%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.section-kicker {
+    margin-bottom: 15px;
+
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 16px;
+}
+
+.story-content h2 {
+    margin: 0;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(38px, 5vw, 58px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+}
+
+.story-content h2 span {
+    color: var(--gold);
+}
+
+.gold-divider {
+    width: 240px;
+
+    margin: 25px 0;
+
+    display: flex;
+    align-items: center;
+
+    color: var(--gold);
+}
+
+.gold-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(to right,
+            transparent,
+            #795832);
+}
+
+.gold-divider span:last-child {
+    background:
+        linear-gradient(to left,
+            transparent,
+            #795832);
+}
+
+.gold-divider i {
+    padding: 0 8px;
+
+    font-style: normal;
+}
+
+.story-description {
+    margin-bottom: 20px;
+
+    color: #c4bfba;
+
+    font-size: 17px;
+
+    line-height: 1.25;
+
+    letter-spacing: 0.7px;
+}
+
+
+/* =========================================================
+   ATMOSPHERE
+========================================================= */
+
+/* =========================================================
+   ATMOSPHERE
+========================================================= */
+
+.atmosphere-section {
+    width: 100%;
+
+    padding: 25px 4% 55px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    /*
+        picture10.png = আপনার দেওয়া luxury dark background
+        CSS file যদি assets/css/styles.css হয়,
+        picture10.png থাকবে assets/images/picture10.png
+    */
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.15)
+        ),
+        url("../images/picture10.png");
+
+    background-size: cover;
+
+    background-position: center center;
+
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================================
+   ATMOSPHERE HEADING
+========================================================= */
+
+.section-heading {
+    margin-bottom: 15px;
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+}
+
+
+.section-heading p {
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+}
+
+
+.section-heading h2 {
+    margin-top: 8px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(28px, 4vw, 43px);
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+}
+
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   ATMOSPHERE HEADING DIVIDER
+========================================================= */
+
+.heading-divider {
+    width: 220px;
+
+    margin: 8px auto;
+
+    display: flex;
+
+    align-items: center;
+
+    color: var(--gold);
+}
+
+
+.heading-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background: #4b3622;
+}
+
+
+.heading-divider i {
+    margin: 0 8px;
+
+    font-style: normal;
+}
+
+
+/* =========================================================
+   ATMOSPHERE CARDS
+========================================================= */
+
+/* =========================================================
+   BLACK GAP
+   OUR STORY -> ALTER ATMOSPHERE
+========================================================= */
+
+.atmosphere-section {
+    /* Black gap */
+    border-top: 55px solid #080808;
+
+    /* Existing atmosphere background */
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.05),
+            rgba(0, 0, 0, 0.15)
+        ),
+        url("../images/picture10.png");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px 4% 55px;
+}
+
+
+.atmosphere-grid {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    margin: 0 auto;
+
+    position: relative;
+
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 0;
+}
+
+
+.atmosphere-card {
+    min-width: 0;
+
+    text-align: center;
+}
+
+
+.atmosphere-image {
+    width: 100%;
+
+    height: 420px;
+
+    overflow: hidden;
+
+    background: transparent;
+}
+
+
+.atmosphere-image img {
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    object-position: bottom center;
+
+    transition: transform 0.6s ease;
+}
+
+
+.atmosphere-card:hover .atmosphere-image img {
+    transform: scale(1.025);
+}
+
+
+.atmosphere-card h3 {
+    margin-top: 18px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+
+    font-weight: 400;
+}
+
+
+.atmosphere-card p {
+    margin-top: 8px;
+
+    color: var(--gold);
+
+    font-size: 13px;
+}
+
+.section-heading {
+    margin-bottom: 15px;
+
+    text-align: center;
+}
+
+.section-heading p {
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+}
+
+.section-heading h2 {
+    margin-top: 8px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(28px, 4vw, 43px);
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.heading-divider {
+    width: 220px;
+
+    margin: 8px auto;
+
+    display: flex;
+    align-items: center;
+
+    color: var(--gold);
+}
+
+.heading-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background: #4b3622;
+}
+
+.heading-divider i {
+    margin: 0 8px;
+
+    font-style: normal;
+}
+
+
+/* ATMOSPHERE CARDS */
+/* 
+.atmosphere-grid {
+    width: 100%;
+    max-width: 1180px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 0;
+}
+
+.atmosphere-card {
+    min-width: 0;
+
+    text-align: center;
+}
+
+.atmosphere-image {
+    width: 100%;
+    height: 420px;
+
+    overflow: hidden;
+}
+
+.atmosphere-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: bottom center;
+
+    transition: transform 0.6s ease;
+}
+
+.atmosphere-card:hover .atmosphere-image img {
+    transform: scale(1.025);
+}
+
+.atmosphere-card h3 {
+    margin-top: 18px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+
+    font-weight: 400;
+}
+
+.atmosphere-card p {
+    margin-top: 8px;
+
+    color: var(--gold);
+
+    font-size: 13px;
+} */
+
+
+
+.atmosphere-grid {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: start;
+    justify-content: center;
+
+    gap: 20px;
+}
+
+/* CARD */
+
+.atmosphere-card {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+}
+
+/* IMAGE CONTAINER */
+
+.atmosphere-image {
+    width: 100%;
+    height: 440px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: transparent;
+}
+
+/* IMAGE */
+
+.atmosphere-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+    object-position: center center;
+
+    transition: transform 0.6s ease;
+}
+
+/* IMAGE HOVER */
+
+.atmosphere-card:hover .atmosphere-image img {
+    transform: scale(1.025);
+}
+
+/* CARD TITLE */
+
+.atmosphere-card h3 {
+    width: 100%;
+
+    margin: 18px 0 0;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    text-align: center;
+}
+
+/* CARD DESCRIPTION */
+
+.atmosphere-card p {
+    width: 100%;
+
+    margin: 8px 0 0;
+
+    color: var(--gold);
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .atmosphere-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 20px;
+    }
+
+    .atmosphere-image {
+        height: 380px;
+    }
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .atmosphere-grid {
+        grid-template-columns: 1fr;
+
+        max-width: 480px;
+
+        gap: 40px;
+    }
+
+    .atmosphere-image {
+        height: 480px;
+    }
+
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .atmosphere-grid {
+        gap: 30px;
+    }
+
+    .atmosphere-image {
+        height: 400px;
+    }
+
+}
+
+
+/* =========================================================
+   UNSPOKEN
+========================================================= */
+
+.unspoken-section {
+    width: 100%;
+
+    padding: 35px 4% 28px;
+
+    background: #080808;
+
+    text-align: center;
+}
+
+.unspoken-heading h2 {
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 37px;
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+}
+
+.unspoken-heading p {
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+}
+
+.unspoken-divider {
+    width: 210px;
+
+    margin: 8px auto;
+
+    display: flex;
+    align-items: center;
+
+    color: var(--gold);
+}
+
+.unspoken-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background: #49351f;
+}
+
+.unspoken-divider i {
+    margin: 0 7px;
+
+    font-size: 13px;
+
+    font-style: normal;
+}
+
+
+/* =========================================================
+   VIDEO CONTAINER
+========================================================= */
+
+.video-container {
+    width: 92%;
+    max-width: 1100px;
+
+    margin: 30px auto 15px;
+
+    position: relative;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #000000;
+
+    border: 1px solid #9b703d;
+
+    border-radius: 10px;
+}
+
+
+/* VIDEO COVER */
+
+.video-cover {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center;
+}
+
+
+/* SMALL DARK OVERLAY */
+
+.video-cover-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background: rgba(0, 0, 0, 0.06);
+
+    pointer-events: none;
+
+    transition: background 0.3s ease;
+}
+
+.video-container:hover .video-cover-overlay {
+    background: rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   CENTER PLAY BUTTON
+========================================================= */
+
+.custom-play {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    z-index: 5;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 0;
+
+    border: 0;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    cursor: pointer;
+}
+
+.play-circle {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.95);
+
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.22);
+
+    box-shadow:
+        0 0 0 0 rgba(255, 255, 255, 0);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.play-circle i {
+    margin-left: 4px;
+
+    color: #ffffff;
+
+    font-size: 20px;
+}
+
+.play-text {
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 18px;
+
+    letter-spacing: 0.3px;
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.custom-play:hover .play-circle {
+    transform: scale(1.08);
+
+    border-color: var(--gold-light);
+
+    background: rgba(200, 154, 93, 0.75);
+
+    box-shadow:
+        0 0 25px rgba(200, 154, 93, 0.28);
+}
+
+
+/* =========================================================
+   YOUTUBE PLAYER
+========================================================= */
+
+.youtube-player {
+    width: 100%;
+    height: 100%;
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    background: #000000;
+}
+
+.youtube-player iframe {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    border: 0;
+}
+
+
+/*
+   JS যখন video-playing class add করবে,
+   cover + play button hide হবে।
+*/
+
+.video-container.video-playing .youtube-player {
+    z-index: 20;
+}
+
+.video-container.video-playing .video-cover,
+.video-container.video-playing .video-cover-overlay,
+.video-container.video-playing .custom-play {
+    display: none;
+}
+
+
+/* VIDEO BOTTOM TEXT */
+
+.video-bottom {
+    text-align: center;
+}
+
+.video-bottom h3 {
+    margin-top: 8px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 17px;
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+}
+
+.video-bottom p {
+    margin-top: 5px;
+
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   SERVICES / PRIVATE EXPERIENCES
+========================================================= */
+
+.services-section {
+    width: 100%;
+
+    padding: 25px 5% 45px;
+
+    background: #080808;
+}
+
+.services-heading {
+    margin-bottom: 35px;
+
+    text-align: center;
+}
+
+.services-heading>p {
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+}
+
+.services-heading h2 {
+    margin-top: 12px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(32px, 4vw, 45px);
+
+    font-weight: 400;
+
+    line-height: 1;
+}
+
+.services-heading h2 span {
+    display: block;
+
+    color: var(--gold);
+}
+
+
+/* SERVICES GRID */
+
+.services-grid {
+    width: 100%;
+    max-width: 1150px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.service-card {
+    min-width: 0;
+}
+
+.service-image {
+    width: 100%;
+    height: 320px;
+
+    overflow: hidden;
+
+    background: #111111;
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition: transform 0.6s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.035);
+}
+
+.service-content {
+    padding: 18px 8px;
+}
+
+.service-content h3 {
+    margin-bottom: 10px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 17px;
+
+    font-weight: 400;
+
+    line-height: 1.2;
+}
+
+.service-content h4 {
+    margin-bottom: 10px;
+
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.15;
+}
+
+.service-content p {
+    min-height: 42px;
+
+    margin-bottom: 12px;
+
+    color: #eeeeee;
+
+    font-size: 13px;
+
+    line-height: 1.3;
+}
+
+.service-content a {
+    display: inline-block;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+    transition: color 0.3s ease;
+}
+
+.service-content a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    width: 100%;
+
+    padding: 38px 5% 20px;
+
+    background: #080808;
+
+    border-top: 1px solid #1b160f;
+}
+
+
+/* FOOTER TOP LINE */
+
+.footer-top-line {
+    width: 100%;
+    max-width: 1300px;
+
+    margin: 0 auto 45px;
+
+    display: flex;
+    align-items: center;
+
+    color: var(--gold);
+}
+
+.footer-top-line span {
+    height: 1px;
+
+    flex: 1;
+
+    background: #4c3923;
+}
+
+.footer-top-line i {
+    margin: 0 15px;
+
+    font-style: normal;
+}
+
+
+/* FOOTER GRID */
+
+.footer-grid {
+    width: 100%;
+    max-width: 1300px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr 1fr 1.15fr;
+
+    gap: 65px;
+}
+
+.footer-column h3 {
+    margin-bottom: 20px;
+
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 17px;
+
+    font-weight: 400;
+}
+
+.footer-column>a {
+    margin-bottom: 14px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: #eeeeee;
+
+    font-size: 12px;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.footer-column>a:hover {
+    color: var(--gold);
+
+    transform: translateX(3px);
+}
+
+.footer-column>a i {
+    width: 13px;
+
+    color: var(--gold);
+}
+
+
+/* EMAIL */
+
+.email-column p {
+    margin-bottom: 20px;
+
+    color: #eeeeee;
+
+    font-size: 12px;
+
+    line-height: 1.45;
+}
+
+.email-form {
+    width: 100%;
+    max-width: 290px;
+
+    display: flex;
+}
+
+.email-form input {
+    min-width: 0;
+
+    flex: 1;
+
+    padding: 13px 15px;
+
+    border: 1px solid #74542f;
+
+    border-right: 0;
+
+    border-radius: 7px 0 0 7px;
+
+    outline: 0;
+
+    background: #0a0a0a;
+
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+.email-form input::placeholder {
+    color: #c8c8c8;
+}
+
+.email-form input:focus {
+    border-color: var(--gold);
+}
+
+.email-form button {
+    width: 58px;
+
+    flex-shrink: 0;
+
+    border: 0;
+
+    border-radius: 0 7px 7px 0;
+
+    background: #d7a86c;
+
+    color: #ffffff;
+
+    transition: background 0.3s ease;
+}
+
+.email-form button:hover {
+    background: var(--gold);
+}
+
+
+/* =========================================================
+   FOOTER SOCIAL
+========================================================= */
+
+.footer-social {
+    margin-top: 25px;
+
+    text-align: center;
+}
+
+.footer-social h4 {
+    margin-bottom: 12px;
+
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-weight: 400;
+}
+
+.social-icons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.social-icons a {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #201910;
+
+    color: var(--gold);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.social-icons a:hover {
+    transform: translateY(-3px);
+
+    background: var(--gold);
+
+    color: #080808;
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
+
+.footer-bottom {
+    width: 100%;
+    max-width: 1300px;
+
+    margin: 20px auto 0;
+
+    padding-top: 20px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1fr;
+
+    align-items: center;
+
+    border-top: 1px solid #45331f;
+
+    color: #806344;
+
+    font-size: 13px;
+}
+
+.footer-bottom p:nth-child(2) {
+    text-align: center;
+}
+
+.footer-bottom>div {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 20px;
+}
+
+.footer-bottom a {
+    transition: color 0.3s ease;
+}
+
+.footer-bottom a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   SIDE MENU
+========================================================= */
+
+.menu-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    visibility: hidden;
+
+    background: rgba(0, 0, 0, 0.72);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    visibility: visible;
+
+    opacity: 1;
+}
+
+.menu-panel {
+    width: min(350px, 85%);
+    height: 100%;
+
+    padding: 35px;
+
+    background: #080808;
+
+    border-right: 1px solid #352717;
+
+    transform: translateX(-100%);
+
+    transition: transform 0.35s ease;
+}
+
+.menu-overlay.active .menu-panel {
+    transform: translateX(0);
+}
+
+.menu-top {
+    margin-bottom: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gold-text {
+    color: var(--gold);
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    letter-spacing: 4px;
+}
+
+.menu-top button {
+    padding: 5px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 20px;
+}
+
+.menu-links {
+    display: flex;
+    flex-direction: column;
+
+    gap: 22px;
+}
+
+.menu-links a {
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 20px;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.menu-links a:hover {
+    color: var(--gold);
+
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   SEARCH OVERLAY
+========================================================= */
+
+.search-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 6000;
+
+    visibility: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background:
+        radial-gradient(circle at 70% 40%,
+            #281609,
+            #080808 55%);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.search-overlay.active {
+    visibility: visible;
+
+    opacity: 1;
+}
+
+.search-close {
+    position: absolute;
+
+    top: 30px;
+    right: 40px;
+
+    padding: 5px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 25px;
+}
+
+.search-inner {
+    width: min(700px, 100%);
+}
+
+.search-inner h2 {
+    margin-bottom: 30px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(32px, 5vw, 45px);
+
+    font-weight: 400;
+}
+
+.search-input-wrap {
+    display: flex;
+    align-items: center;
+
+    border-bottom: 1px solid var(--gold);
+}
+
+.search-input-wrap i {
+    color: var(--gold);
+}
+
+.search-input-wrap input {
+    width: 100%;
+
+    padding: 15px;
+
+    border: 0;
+
+    outline: 0;
+
+    background: transparent;
+
+    color: #ffffff;
+
+    font-size: 18px;
+}
+
+.search-input-wrap input::placeholder {
+    color: #888888;
+}
+
+.popular-search {
+    margin-top: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    color: var(--gold);
+
+    font-size: 13px;
+}
+
+.popular-search a {
+    color: #eeeeee;
+
+    transition: color 0.3s ease;
+}
+
+.popular-search a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM + DEVELOPER CREDIT
+   FINAL UPDATED DESIGN
+========================================================= */
+
+/* Copyright / Language / Links Row */
+.footer-bottom {
+    width: 100%;
+    max-width: 1300px;
+
+    /* Center */
+    margin: 20px auto 0;
+
+    /* IMPORTANT:
+       Top & Bottom same spacing
+    */
+    padding: 20px 0 !important;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    align-items: center;
+
+    /* Both lines same thickness & color */
+    border-top: 1px solid #45331f !important;
+    border-bottom: 1px solid #45331f !important;
+
+    color: #806344;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+}
+
+
+/* Center Copyright */
+.footer-bottom p:nth-child(2) {
+    text-align: center;
+}
+
+
+/* Right Side Links */
+.footer-bottom > div {
+    display: flex;
+
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+.footer-bottom a {
+    color: inherit;
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+
+.footer-bottom a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================================
+   DESIGNED & DEVELOPED BY
+========================================================= */
+
+.developer-credit {
+    width: 100%;
+
+    /*
+       Developer text-এর উপরে সুন্দর gap থাকবে।
+       Extra line থাকবে না।
+    */
+    margin: 0 !important;
+
+    padding: 16px 20px 18px !important;
+
+    text-align: center;
+
+    background: #080808;
+
+    /* IMPORTANT:
+       পুরোনো developer border remove
+    */
+    border: 0 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+
+    box-shadow: none !important;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+
+    color: #777;
+
+    box-sizing: border-box;
+}
+
+
+/* কোনো pseudo line থাকলে remove */
+.developer-credit::before,
+.developer-credit::after {
+    content: none !important;
+
+    display: none !important;
+
+    border: 0 !important;
+}
+
+
+/* Designed & Developed by */
+.developer-credit span {
+    color: #777;
+}
+
+
+/* Developer Name */
+.developer-credit .developer-name {
+    margin-left: 5px;
+
+    color: #c89a5d;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.7px;
+
+    text-decoration: none;
+
+    border: 0 !important;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease;
+}
+
+
+.developer-credit .developer-name:hover {
+    color: #e2bb82;
+
+    text-shadow:
+        0 0 10px rgba(200, 154, 93, 0.35);
+}
+
+
+/* =========================================================
+   FOOTER BOTTOM - TABLET / MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .footer-bottom {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        padding: 18px 0 !important;
+
+        text-align: center;
+    }
+
+
+    .footer-bottom p:nth-child(2) {
+        text-align: center;
+    }
+
+
+    .footer-bottom > div {
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+
+    .developer-credit {
+        padding: 15px 10px 18px !important;
+
+        font-size: 13px;
+    }
+
+
+    .developer-credit .developer-name {
+        font-size: 12px;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .developer-credit {
+        padding: 13px 10px 16px;
+
+        font-size: 13px;
+    }
+
+    .developer-credit .developer-name {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - LARGE TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .header-inner {
+        width: 92%;
+    }
+
+    .story-content {
+        padding-right: 6%;
+    }
+
+    .footer-grid {
+        gap: 40px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    /* HEADER */
+
+    .main-logo {
+        width: 68px;
+        height: 58px;
+    }
+
+    .main-logo-img {
+        width: 60px;
+        height: 52px;
+    }
+
+
+    /* STORY */
+
+    .story-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .story-image-wrap {
+        min-height: 550px;
+    }
+
+    .story-image {
+        max-height: 550px;
+    }
+
+    .story-content {
+        padding: 60px 8%;
+    }
+
+    .story-badge {
+        width: 90px;
+        height: 90px;
+
+        left: 20px;
+        bottom: 20px;
+    }
+
+
+    /* ATMOSPHERE */
+
+    .atmosphere-grid {
+        gap: 10px;
+    }
+
+    .atmosphere-image {
+        height: 350px;
+    }
+
+
+    /* VIDEO */
+
+    .video-container {
+        width: 94%;
+    }
+
+
+    /* SERVICES */
+
+    .services-grid {
+        gap: 12px;
+    }
+
+    .service-image {
+        height: 260px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 45px 60px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* HEADER */
+
+    .raave-header {
+        height: 64px;
+    }
+
+    .header-inner {
+        width: 92%;
+    }
+
+    .header-left,
+    .header-right {
+        gap: 15px;
+    }
+
+    .header-link span,
+    .login-link span {
+        display: none;
+    }
+
+    .main-logo {
+        width: 62px;
+        height: 54px;
+    }
+
+    .main-logo-img {
+        width: 54px;
+        height: 48px;
+    }
+
+
+    /* HERO */
+
+/* new add start */
+.hero-section {
+    width: 100%;
+
+    min-height: 575px;
+    height: 78vh;
+
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #080808;
+
+    margin-bottom: 45px;
+}
+/* new add end */
+
+
+    .hero-section {
+        min-height: 640px;
+        height: 100vh;
+    }
+
+    .hero-image {
+        object-position: 58% center;
+    }
+
+    .hero-content {
+        width: 92%;
+
+        padding-bottom: 75px;
+    }
+
+    .hero-content h1 {
+        font-size: 37px;
+
+        line-height: 1.15;
+    }
+
+
+    /* STORY */
+
+    .story-image-wrap {
+        min-height: 470px;
+    }
+
+    .story-image {
+        max-height: 470px;
+    }
+
+    .story-content {
+        padding: 50px 7%;
+    }
+
+    .story-content h2 {
+        font-size: 40px;
+    }
+
+    .story-description br {
+        display: none;
+    }
+
+    .story-description {
+        line-height: 1.45;
+    }
+
+    .story-badge {
+        width: 80px;
+        height: 80px;
+
+        left: 14px;
+        bottom: 16px;
+    }
+
+
+    /* ATMOSPHERE */
+
+    .atmosphere-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .atmosphere-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+    .atmosphere-image {
+        height: 520px;
+    }
+
+
+    /* VIDEO */
+
+    .video-container {
+        width: 100%;
+    }
+
+
+    /* SERVICES */
+
+    .services-grid {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .service-image {
+        height: auto;
+
+        aspect-ratio: 1 / 0.9;
+    }
+
+    .service-content {
+        padding-left: 2px;
+        padding-right: 2px;
+    }
+
+
+    /* FOOTER */
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        text-align: center;
+    }
+
+    .footer-bottom p:nth-child(2) {
+        text-align: center;
+    }
+
+    .footer-bottom>div {
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL MOBILE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    .header-inner {
+        width: 94%;
+    }
+
+    .main-logo {
+        width: 56px;
+        height: 50px;
+    }
+
+    .main-logo-img {
+        width: 50px;
+        height: 44px;
+    }
+
+
+    /* VIDEO */
+
+    .video-container {
+        margin-top: 20px;
+
+        border-radius: 6px;
+    }
+
+    .play-circle {
+        width: 48px;
+        height: 48px;
+    }
+
+    .play-circle i {
+        font-size: 17px;
+    }
+
+    .play-text {
+        font-size: 15px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    /* HEADER */
+
+    .header-left,
+    .header-right {
+        gap: 10px;
+    }
+
+
+    /* HERO */
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .hero-small {
+        font-size: 14px;
+    }
+
+
+    /* STORY */
+
+    .story-image-wrap {
+        min-height: 400px;
+    }
+
+    .story-image {
+        max-height: 400px;
+    }
+
+    .story-content {
+        padding: 45px 6%;
+    }
+
+    .story-content h2 {
+        font-size: 34px;
+    }
+
+    .story-badge {
+        width: 70px;
+        height: 70px;
+
+        left: 10px;
+        bottom: 12px;
+    }
+
+    .gold-divider {
+        width: 190px;
+    }
+
+
+    /* ATMOSPHERE */
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .atmosphere-image {
+        height: 430px;
+    }
+
+
+    /* UNSPOKEN */
+
+    .unspoken-section {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .unspoken-heading h2 {
+        font-size: 30px;
+    }
+
+    .unspoken-divider {
+        width: 180px;
+    }
+
+
+    /* SERVICES */
+
+    .services-heading h2 {
+        font-size: 31px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .footer-top-line {
+        margin-bottom: 35px;
+    }
+
+
+    /* SEARCH */
+
+    .search-overlay {
+        padding: 20px;
+    }
+
+    .search-close {
+        top: 20px;
+        right: 20px;
+    }
+
+    .search-inner h2 {
+        font-size: 32px;
+    }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--gold);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* =========================================================
+   RAAVE ABOUT / COMPANY PAGE(picture_1)
+========================================================= */
+
+
+.about-company-hero {
+    width: 100%;
+    height: 520px;
+    padding-top: 70px;
+
+    background: #080808;
+    overflow: hidden;
+}
+
+.about-company-hero img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center 12%;
+}
+
+/* =========================================================
+   MAIN COMPANY SECTION
+========================================================= */
+
+.about-company-section {
+    width: 100%;
+    background: #080808;
+}
+
+.about-company-content {
+    width: 88%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    padding: 38px 0 55px;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.about-company-intro {
+    margin-bottom: 55px;
+}
+
+.about-company-intro h1 {
+    margin: 0 0 15px;
+
+    color: #ffffff;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 400;
+
+    line-height: 1.1;
+
+    letter-spacing: 0.3px;
+}
+
+.about-company-intro p {
+    max-width: 100%;
+
+    margin: 0 0 10px;
+
+    color: #c1bdb8;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+
+    line-height: 1.55;
+
+    letter-spacing: 0.15px;
+}
+
+
+/* =========================================================
+   TWO IMAGE GRID
+========================================================= */
+
+.about-company-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.about-company-card {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =========================================================
+   IMAGE BOX
+
+   IMPORTANT:
+========================================================= */
+
+.about-company-image {
+    width: 100%;
+
+    height: 430px;
+
+    overflow: hidden;
+
+    background: #111111;
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.about-company-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    
+    object-fit: cover;
+
+    object-position: center center;
+
+    transition:
+        transform 0.6s ease,
+        filter 0.6s ease;
+}
+
+
+/* =========================================================
+   FIRST CARD IMAGE
+   A Mission In Mind
+
+========================================================= */
+
+.about-company-card:nth-child(1)
+.about-company-image img {
+    object-position: center 30%;
+}
+
+
+/* =========================================================
+   SECOND CARD IMAGE
+   A Luxury Lifestyle
+
+========================================================= */
+
+.about-company-card:nth-child(2)
+.about-company-image img {
+    object-position: center 25%;
+}
+
+
+/* =========================================================
+   IMAGE HOVER
+========================================================= */
+
+.about-company-card:hover
+.about-company-image img {
+    transform: scale(1.025);
+}
+
+
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.about-company-card h2 {
+    margin: 18px 0 10px;
+
+    color: #ffffff;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size:
+        clamp(26px, 2.5vw, 37px);
+
+    font-weight: 400;
+
+    line-height: 1.05;
+}
+
+
+/* =========================================================
+   CARD DESCRIPTION
+========================================================= */
+
+.about-company-card p {
+    margin: 0 0 13px;
+
+    color: #c1bdb8;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+
+    font-size: 12px;
+
+    line-height: 1.55;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1400px) {
+
+    .about-company-hero {
+        height: 680px;
+    }
+
+    .about-company-image {
+        height: 440px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .about-company-hero {
+        height: 580px;
+    }
+
+    .about-company-hero img {
+        object-position: center 30%;
+    }
+
+    .about-company-content {
+        width: 92%;
+    }
+
+    .about-company-image {
+        height: 350px;
+    }
+
+    .about-company-card:nth-child(1)
+    .about-company-image img {
+        object-position: center 30%;
+    }
+
+    .about-company-card:nth-child(2)
+    .about-company-image img {
+        object-position: center 25%;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .about-company-hero {
+        height: 520px;
+
+        padding-top: 64px;
+    }
+
+    .about-company-hero img {
+        object-fit: cover;
+
+        /*
+           Mobile-এ model-এর face যেন cut না হয়
+        */
+        object-position: center 25%;
+    }
+
+
+    /* -------------------------
+       CONTENT
+    ------------------------- */
+
+    .about-company-content {
+        width: 90%;
+
+        padding-top: 30px;
+        padding-bottom: 45px;
+    }
+
+
+    /* -------------------------
+       INTRO
+    ------------------------- */
+
+    .about-company-intro {
+        margin-bottom: 40px;
+    }
+
+    .about-company-intro h1 {
+        font-size: 29px;
+    }
+
+
+    /* -------------------------
+       GRID -> ONE COLUMN
+    ------------------------- */
+
+    .about-company-grid {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+
+    /* -------------------------
+       MOBILE IMAGE
+    ------------------------- */
+
+    .about-company-image {
+        width: 100%;
+
+        height: 390px;
+
+        aspect-ratio: auto;
+    }
+
+
+    /* First image */
+
+    .about-company-card:nth-child(1)
+    .about-company-image img {
+
+        object-fit: cover;
+
+        object-position: center 28%;
+    }
+
+
+    /* Second image */
+
+    .about-company-card:nth-child(2)
+    .about-company-image img {
+
+        object-fit: cover;
+
+        object-position: center 22%;
+    }
+
+
+    .about-company-card h2 {
+        font-size: 29px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .about-company-hero {
+        height: 470px;
+    }
+
+    .about-company-hero img {
+        object-position: center 25%;
+    }
+
+
+    /* -------------------------
+       INTRO
+    ------------------------- */
+
+    .about-company-intro h1 {
+        font-size: 26px;
+    }
+
+
+    /* -------------------------
+       CARD IMAGE
+    ------------------------- */
+
+    .about-company-image {
+        height: 330px;
+    }
+
+
+    .about-company-card:nth-child(1)
+    .about-company-image img {
+        object-position: center 28%;
+    }
+
+
+    .about-company-card:nth-child(2)
+    .about-company-image img {
+        object-position: center 23%;
+    }
+
+
+    /* -------------------------
+       TEXT
+    ------------------------- */
+
+    .about-company-intro p,
+    .about-company-card p {
+        font-size: 13px;
+    }
+
+    .about-company-card h2 {
+        font-size: 26px;
+    }
+}
+
+/* =========================================================
+   RAAVE - LIMITED 20 PAGE(picture_1)
+========================================================= */
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.limited-page {
+    background: #070707;
+}
+
+/* HERO */
+.limited-hero {
+    height: 720px;
+    min-height: 720px;
+}
+
+.limited-hero > img {
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.limited-hero-content {
+    bottom: 45px;
+}
+
+.limited-small-title {
+    margin-bottom: 7px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.limited-hero-content h1 {
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: 2px;
+}
+
+.limited-hero-description {
+    max-width: 430px;
+    margin: 15px auto 18px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.limited-discover-btn {
+    padding: 10px 18px;
+    font-size: 12px;
+}
+
+
+/* INTRO */
+.limited-intro {
+    max-width: 900px;
+    padding: 60px 20px 70px;
+}
+
+.limited-eyebrow {
+    margin-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.limited-intro h2 {
+    margin-bottom: 18px;
+
+    font-size: clamp(30px, 4vw, 48px);
+}
+
+.limited-intro > p:last-child {
+    max-width: 480px;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* SECTION HEADING */
+.limited-section-heading {
+    margin-bottom: 25px;
+}
+
+.limited-section-heading > span {
+    margin-bottom: 8px;
+
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.limited-section-heading h2 {
+    margin-bottom: 10px;
+
+    font-size: clamp(28px, 4vw, 44px);
+}
+
+.limited-section-heading p {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* RARE EDIT */
+.rare-edit-section {
+    width: 88%;
+    max-width: 1100px;
+
+    padding-bottom: 70px;
+}
+
+.rare-grid {
+    gap: 8px;
+}
+
+.rare-card-info {
+    padding-top: 9px;
+}
+
+.rare-card-info span {
+    font-size: 12px;
+}
+
+.rare-card-info h3 {
+    margin-top: 4px;
+    font-size: 15px;
+}
+
+
+/* 5 IMAGE COLLECTION */
+.limited-collection-section {
+    padding: 55px 4% 65px;
+}
+
+.limited-look-grid {
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    gap: 5px;
+}
+
+.limited-look-card > span {
+    padding-top: 7px;
+
+    font-size: 12px;
+}
+
+
+/* LARGE MIDDLE IMAGE */
+.limited-editorial-banner {
+    height: 620px;
+}
+
+.limited-editorial-banner > img {
+    object-position: center 35%;
+}
+
+.limited-banner-content {
+    left: 6%;
+}
+
+.limited-banner-content span {
+    font-size: 12px;
+}
+
+.limited-banner-content h2 {
+    margin-top: 10px;
+
+    font-size: clamp(38px, 5vw, 65px);
+}
+
+
+/* FOUR IMAGE COLLECTION */
+.limited-second-collection {
+    width: 90%;
+    max-width: 1200px;
+
+    padding: 70px 0;
+}
+
+.limited-four-grid {
+    gap: 7px;
+}
+
+.limited-card-bottom {
+    padding-top: 8px;
+}
+
+.limited-card-bottom span {
+    font-size: 12px;
+}
+
+.limited-card-bottom h3 {
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+
+/* FINAL SECTION */
+.limited-final-section {
+    padding: 55px 4% 70px;
+}
+
+.limited-final-heading {
+    margin-bottom: 30px;
+}
+
+.limited-final-heading p {
+    font-size: 12px;
+}
+
+.limited-final-heading h2 {
+    font-size: clamp(30px, 4vw, 45px);
+}
+
+.limited-final-grid {
+    max-width: 1000px;
+
+    gap: 7px;
+}
+
+
+/* FINAL MESSAGE */
+.limited-final-message {
+    padding-top: 65px;
+}
+
+.limited-final-message > span {
+    font-size: 12px;
+}
+
+.limited-final-message h2 {
+    margin: 10px 0 12px;
+
+    font-size: clamp(38px, 6vw, 70px);
+}
+
+.limited-final-message p {
+    margin-bottom: 20px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.limited-final-message a {
+    padding: 10px 18px;
+    font-size: 12px;
+}
+
+
+.limited-final-message a:hover {
+    background: #e9e2d8;
+
+    color: #080808;
+
+    border-color: #e9e2d8;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.limited-reveal {
+    opacity: 0;
+
+    transform:
+        translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.limited-reveal.show {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .limited-hero {
+        min-height: 600px;
+    }
+
+
+    .rare-grid {
+        gap: 8px;
+    }
+
+
+    .limited-look-grid {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    .limited-four-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap:
+            40px
+            14px;
+    }
+
+
+    .limited-editorial-banner {
+        height: 650px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .limited-hero {
+        height: 620px;
+        min-height: 620px;
+    }
+
+    .limited-hero-content {
+        bottom: 35px;
+    }
+
+    .limited-hero-content h1 {
+        font-size: 40px;
+    }
+
+    .limited-intro {
+        padding: 55px 15px;
+    }
+
+    .rare-edit-section {
+        width: 92%;
+        padding-bottom: 55px;
+    }
+
+    .limited-collection-section {
+        padding: 55px 4%;
+    }
+
+    .limited-editorial-banner {
+        height: 520px;
+    }
+
+    .limited-second-collection {
+        width: 92%;
+        padding: 55px 0;
+    }
+
+    .limited-final-section {
+        padding: 55px 4%;
+    }
+
+    .limited-final-message {
+        padding-top: 55px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .limited-look-grid {
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 7px;
+    }
+
+
+    .limited-four-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .limited-hero-content h1 {
+        font-size: 43px;
+    }
+
+
+    .limited-section-heading h2 {
+        font-size: 36px;
+    }
+
+
+    .limited-banner-content h2 {
+        font-size: 40px;
+    }
+
+}
+
+/* =========================================================
+   RAAVE - DRESS DETAILS PAGE(picture_1)
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.dress-details-page {
+    margin: 0;
+
+    background: #080808;
+    color: #f5f1e9;
+
+    font-family: "Times New Roman", Tinos, Times, serif;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.dress-header {
+    width: 100%;
+    height: 72px;
+
+    padding: 0 4%;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    background: #080808;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dress-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.dress-header-left a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.dress-logo a {
+    font-family: "Times New Roman", Tinos, Times, serif;
+
+    font-size: 25px;
+    letter-spacing: 7px;
+}
+
+.dress-header-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   PRODUCT
+========================================================= */
+
+.product-details-section {
+    width: 100%;
+
+    padding: 55px 4% 70px;
+}
+
+.product-details-container {
+    width: 100%;
+    max-width: 1350px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(330px, 0.85fr);
+
+    gap: 65px;
+}
+
+
+/* =========================================================
+   RAAVE - DRESS DETAILS PAGE
+   PRODUCT GALLERY - FINAL FIX
+========================================================= */
+
+
+/* =========================================================
+   PRODUCT SECTION
+========================================================= */
+
+.product-details-section {
+    width: 100%;
+    padding: 50px 4% 70px;
+
+    background: #080808;
+}
+
+
+/* =========================================================
+   PRODUCT MAIN CONTAINER
+========================================================= */
+
+.product-details-container {
+    width: 100%;
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    /* Left = Gallery | Right = Product Details */
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(340px, 0.95fr);
+
+    gap: 55px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   PRODUCT GALLERY
+========================================================= */
+
+.product-gallery {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+
+    /* Thumbnail | Main Image */
+    grid-template-columns: 78px minmax(0, 1fr);
+
+    gap: 14px;
+
+    align-items: start;
+}
+
+
+/* =========================================================
+   THUMBNAILS
+========================================================= */
+
+.product-thumbnails {
+    width: 78px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+
+/* THUMBNAIL BUTTON */
+
+.thumbnail-item {
+    width: 78px;
+    height: 100px;
+
+    padding: 0;
+
+    display: block;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: #111111;
+
+    opacity: 0.65;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* THUMBNAIL IMAGE */
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center top;
+}
+
+
+/* THUMBNAIL HOVER */
+
+.thumbnail-item:hover {
+    opacity: 1;
+
+    border-color: rgba(200, 155, 88, 0.6);
+}
+
+
+/* ACTIVE THUMBNAIL */
+
+.thumbnail-item.active {
+    opacity: 1;
+
+    border-color: #c89b58;
+}
+
+
+/* =========================================================
+   MAIN PRODUCT IMAGE BOX
+========================================================= */
+
+.product-main-image {
+    width: 100%;
+
+    /*
+       Important:
+       fixed giant 680px box না রেখে
+       responsive height ব্যবহার করছি।
+    */
+    height: clamp(540px, 48vw, 690px);
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #111111;
+}
+
+
+/* =========================================================
+   MAIN PRODUCT IMAGE
+========================================================= */
+
+.product-main-image img {
+    /*
+       Image-এর original ratio ঠিক থাকবে।
+       কোনো অংশ crop হবে না।
+    */
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    object-position: center center;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.4s ease;
+}
+
+
+/* খুব অল্প zoom */
+
+.product-main-image:hover img {
+    transform: scale(1.008);
+}
+
+
+/* =========================================================
+   HEART / WISHLIST BUTTON
+========================================================= */
+
+.product-heart {
+    width: 38px;
+    height: 38px;
+
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    z-index: 10;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    background: rgba(8, 8, 8, 0.65);
+
+    -webkit-backdrop-filter: blur(5px);
+
+    backdrop-filter: blur(5px);
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* HEART HOVER */
+
+.product-heart:hover {
+    color: #c89b58;
+
+    border-color: #c89b58;
+
+    background: rgba(8, 8, 8, 0.9);
+
+    transform: scale(1.05);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .product-details-container {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(320px, 0.85fr);
+
+        gap: 35px;
+    }
+
+
+    .product-gallery {
+        grid-template-columns: 70px minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+
+    .product-thumbnails {
+        width: 70px;
+    }
+
+
+    .thumbnail-item {
+        width: 70px;
+        height: 90px;
+    }
+
+
+    .product-main-image {
+        height: 600px;
+    }
+}
+
+
+/* =========================================================
+   SMALL TABLET
+   Product details নিচে চলে যাবে
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .product-details-section {
+        padding:
+            35px 25px
+            60px;
+    }
+
+
+    .product-details-container {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+
+    .product-gallery {
+        max-width: 680px;
+
+        margin: 0 auto;
+
+        grid-template-columns: 75px minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+
+    .product-thumbnails {
+        width: 75px;
+    }
+
+
+    .thumbnail-item {
+        width: 75px;
+        height: 100px;
+    }
+
+
+    .product-main-image {
+        height: 650px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .product-details-section {
+        padding:
+            25px 15px
+            50px;
+    }
+
+
+    /*
+       Mobile-এ:
+       Main image উপরে
+       thumbnails নিচে
+    */
+
+    .product-gallery {
+        width: 100%;
+        max-width: 100%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+
+    /* MAIN IMAGE FIRST */
+
+    .product-main-image {
+        order: 1;
+
+        width: 100%;
+        height: 540px;
+    }
+
+
+    /* THUMBNAILS BELOW */
+
+    .product-thumbnails {
+        order: 2;
+
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+
+        gap: 8px;
+
+        overflow-x: auto;
+
+        padding-bottom: 5px;
+    }
+
+    .product-thumbnails::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .product-thumbnails::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .product-thumbnails::-webkit-scrollbar-thumb {
+        background: rgba(200, 154, 93, 0.4);
+        border-radius: 3px;
+    }
+
+    .product-thumbnails::-webkit-scrollbar-thumb:hover {
+        background: rgba(200, 154, 93, 0.7);
+    }
+
+
+    .thumbnail-item {
+        width: 72px;
+        height: 92px;
+
+        flex: 0 0 72px;
+    }
+
+
+    .product-main-image img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+        object-position: center center;
+    }
+
+
+    .product-heart {
+        width: 36px;
+        height: 36px;
+
+        top: 12px;
+        right: 12px;
+
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .product-details-section {
+        padding:
+            20px 12px
+            45px;
+    }
+
+
+    .product-details-container {
+        gap: 35px;
+    }
+
+
+    .product-main-image {
+        /*
+           Phone screen অনুযায়ী height
+           adjust হবে
+        */
+
+        height: 500px;
+    }
+
+
+    .thumbnail-item {
+        width: 65px;
+        height: 82px;
+
+        flex-basis: 65px;
+    }
+
+
+    .product-heart {
+        width: 34px;
+        height: 34px;
+
+        top: 10px;
+        right: 10px;
+
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .product-main-image {
+        height: 440px;
+    }
+
+
+    .thumbnail-item {
+        width: 58px;
+        height: 75px;
+
+        flex-basis: 58px;
+    }
+}
+/* ==========================================================
+   RAAVE GLOBAL RESPONSIVE / PROFESSIONAL POLISH
+   Shared across every page. Keep page-specific artwork intact.
+   ========================================================== */
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+img, video, iframe { max-width: 100%; }
+body { overflow-x: hidden; }
+.header { width: 100%; z-index: 1000; }
+.main-logo-img { max-width: 150px; height: auto; }
+.developer-credit { text-align: center; padding: 14px 16px 24px; font-size: 13px; letter-spacing: .04em; }
+.developer-credit .developer-name { margin-left: 6px; text-decoration: none; font-weight: 600; }
+.developer-credit .developer-name:hover { text-decoration: underline; }
+.footer-social a { transition: transform .25s ease, opacity .25s ease; }
+.footer-social a:hover { transform: translateY(-3px); opacity: .78; }
+.menu-links a { transition: opacity .2s ease, transform .2s ease; }
+.menu-links a:hover { transform: translateX(4px); }
+
+@media (max-width: 991px) {
+  .header-inner { padding-left: 24px !important; padding-right: 24px !important; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 34px !important; }
+  .footer-bottom { gap: 14px; flex-wrap: wrap; }
+}
+@media (max-width: 767px) {
+  .header-inner { min-height: 68px; padding-left: 16px !important; padding-right: 16px !important; }
+  .main-logo-img { max-width: 105px; }
+  .header-left span, .login-link span { display: none; }
+  .header-left, .header-right { gap: 10px !important; }
+  .header-icon, .menu-button, .search-button { min-width: 36px; min-height: 36px; }
+  .menu-panel { width: min(88vw, 390px) !important; padding-left: 24px !important; padding-right: 24px !important; }
+  .footer { padding-left: 18px !important; padding-right: 18px !important; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+  .footer-bottom > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+}
+@media (max-width: 420px) {
+  .header-inner { padding-left: 10px !important; padding-right: 10px !important; }
+  .main-logo-img { max-width: 88px; }
+  .header-right { gap: 4px !important; }
+}
+
+
+/* new add */
+
+/* OUR STORY IMAGE FIX */
+#story .story-image-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+#story .story-arch {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 85%;
+    height: 90%;
+    z-index: 0;
+}
+
+#story .story-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+@media (max-width: 767px) {
+    #story .story-image-wrap {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 4 / 5;
+        align-items: flex-end;
+    }
+
+    #story .story-image {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+    #story .story-arch {
+        width: 85%;
+        height: 85%;
+    }
+}
+
+
+
+
+/*  */
+
+
+/* =========================================================
+   CENTER PICTURE 3 (EVENING AUTHORITY) IN ITS FRAME
+   - Only the FIRST atmosphere card (picture3.png) is moved
+   - Change 25px to adjust: bigger = moves more to the right,
+     smaller = moves less
+   - "translate" is separate from "transform", so the hover
+     zoom effect keeps working
+========================================================= */
+
+/* shifting must not be clipped by the image box */
+.atmosphere-image {
+    overflow: visible;
+}
+
+/* card 1 (picture3 - Evening Authority): move LEFT  */
+.atmosphere-card:nth-child(1) .atmosphere-image img {
+    translate: -3.7vw 0;
+}
+
+/* card 2 (picture4 - Private Ritual): tiny move left */
+.atmosphere-card:nth-child(2) .atmosphere-image img {
+    translate: -0.6vw 0;
+}
+
+/* card 3 (picture5 - Rare Edit): move RIGHT */
+.atmosphere-card:nth-child(3) .atmosphere-image img {
+    translate: 4.5vw 0;
+}
+
+/* tablet + mobile: panels are not side by side, so no shift */
+@media (max-width: 992px) {
+    .atmosphere-card:nth-child(1) .atmosphere-image img,
+    .atmosphere-card:nth-child(2) .atmosphere-image img,
+    .atmosphere-card:nth-child(3) .atmosphere-image img {
+        translate: 0 0;
+    }
+}
+
+/* new */
+
+/* RAAVE Footer Sign Up & Emails */
+
+.footer-hover-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+    transition: color 0.3s ease;
+}
+
+.footer-hover-link:hover,
+.footer-hover-link:focus-visible {
+    color: #c89a5d;
+}
+
+
+/* RAAVE Footer Sign Up & Emails Hover */
+
+.footer-hover-link {
+    color: inherit;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.footer-hover-link:hover,
+.footer-hover-link:focus-visible {
+    color: #c89a5d;
+}
+
+
+
+/* new */
+
+/* First Atmosphere Image Clickable */
+.atmosphere-image a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.atmosphere-image a img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==========================================================
+   UNSPOKEN VIDEO - FULL SCREEN (LV STYLE)
+   home.html: #videoContainer
+   JS: assets/js/main.js -> "YOUTUBE VIDEO"
+   ========================================================== */
+
+/* Full width box: screen er ek pash theke onno pash.
+   Height = video er nijer map (16:9), tai video er
+   upor/nich kichui katbe na (matha kata jabe na) */
+.unspoken-section #videoContainer {
+    width: 100vw;
+    max-width: none;
+    height: auto;
+    margin: 30px 0 15px calc(50% - 50vw);
+    aspect-ratio: 16 / 9;
+    scroll-margin-top: 80px; /* link diye ashle header er niche thakbe */
+    position: relative;
+    overflow: hidden;
+    background: #000000;
+    border: 0;
+    border-radius: 0;
+}
+
+/* Cover image (video load howar age) */
+#videoContainer .video-cover {
+    z-index: 1;
+    transition: opacity 0.8s ease;
+}
+
+#videoContainer.video-playing .video-cover {
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* YouTube player box */
+#videoContainer .youtube-player {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #000000;
+    container-type: size;
+}
+
+#videoContainer.video-playing .youtube-player {
+    z-index: 0;
+}
+
+/* iframe ke "cover" er moto pura box bhore dekhano,
+   16:9 video kono kalo bar chara crop hoye boshbe */
+#videoContainer .youtube-player iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    /* 12% boro: YouTube er upor (title) ar nich ("More videos",
+       logo) er patti box er baire chole jay, lukano thake.
+       Video er upor-nich theke matro 6% kore kate. */
+    width: calc(max(100cqw, 177.78cqh) * 1.12);
+    height: calc(max(100cqh, 56.25cqw) * 1.12);
+    max-width: none;
+    border: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* YouTube er nijer menu/link click hobe na */
+}
+
+/* MP4 video (data-video-src dile): pura box bhore */
+#videoContainer .youtube-player video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* KALO PORDA: YouTube shuru te ar pause e title, channel,
+   "More videos", majher button dekhay - ei porda segulo dheke rakhe.
+   JS (main.js) video thikmoto cholle "video-clear" class dey,
+   tokhon porda dhire dhire soray. */
+#videoContainer .video-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: #000000;
+    opacity: 1;
+    pointer-events: none;
+    /* pause e porda sathe sathe ashe (YouTube er button jate na dekha jay) */
+    transition: opacity 0.1s linear;
+}
+
+#videoContainer.video-clear .video-veil {
+    opacity: 0;
+    /* cholte shuru korle dhire dhire soray */
+    transition: opacity 0.8s ease;
+}
+
+/* Nicher halka shade: button gulo sposto dekhabe */
+#videoContainer .video-shade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30%;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+    pointer-events: none;
+}
+
+/* Purono center play button ar dorkar nei */
+#videoContainer .custom-play,
+#videoContainer .video-cover-overlay {
+    display: none;
+}
+
+/* ---------- Pause (BAM-niche) + Sound (DAN-niche) button ----------
+   Button er box ekhon video er bam theke dan porjonto chora,
+   "space-between" diye: 1st button (Pause) bame, 2nd (Sound) dane. */
+#videoContainer .video-controls {
+    position: absolute;
+    left: clamp(18px, 4vw, 60px);
+    right: clamp(18px, 4vw, 60px);
+    bottom: clamp(18px, 6vh, 60px);
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    pointer-events: none; /* faka jaigay click video te jay */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Player ready hole button dekhabe */
+#videoContainer.video-ready .video-controls {
+    opacity: 1;
+    visibility: visible;
+}
+
+#videoContainer .video-control-btn {
+    pointer-events: auto; /* button nije click hobe */
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #ffffff;
+    font-size: 17px;
+    cursor: pointer;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+#videoContainer .video-control-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ddb477;
+}
+
+#videoContainer .video-control-btn:focus-visible {
+    outline: 1px solid #c89a5d;
+    outline-offset: 3px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+
+    .unspoken-section #videoContainer {
+        margin-top: 20px;
+    }
+
+    #videoContainer .video-controls {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        gap: 8px;
+    }
+
+    #videoContainer .video-control-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================================
+   HERO: Figma er moto chobir upor 50% kalo layer
+   Figma: Fill  000000 50%  +  Image 100%
+   ========================================================== */
+#home .hero-shade {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==========================================================
+   OUR STORY: frame5.png background
+   (sonali arch + tara + dan pashe boro "A" logo)
+   Chobi: assets/images/frame5.png (2160 x 1442)
+   Shudhu computer/boro screen e (993px+),
+   mobile e aager design i thakbe.
+   ========================================================== */
+@media (min-width: 993px) {
+
+    /* Section er map = frame5.png er map (2160 x 1442),
+       tai arch, tara ar logo sob screen e thik jaygay boshbe */
+    #story.story-section {
+        border-top: 0;
+        aspect-ratio: 2160 / 1442;
+        background: #080808 url("../images/frame5.png") center / cover no-repeat;
+    }
+
+    #story .story-grid {
+        height: 100%;
+    }
+
+    /* CSS diye aka purono arch ar lagbe na (frame5.png ei arch ache) */
+    #story .story-arch {
+        display: none;
+    }
+
+    /* Meye ke Figma er map e boshano:
+       - frame5.png e arch ache section er 6.5% theke 44.4% porjonto
+       - Figma te chobi section er 87% uchu, niche section er shesh porjonto
+         (Figma er sathe chobi mile dekha: 98% mil)
+       - Dan pashe arch er line (44.4%) e kete jay, Figma er moto */
+    #story .story-image-wrap {
+        min-height: 0;
+        height: 100%;
+        padding-left: 0;
+        overflow: hidden;
+        /* 46% column er 44.4% e kata = column er dan theke 3.5% */
+        clip-path: inset(0 3.5% 0 0);
+    }
+
+    #story .story-image {
+        position: absolute;
+        bottom: 0;
+        /* majh = section er 26.4% = column er 57.4% */
+        left: 57.4%;
+        transform: translateX(-50%);
+        width: auto;
+        height: 87%; /* Figma: section er 87% (niche theke) */
+        max-width: none;
+        max-height: none;
+        object-fit: contain;
+        object-position: bottom center;
+    }
+
+    /* Figma: "It's how you're remembered." notun line e */
+    #story .story-content h2 span {
+        display: block;
+    }
+
+    /* Lekha-o screen er sathe baRe/kome (Figma 1440px er map theke):
+       1440px screen e = kicker 21px, heading 61px,
+       description 23px, link 17px, divider 298px, logo 160px */
+    #story .story-content .section-kicker {
+        font-size: 1.46vw;
+    }
+
+    #story .story-content h2 {
+        font-size: 4.24vw;
+    }
+
+    #story .gold-divider {
+        width: 20.7vw;
+    }
+
+    #story .story-description {
+        font-size: 1.6vw;
+    }
+
+    #story .story-content .text-link {
+        font-size: 1.18vw;
+    }
+
+    /* Round logo arch er bam-niche (Figma: 160px @1440) */
+    #story .story-badge {
+        width: 11.1vw;
+        height: 11.1vw;
+        left: 1.75%;
+        bottom: 3.9%;
+    }
+}
+
+
+
+/* ==========================================================
+   HOME: section gap ekhon <div class="section-gap"> diye
+   (raave-final-fixes.css -> "SECTION GAP"), tai purono
+   border-top gap soriye dewa holo (na hole double faka hoto)
+   ========================================================== */
+#story.story-section,
+#atmosphere.atmosphere-section {
+    border-top: 0;
+}

@@ -1,0 +1,116 @@
+/* =========================================================
+   HOME PAGE FIXES (home.html only)
+   1. Full-screen hero picture (header is transparent over it, see main.js)
+   2. Atmosphere girls: centered + same black bottom on all 3
+   3. Unspoken video: full screen
+========================================================= */
+
+/* 1. HERO: picture fills the full screen */
+@media (min-width: 701px) {
+    #home.hero-section {
+        height: 100vh;
+        height: 100svh;
+        min-height: 560px;
+    }
+
+    #home .hero-image {
+        object-position: center top;
+    }
+}
+
+/* 2. ATMOSPHERE: reference screenshot style
+      - 3 girls same height, heads aligned, centered in their panels
+      - every girl fades into black at the bottom
+      - background fades to flat black at top and bottom */
+#atmosphere .atmosphere-grid {
+    max-width: none;
+    width: 91%;
+}
+
+#atmosphere .atmosphere-image img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+}
+
+/* 3rd girl: photo edge on the right also fades out */
+#atmosphere .atmosphere-card:nth-child(3) .atmosphere-image img {
+    -webkit-mask-image:
+        linear-gradient(to bottom, #000 80%, transparent 100%),
+        linear-gradient(to right, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, #000 80%, transparent 100%),
+        linear-gradient(to right, #000 88%, transparent 100%);
+    mask-composite: intersect;
+}
+
+#atmosphere::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        #080808 0%,
+        rgba(8, 8, 8, 0) 15%,
+        rgba(8, 8, 8, 0) 50%,
+        rgba(8, 8, 8, 0.92) 76%,
+        #080808 88%
+    );
+}
+
+@media (min-width: 701px) {
+    #atmosphere .atmosphere-image {
+        height: 41vw;
+        max-height: 640px;
+        overflow: visible;
+    }
+
+    #atmosphere .atmosphere-image img {
+        width: auto;
+        max-width: none;
+        height: 100%;
+        margin: 0 auto;
+    }
+}
+
+#atmosphere .atmosphere-card h3,
+#atmosphere .atmosphere-card p {
+    width: 100%;
+    text-align: center;
+}
+
+@media (min-width: 993px) {
+    #atmosphere .atmosphere-card:nth-child(1) h3,
+    #atmosphere .atmosphere-card:nth-child(1) p {
+        transform: translateX(-3.7vw);
+    }
+
+    #atmosphere .atmosphere-card:nth-child(2) h3,
+    #atmosphere .atmosphere-card:nth-child(2) p {
+        transform: translateX(-0.6vw);
+    }
+
+    #atmosphere .atmosphere-card:nth-child(3) h3,
+    #atmosphere .atmosphere-card:nth-child(3) p {
+        transform: translateX(4.5vw);
+    }
+}
+
+/* 3. UNSPOKEN VIDEO: full screen (desktop/tablet) */
+@media (min-width: 701px) {
+    #videoContainer {
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        height: 100svh;
+        margin: 30px 0 15px calc(50% - 50vw);
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+    }
+}
+
+
+

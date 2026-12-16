@@ -1,0 +1,190 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    background: #202020;
+
+    color: #ffffff;
+
+    font-family:
+        "Times New Roman", Tinos, Times, serif;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.menu-page {
+    width: 100%;
+    min-height: 100vh;
+
+    background: #202020;
+
+    padding-top: 10px;
+}
+
+
+/* =========================================
+   MENU BAR TITLE
+========================================= */
+
+.menu-page-title {
+    width: 243px;
+
+    margin:
+        0
+        auto
+        10px;
+
+    color: #737373;
+
+    font-size: 14px;
+    line-height: 1.1;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   MAIN BLACK PANEL
+========================================= */
+
+.menu-panel:where(:not(.menu-overlay *)) {
+    width: 243px;
+    height: 393px;
+
+    margin: 0 auto;
+
+    background: #0c0c0c;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   TOP IMAGE
+========================================= */
+
+.menu-image:where(:not(.menu-overlay *)) {
+    width: 100%;
+    height: 153px;
+
+    overflow: hidden;
+
+    background: #111111;
+}
+
+
+.menu-image:where(:not(.menu-overlay *)) img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    object-position: center 18%;
+}
+
+
+/* =========================================
+   MENU LINKS
+========================================= */
+
+.menu-links:where(:not(.menu-overlay *)) {
+    padding:
+        19px
+        38px
+        0;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+}
+
+
+/* =========================================
+   SINGLE LINK
+========================================= */
+
+.menu-link:where(:not(.menu-overlay *)) {
+    position: relative;
+
+    display: inline-block;
+
+    margin-bottom: 17px;
+
+    color: #e0e0e0;
+
+    font-size: 12px;
+    line-height: 1;
+
+    font-weight: 400;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.menu-link:where(:not(.menu-overlay *)):hover {
+    color: #c79a5b;
+
+    transform: translateX(3px);
+}
+
+
+/* =========================================
+   ACTIVE MENU
+========================================= */
+
+.menu-link:where(:not(.menu-overlay *)).active {
+    color: #c79a5b;
+}
+
+
+/* =========================================
+   MOBILE SAFETY
+========================================= */
+
+@media (max-width: 270px) {
+
+    .menu-page-title,
+    .menu-panel:where(:not(.menu-overlay *)) {
+        width: calc(100vw - 20px);
+    }
+
+
+    .menu-links:where(:not(.menu-overlay *)) {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+}

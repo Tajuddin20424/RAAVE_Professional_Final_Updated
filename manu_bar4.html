@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Menu Bar | RAAVE</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+              rel="stylesheet">
+        <!-- FAVICON -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <!-- EXISTING CSS -->
+        <link href="assets/css/manu_bar1.css" rel="stylesheet" />
+        <link href="assets/css/footer-credit.css" rel="stylesheet" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link href="assets/css/raave-final-fixes.css" rel="stylesheet" />
+        <!-- MENU PAGE DESIGN (centered + stylish) -->
+        <style>
+        body.rx-page {
+            background: #080808;
+            color: #ffffff;
+        }
+
+        /* ==========================================
+           MAIN - CENTERED
+        ========================================== */
+        .rx-main {
+            width: 100%;
+            min-height: 100vh;
+
+            padding: 130px 5% 90px;
+
+            position: relative;
+            overflow: hidden;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                radial-gradient(circle at 50% 30%,
+                    #22190f 0%,
+                    #120e0a 38%,
+                    #080808 75%);
+        }
+
+        /* soft gold glow */
+        .rx-main::before {
+            content: "";
+
+            width: 620px;
+            height: 620px;
+
+            position: absolute;
+            top: 50%;
+            left: 50%;
+
+            transform: translate(-50%, -50%);
+
+            border-radius: 50%;
+
+            background: radial-gradient(circle,
+                    rgba(200, 154, 93, 0.14) 0%,
+                    rgba(200, 154, 93, 0) 70%);
+
+            pointer-events: none;
+        }
+
+        /* ==========================================
+           CARD
+        ========================================== */
+        .rx-card {
+            width: 100%;
+            max-width: 1060px;
+
+            position: relative;
+            z-index: 2;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: stretch;
+
+            background: rgba(9, 8, 7, 0.88);
+
+            border: 1px solid rgba(200, 154, 93, 0.38);
+
+            box-shadow:
+                0 35px 90px rgba(0, 0, 0, 0.65),
+                0 0 0 8px rgba(200, 154, 93, 0.04);
+        }
+
+        /* gold corner lines */
+        .rx-card::before,
+        .rx-card::after {
+            content: "";
+
+            width: 46px;
+            height: 46px;
+
+            position: absolute;
+
+            pointer-events: none;
+        }
+
+        .rx-card::before {
+            top: -7px;
+            left: -7px;
+
+            border-top: 2px solid #c89a5d;
+            border-left: 2px solid #c89a5d;
+        }
+
+        .rx-card::after {
+            right: -7px;
+            bottom: -7px;
+
+            border-right: 2px solid #c89a5d;
+            border-bottom: 2px solid #c89a5d;
+        }
+
+        /* ==========================================
+           IMAGE (full image, no crop)
+        ========================================== */
+        .rx-image {
+            padding: 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #0d0b09;
+
+            border-right: 1px solid rgba(200, 154, 93, 0.22);
+        }
+
+        .rx-image-frame {
+            width: 100%;
+
+            position: relative;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(200, 154, 93, 0.45);
+        }
+
+        .rx-image-frame img {
+            display: block;
+
+            width: 100%;
+            height: auto;
+
+            transition: transform 0.7s ease;
+        }
+
+        .rx-card:hover .rx-image-frame img {
+            transform: scale(1.035);
+        }
+
+        /* ==========================================
+           CONTENT
+        ========================================== */
+        .rx-content {
+            padding: 54px 52px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .rx-kicker {
+            margin-bottom: 14px;
+
+            color: #c89a5d;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 13px;
+
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .rx-title {
+            color: #ffffff;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(32px, 3.4vw, 46px);
+            font-weight: 400;
+
+            line-height: 1.08;
+        }
+
+        .rx-title span {
+            display: block;
+
+            color: #c89a5d;
+        }
+
+        .rx-divider {
+            width: 200px;
+
+            margin: 24px 0 30px;
+
+            display: flex;
+            align-items: center;
+
+            color: #c89a5d;
+        }
+
+        .rx-divider span {
+            height: 1px;
+
+            flex: 1;
+
+            background: linear-gradient(to right, transparent, #795832);
+        }
+
+        .rx-divider span:last-child {
+            background: linear-gradient(to left, transparent, #795832);
+        }
+
+        .rx-divider i {
+            padding: 0 9px;
+
+            font-style: normal;
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           LINKS
+        ========================================== */
+        .rx-links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .rx-links .rx-link {
+            position: relative;
+
+            padding: 15px 6px;
+
+            display: flex;
+            align-items: center;
+            gap: 18px;
+
+            color: #f3efe9;
+
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 20px;
+
+            border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+
+            transition:
+                color 0.35s ease,
+                padding-left 0.35s ease;
+        }
+
+        .rx-links .rx-link:first-child {
+            border-top: 1px solid rgba(200, 154, 93, 0.22);
+        }
+
+        /* gold line that grows on hover */
+        .rx-links .rx-link::after {
+            content: "";
+
+            width: 0;
+            height: 1px;
+
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+
+            background: #ddb477;
+
+            transition: width 0.45s ease;
+        }
+
+        .rx-num {
+            min-width: 26px;
+
+            color: #c89a5d;
+
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .rx-name {
+            flex: 1;
+        }
+
+        .rx-arrow {
+            color: #c89a5d;
+
+            font-size: 15px;
+
+            opacity: 0;
+
+            transform: translateX(-10px);
+
+            transition:
+                opacity 0.35s ease,
+                transform 0.35s ease;
+        }
+
+        .rx-links .rx-link:hover {
+            color: #ddb477;
+
+            padding-left: 16px;
+        }
+
+        .rx-links .rx-link:hover::after {
+            width: 100%;
+        }
+
+        .rx-links .rx-link:hover .rx-arrow {
+            opacity: 1;
+
+            transform: translateX(0);
+        }
+
+        /* ==========================================
+           TABLET
+        ========================================== */
+        @media (max-width: 900px) {
+
+            .rx-main {
+                padding: 110px 5% 70px;
+            }
+
+            .rx-card {
+                max-width: 520px;
+
+                grid-template-columns: 1fr;
+            }
+
+            .rx-image {
+                padding: 26px 26px 0;
+
+                background: transparent;
+
+                border-right: 0;
+            }
+
+            .rx-content {
+                padding: 34px 30px 40px;
+
+                text-align: center;
+                align-items: center;
+            }
+
+            .rx-divider {
+                margin: 20px auto 24px;
+            }
+
+            .rx-links {
+                width: 100%;
+            }
+
+            .rx-links .rx-link {
+                text-align: left;
+            }
+        }
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+        @media (max-width: 480px) {
+
+            .rx-main {
+                padding: 95px 16px 55px;
+            }
+
+            .rx-image {
+                padding: 18px 18px 0;
+            }
+
+            .rx-content {
+                padding: 28px 20px 32px;
+            }
+
+            .rx-links .rx-link {
+                padding: 14px 4px;
+
+                font-size: 18px;
+            }
+
+            .rx-arrow {
+                opacity: 1;
+
+                transform: none;
+            }
+        }
+        </style>
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rxo-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rxo-overlay.active { visibility: visible; opacity: 1; }
+
+            .rxo-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rxo-overlay.active .rxo-card { transform: none; }
+
+            .rxo-card::before,
+            .rxo-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rxo-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rxo-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rxo-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rxo-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rxo-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rxo-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rxo-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rxo-card:hover .rxo-image-frame img { transform: scale(1.035); }
+
+            .rxo-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rxo-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rxo-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rxo-title span { display: block; color: #c89a5d; }
+
+            .rxo-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rxo-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rxo-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rxo-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rxo-links { display: flex; flex-direction: column; }
+            .rxo-links .rxo-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rxo-links .rxo-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rxo-links .rxo-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rxo-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rxo-name { flex: 1; }
+            .rxo-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rxo-links .rxo-link:hover { color: #ddb477; padding-left: 16px; }
+            .rxo-links .rxo-link:hover::after { width: 100%; }
+            .rxo-links .rxo-link:hover .rxo-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rxo-overlay { padding: 22px 5%; }
+                .rxo-card { max-width: 520px; }
+                .rxo-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rxo-image-frame img { max-height: 240px; }
+                .rxo-content { padding: 58px 30px 34px; }
+                .rxo-divider { margin: 18px auto 22px; }
+                .rxo-links { width: 100%; }
+                .rxo-links .rxo-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rxo-overlay { padding: 16px 14px; }
+                .rxo-image { padding: 18px 18px 0; }
+                .rxo-image-frame img { max-height: 190px; }
+                .rxo-content { padding: 54px 18px 24px; }
+                .rxo-links .rxo-link { padding: 12px 4px; font-size: 18px; }
+                .rxo-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== MENU LINK THUMBNAIL (01 / 02 / 03 er bame choto chobi) ===== -->
+        <style>
+            .rx-links .rx-link .rx-thumb {
+                width: 52px;
+                height: 66px;
+                flex: 0 0 52px;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #1a130c url("assets/images/picture13.png") center / cover no-repeat;
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+                transition: border-color 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link .rx-thumb img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center top;
+                transition: transform 0.6s ease;
+            }
+            .rx-links .rx-link:hover .rx-thumb {
+                border-color: #ddb477;
+                transform: translateY(-2px);
+            }
+            .rx-links .rx-link:hover .rx-thumb img {
+                transform: scale(1.08);
+            }
+            .rx-links .rx-link {
+                padding-top: 14px;
+                padding-bottom: 14px;
+            }
+            @media (max-width: 480px) {
+                .rx-links .rx-link .rx-thumb {
+                    width: 42px;
+                    height: 54px;
+                    flex-basis: 42px;
+                }
+                .rx-links .rx-link {
+                    gap: 14px;
+                    padding-top: 11px;
+                    padding-bottom: 11px;
+                }
+            }
+        </style>
+        <!-- ===== BORO CHOBIR BACKGROUND + ZOOM, 2 PASHE < > ARROW ===== -->
+        <style>
+            /* boro chobir niche background: picture13.png */
+            .rx-main .rx-image-frame {
+                aspect-ratio: 1065 / 1476;
+                background: #120d08;
+            }
+            .rx-main .rx-image-frame img {
+                width: 100%;
+                height: 100%;
+                box-sizing: border-box;
+                /* matha jate na kate: upore faka rekhe model ke niche boshano */
+                padding: 8% 3% 0;
+                object-fit: contain;
+                object-position: center bottom;
+                /* background ta chobir sathe ek layer e - tai duita ek sathe zoom hoy */
+                background: #120d08 url("assets/images/picture13.png") center / cover no-repeat;
+                background-origin: border-box;
+                transform: scale(1.06);
+                transform-origin: center 70%;
+                transition: transform 0.7s ease, opacity .35s ease;
+            }
+            /* mouse rakhle aro zoom (ager moto) */
+            .rx-main .rx-card:hover .rx-image-frame img { transform: scale(1.1); }
+            .rx-main .rx-image-frame img.is-fading { opacity: 0; }
+
+            /* < > arrow: card er dui pashe, majhkhane */
+            .mb-side-arrow {
+                position: absolute;
+                top: 50%;
+                z-index: 5;
+                width: 48px;
+                height: 48px;
+                margin-top: -24px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid #c89a5d;
+                border-radius: 50%;
+                background: rgba(9, 8, 7, 0.85);
+                color: #c89a5d;
+                cursor: pointer;
+                transition: background .3s ease, color .3s ease, transform .3s ease;
+            }
+            .mb-side-arrow svg {
+                width: 20px;
+                height: 20px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.6;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .mb-side-arrow:hover { background: #c89a5d; color: #080808; }
+            .mb-prev { left: -74px; }
+            .mb-next { right: -74px; }
+            .mb-prev:hover { transform: translateX(-3px); }
+            .mb-next:hover { transform: translateX(3px); }
+
+            /* je dress ta boro chobite, tar row sonali */
+            .rx-links .rx-link.is-active { color: #ddb477; }
+            .rx-links .rx-link.is-active::after { width: 100%; }
+            .rx-links .rx-link.is-active .rx-thumb { border-color: #ddb477; }
+
+            @media (max-width: 1220px) {
+                .mb-prev { left: -24px; }
+                .mb-next { right: -24px; }
+            }
+            @media (max-width: 900px) {
+                .mb-side-arrow { top: 220px; }
+                .mb-prev { left: 10px; }
+                .mb-next { right: 10px; }
+            }
+            @media (max-width: 480px) {
+                .mb-side-arrow { width: 40px; height: 40px; margin-top: -20px; top: 170px; }
+            }
+        </style>
+        <!-- ===== UPORER NAVBAR + FOOTER HIDE (home er menu open holey jemon dekhay) ===== -->
+        <style>
+            body.rx-page .raave-header { display: none !important; }
+            body.rx-page .footer { display: none !important; }
+            body.rx-page .rx-main { padding: 28px 4%; }
+            @media (max-width: 900px) {
+                body.rx-page .rx-main { padding: 22px 5%; }
+            }
+            @media (max-width: 480px) {
+                body.rx-page .rx-main { padding: 16px 14px; }
+            }
+            /* X: home e fire jawar jonno */
+            .rx-main .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 6;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                text-decoration: none;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-main .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+        </style>
+        <!-- ===== BORO CHOBI (gift box) FRAME ER MAJHKHANE ===== -->
+        <style>
+            .rx-main .rx-image-frame img {
+                padding: 6% 5%;
+                object-position: center center;
+                transform-origin: center center;
+            }
+        </style>
+        <!-- ===== PRIVATE ACCESS: chobi gulo pura frame bhore (nijer background ache) ===== -->
+        <style>
+            .rx-main .rx-image-frame img {
+                padding: 0;
+                object-fit: cover;
+                object-position: center top;
+            }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+    </head>
+    <body class="rx-page">
+        <!-- ==========================================
+         HEADER / NAVBAR
+    ========================================== -->
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- ==========================================
+         MENU OVERLAY
+    ========================================== -->
+        <div class="rxo-overlay" id="menuOverlay">
+            <section class="rxo-card">
+                <button aria-label="Close Menu"
+                        class="rxo-close"
+                        id="closeMenu"
+                        type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rxo-content">
+                    <nav class="rxo-links">
+                        <a class="rxo-link" href="raave_website8.html">
+                            <span class="rxo-num">01</span>
+                            <span class="rxo-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rxo-arrow"></i>
+                        </a>
+                        <a class="rxo-link" href="midnight-authority2.html">
+                            <span class="rxo-num">02</span>
+                            <span class="rxo-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rxo-arrow"></i>
+                        </a>
+                        <a class="rxo-link" href="raave_website3.html">
+                            <span class="rxo-num">03</span>
+                            <span class="rxo-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rxo-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- ==========================================
+         MENU PAGE
+    ========================================== -->
+        <main class="rx-main">
+            <section class="rx-card">
+                <!-- < > ARROW: samne / pichone (boro chobi bodlay) -->
+                <button aria-label="Previous"
+                        class="mb-side-arrow mb-prev"
+                        id="mbPrev"
+                        type="button">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M15 5l-7 7 7 7" />
+                    </svg>
+                </button>
+                <!-- FULL IMAGE -->
+                <div class="rx-image">
+                    <div class="rx-image-frame">
+                        <img alt="RAAVE PRIVATE ACCESS"
+                             id="mbBigImg"
+                             src="assets/images/picture67.png" />
+                    </div>
+                </div>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <p class="rx-kicker">RAAVE</p>
+                    <h1 class="rx-title">
+                        Private
+                        <span>Access</span>
+                    </h1>
+                    <div class="rx-divider">
+                        <span></span>
+                        <i>◇</i>
+                        <span></span>
+                    </div>
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-thumb">
+                                <img alt="" src="assets/images/picture68.png" loading="lazy" />
+                            </span>
+                            <span class="rx-num"></span>
+                            <span class="rx-name">Emotionally
+                            Magnetic</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-thumb">
+                                <img alt="" src="assets/images/picture65.png" loading="lazy" />
+                            </span>
+                            <span class="rx-num"></span>
+                            <span class="rx-name">Secret</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-thumb">
+                                <img alt="" src="assets/images/picture67.png" loading="lazy" />
+                            </span>
+                            <span class="rx-num"></span>
+                            <span class="rx-name">Intimate</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <!-- <a class="rx-link" href="home.html#atmosphere">
+                        <span class="rx-num">04</span>
+                        <span class="rx-name">ASTRID BODYSUIT</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a>
+
+                    <a class="rx-link" href="home.html">
+                        <span class="rx-num">05</span>
+                        <span class="rx-name">Beach top</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a>
+
+                    <a class="rx-link" href="home.html#experience">
+                        <span class="rx-num">06</span>
+                        <span class="rx-name">Backless Cami</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a>
+
+                    <a class="rx-link" href="home.html#footer">
+                        <span class="rx-num">07</span>
+                        <span class="rx-name">Bianca Robe</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a>
+
+                    <a class="rx-link" href="home.html#footer">
+                        <span class="rx-num">08</span>
+                        <span class="rx-name">SIMKHAI</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a>
+
+                    <a class="rx-link" href="home.html#footer">
+                        <span class="rx-num">09</span>
+                        <span class="rx-name">Wedding Gowns</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a>
+
+                    <a class="rx-link" href="home.html#footer">
+                        <span class="rx-num">10</span>
+                        <span class="rx-name">Miikka</span>
+                        <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                    </a> -->
+                    </nav>
+                </div>
+            </section>
+        </main>
+        <script>
+        /* < ARROW: Art of Gifting (manu_bar3.html) page e fire jay */
+        (function () {
+            var big = document.getElementById("mbBigImg");
+            var prev = document.getElementById("mbPrev");
+            var next = document.getElementById("mbNext");
+            if (!big || !prev) return;
+            var rows = document.querySelectorAll(".rx-main .rx-links .rx-link");
+            var slides = [{ img: big.getAttribute("src"), alt: big.alt, row: -1 }];
+            rows.forEach(function (row, i) {
+                var t = row.querySelector(".rx-thumb img");
+                var n = row.querySelector(".rx-name");
+                if (t) slides.push({ img: t.getAttribute("src"), alt: n ? n.textContent.trim() : "", row: i });
+            });
+            slides.forEach(function (s) { var p = new Image(); p.src = s.img; });
+            var index = 0;
+            function show(i) {
+                var s = slides[i];
+                big.classList.add("is-fading");
+                setTimeout(function () {
+                    big.src = s.img;
+                    big.alt = s.alt;
+                    rows.forEach(function (r, k) { r.classList.toggle("is-active", k === s.row); });
+                    big.classList.remove("is-fading");
+                }, 220);
+            }
+            /* < arrow: Art of Gifting (manu_bar3.html) page e fire jabe */
+            prev.addEventListener("click", function () { mbxGo("manu_bar3.html", "back", document.querySelector(".rx-main .rx-card")); });
+        })();
+        </script>
+        <!-- EXISTING MENU JAVASCRIPT -->
+        <script src="assets/js/manu_bar1.js"></script>
+        <!-- ==========================================
+         FOOTER
+    ========================================== -->
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <!-- ==========================================
+         EXISTING JAVASCRIPT
+    ========================================== -->
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+        <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rxo-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* MENU GONA: Menu theke koto ta menu page e gelen seta gune rakhe (X chaple thik oto ta pichone fire jabe) */
+            (function () {
+                function mark(v) { try { sessionStorage.setItem("raaveMenuDepth", v); } catch (e) {} }
+                try {
+                    var d = sessionStorage.getItem("raaveMenuDepth");
+                    if (d === null || d === "x") return;
+                    var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+                    var t = nav ? nav.type : "navigate";
+                    if (t === "navigate") mark(String(parseInt(d, 10) + 1));
+                    else if (t !== "reload") mark("x");
+                } catch (e) {}
+                window.addEventListener("pageshow", function (e) { if (e.persisted) mark("x"); });
+            })();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>RAAVE | Thank You</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+             Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <style>
+        /* =========================================================
+           01. RESET
+        ========================================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #070707;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        :root {
+            --black: #070707;
+            --black-2: #0c0c0c;
+            --black-3: #111111;
+            --gold: #c89b57;
+            --gold-light: #dfb16d;
+            --white: #f6f2eb;
+            --muted: #aaa6a0;
+            --line: rgba(200, 155, 87, 0.35);
+        }
+
+
+        /* =========================================================
+           02. NAVBAR
+        ========================================================= */
+        .navbar {
+            width: 100%;
+            height: 82px;
+            background: #090909;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 55px;
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-left,
+        .nav-right {
+            width: 33.333%;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-left {
+            gap: 30px;
+        }
+
+        .nav-right {
+            justify-content: flex-end;
+            gap: 21px;
+        }
+
+        .nav-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ddd;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-item i {
+            font-size: 14px;
+        }
+
+        .nav-logo {
+            width: 33.333%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            width: 58px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .login {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+
+        /* =========================================================
+           03. SIDE MENU
+        ========================================================= */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -340px;
+            width: 320px;
+            height: 100vh;
+            background: #0b0b0b;
+            border-right: 1px solid rgba(200, 155, 87, .25);
+            z-index: 1000;
+            padding: 30px;
+            transition: .35s ease;
+        }
+
+        .side-menu.active {
+            left: 0;
+        }
+
+        .side-menu-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #292929;
+        }
+
+        .side-menu-head span {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        .menu-close {
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .side-links {
+            padding-top: 30px;
+        }
+
+        .side-links a {
+            display: block;
+            padding: 14px 0;
+            color: #ddd;
+            border-bottom: 1px solid #1e1e1e;
+            transition: .25s;
+        }
+
+        .side-links a:hover {
+            padding-left: 8px;
+            color: var(--gold);
+        }
+
+
+        /* =========================================================
+           COMMON
+        ========================================================= */
+        .serif {
+            font-family: "Times New Roman", Tinos, Times, serif;
+        }
+
+        .gold {
+            color: var(--gold);
+        }
+
+        .section-gap {
+            width: 100%;
+            height: 55px;
+            background: #070707;
+        }
+
+        .gold-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 185px;
+            min-height: 46px;
+            padding: 12px 26px;
+            border: 1px solid #d6a85e;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #8e6b39, #dfad62);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .gold-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 240px;
+            margin: 18px auto;
+        }
+
+        .gold-divider::before,
+        .gold-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .gold-divider span {
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg);
+        }
+
+
+        /* =========================================================
+           04. HERO / THANK YOU
+           BACKGROUND 01 + FOREGROUND 01
+        ========================================================= */
+        .thank-section {
+            position: relative;
+            width: 100%;
+            min-height: 600px;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        /* BACKGROUND IMAGE 01 */
+        .thank-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+        }
+
+        .thank-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, .82) 0%,
+                    rgba(0, 0, 0, .58) 35%,
+                    rgba(0, 0, 0, .12) 65%,
+                    rgba(0, 0, 0, .25) 100%);
+        }
+
+        /* FOREGROUND IMAGE 01 */
+        .thank-person {
+            position: absolute;
+            right: 3%;
+            bottom: 0;
+            height: 97%;
+            width: auto;
+            max-width: 56%;
+            object-fit: contain;
+            object-position: bottom right;
+            z-index: 3;
+        }
+
+        .thank-content {
+            position: relative;
+            z-index: 5;
+            width: 48%;
+            min-height: 600px;
+            padding-left: 6%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .thank-small {
+            color: var(--gold);
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .thank-title {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-weight: 400;
+            font-size: clamp(42px, 5vw, 68px);
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .thank-description {
+            color: #e0e0e0;
+            line-height: 1.5;
+            font-size: 14px;
+            margin: 5px 0 26px;
+        }
+
+
+        /* =========================================================
+           05. FEATURE PANEL
+        ========================================================= */
+        .features-wrapper {
+            position: relative;
+            z-index: 10;
+            width: min(90%, 1120px);
+            margin: -80px auto 0;
+        }
+
+        .features-panel {
+            background:
+                linear-gradient(180deg,
+                    rgba(22, 22, 22, .98),
+                    rgba(13, 13, 13, .99));
+            border: 1px solid #6e604c;
+            border-radius: 12px;
+            padding: 55px 30px;
+            box-shadow:
+                0 -6px 18px rgba(255, 255, 255, .14),
+                0 15px 40px rgba(0, 0, 0, .55);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .feature-item {
+            min-height: 145px;
+            padding: 0 30px;
+            border-right: 1px solid #333;
+        }
+
+        .feature-item:last-child {
+            border-right: 0;
+        }
+
+        .feature-icon {
+            color: var(--gold);
+            font-size: 29px;
+            margin-bottom: 20px;
+        }
+
+        /* Custom line-art SVG icons (gold, thin stroke) */
+        .feature-icon svg {
+            display: block;
+            width: 48px;
+            height: 48px;
+            fill: none;
+            stroke: var(--gold);
+            stroke-width: 1.3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .feature-icon svg .dot {
+            fill: var(--gold);
+            stroke: none;
+        }
+
+        .feature-item h3 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .feature-item p {
+            color: #a8a8a8;
+            line-height: 1.55;
+            font-size: 14px;
+        }
+
+
+        /* =========================================================
+           06. SELECTION SECTION
+           BACKGROUND 02 + FOREGROUND 02
+        ========================================================= */
+        .selection-area {
+            background: #0b0b0b;
+            padding: 0 5% 70px;
+        }
+
+        .selection-box {
+            width: min(100%, 1120px);
+            min-height: 395px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(200, 155, 87, .42);
+            display: grid;
+            grid-template-columns: 55% 45%;
+            background: #080808;
+        }
+
+        .selection-visual {
+            position: relative;
+            min-height: 395px;
+            overflow: hidden;
+        }
+
+        /* BACKGROUND IMAGE 02 */
+        .selection-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .selection-dark {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, .12),
+                    rgba(0, 0, 0, .15),
+                    rgba(0, 0, 0, .75));
+            z-index: 2;
+        }
+
+        /* FOREGROUND IMAGE 02 */
+        .selection-product {
+            position: absolute;
+            left: 3%;
+            bottom: 0;
+            height: 94%;
+            max-width: 92%;
+            object-fit: contain;
+            object-position: left bottom;
+            z-index: 3;
+        }
+
+        .selection-content {
+            min-height: 395px;
+            background: #0b0b0b;
+            padding: 60px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .selection-label {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .selection-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(30px, 3.2vw, 45px);
+            font-weight: 400;
+            margin-bottom: 13px;
+        }
+
+        .selection-subtitle {
+            color: #b5b5b5;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .selection-line {
+            width: 210px;
+            height: 1px;
+            background: var(--line);
+            position: relative;
+            margin: 10px 0 20px;
+        }
+
+        .selection-line::after {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border: 1px solid var(--gold);
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: rotate(45deg);
+            background: #0b0b0b;
+        }
+
+        .selection-message {
+            max-width: 410px;
+            color: #9d9d9d;
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+
+        /* =========================================================
+           07. MEANTIME SECTION
+           BACKGROUND 03 + FOREGROUND 03
+        ========================================================= */
+        .meantime-section {
+            position: relative;
+            width: 100%;
+            min-height: 340px;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        /* BACKGROUND IMAGE 03 */
+        .meantime-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            z-index: 1;
+        }
+
+        .meantime-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(90deg,
+                    rgba(0, 0, 0, .7),
+                    rgba(0, 0, 0, .22) 48%,
+                    rgba(0, 0, 0, .72));
+        }
+
+        /* FOREGROUND IMAGE 03 */
+        .meantime-person {
+            position: absolute;
+            z-index: 3;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            height: 95%;
+            max-width: 35%;
+            object-fit: contain;
+            object-position: center bottom;
+        }
+
+        .meantime-content {
+            position: relative;
+            z-index: 5;
+            min-height: 340px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 40px 6%;
+        }
+
+        .meantime-left {
+            max-width: 330px;
+        }
+
+        .meantime-left h3 {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.45;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .meantime-left p {
+            color: #d1d1d1;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        .meantime-right {
+            justify-self: end;
+            max-width: 370px;
+            text-align: center;
+        }
+
+        .meantime-right .small {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 10px;
+            margin-bottom: 13px;
+        }
+
+        .meantime-right p {
+            color: #c7c7c7;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .footer-star {
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .email-text {
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.55;
+            max-width: 230px;
+            margin-bottom: 20px;
+        }
+
+        .email-text u {
+            text-underline-offset: 3px;
+        }
+
+        .newsletter {
+            height: 45px;
+            border: 1px solid rgba(200, 155, 87, .6);
+            border-radius: 5px;
+            display: flex;
+            overflow: hidden;
+            max-width: 250px;
+        }
+
+        .newsletter input {
+            flex: 1;
+            min-width: 0;
+            border: 0;
+            outline: 0;
+            background: #0d0d0d;
+            color: #fff;
+            padding: 0 14px;
+            font-size: 12px;
+        }
+
+        .newsletter button {
+            width: 52px;
+            border: 0;
+            background: #dfa85f;
+            color: #fff;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .follow-area {
+            text-align: center;
+            margin: 45px 0 28px;
+        }
+
+        .follow-area h4 {
+            color: var(--gold);
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 17px;
+            font-weight: 400;
+            margin-bottom: 17px;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .socials a {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a1713;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            transition: .25s;
+        }
+
+        .socials a:hover {
+            transform: translateY(-3px);
+            background: var(--gold);
+            color: #000;
+        }
+
+        .copyright {
+            text-align: center;
+        }
+
+        .legal {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .legal a:hover {
+            color: var(--gold);
+        }
+
+
+        /* =========================================================
+           09. RESPONSIVE
+        ========================================================= */
+        @media (max-width: 1000px) {
+
+            .navbar {
+                padding: 0 25px;
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-item {
+                border-bottom: 1px solid #333;
+                padding: 25px;
+            }
+
+            .feature-item:nth-child(2) {
+                border-right: 0;
+            }
+
+            .feature-item:nth-child(3),
+            .feature-item:nth-child(4) {
+                border-bottom: 0;
+            }
+
+            .selection-box {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+
+            .navbar {
+                height: 70px;
+                padding: 0 16px;
+            }
+
+            .nav-left,
+            .nav-right {
+                width: auto;
+            }
+
+            .nav-logo {
+                width: auto;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .nav-left .search-text,
+            .login span {
+                display: none;
+            }
+
+            .nav-left {
+                gap: 16px;
+            }
+
+            .nav-right {
+                gap: 14px;
+            }
+
+            .nav-logo img {
+                width: 47px;
+            }
+
+
+            /* HERO */
+            .thank-section {
+                min-height: 680px;
+            }
+
+            .thank-person {
+                right: -15%;
+                height: 65%;
+                max-width: 85%;
+            }
+
+            .thank-content {
+                width: 100%;
+                min-height: 400px;
+                padding: 70px 25px 180px;
+                justify-content: flex-start;
+            }
+
+            .thank-title {
+                font-size: 42px;
+            }
+
+
+            /* FEATURES */
+            .features-wrapper {
+                margin-top: -55px;
+            }
+
+            .features-panel {
+                padding: 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-item,
+            .feature-item:nth-child(2),
+            .feature-item:nth-child(3) {
+                border-right: 0;
+                border-bottom: 1px solid #333;
+            }
+
+            .feature-item:last-child {
+                border-bottom: 0;
+            }
+
+
+            /* SELECTION */
+            .selection-area {
+                padding: 0 18px 45px;
+            }
+
+            .selection-box {
+                grid-template-columns: 1fr;
+            }
+
+            .selection-visual {
+                min-height: 350px;
+            }
+
+            .selection-product {
+                left: 50%;
+                transform: translateX(-50%);
+                height: 95%;
+            }
+
+            .selection-content {
+                min-height: auto;
+                padding: 45px 30px;
+            }
+
+
+            /* THIRD */
+            .meantime-section {
+                min-height: 600px;
+            }
+
+            .meantime-person {
+                max-width: 70%;
+                height: 70%;
+            }
+
+            .meantime-content {
+                min-height: 600px;
+                grid-template-columns: 1fr;
+                align-content: space-between;
+                padding: 45px 25px;
+            }
+
+            .meantime-left {
+                max-width: 270px;
+            }
+
+            .meantime-right {
+                justify-self: end;
+                align-self: end;
+                max-width: 280px;
+            }
+
+            .copyright,
+            .legal {
+                text-align: center;
+                justify-content: center;
+            }
+
+            .section-gap {
+                height: 40px;
+            }
+        }
+
+
+        @media (max-width: 480px) {
+
+            .thank-person {
+                right: -30%;
+                max-width: 110%;
+            }
+
+            .thank-content {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .meantime-person {
+                max-width: 95%;
+            }
+
+            .selection-content h2 {
+                font-size: 30px;
+            }
+        }
+        </style>
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+    
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== THANK YOU PAGE: Figma er moto divider, icon, inner shadow, selection box niche ===== -->
+        <style>
+            /* ---- THANK YOU er nicher divider: line + majhe diamond ---- */
+            .thank-content .gold-divider {
+                display: flex !important;
+                align-items: center !important;
+                gap: 0 !important;
+                width: clamp(240px, 21vw, 310px) !important;
+                height: 9px !important;
+                margin: 20px auto 18px !important;
+                color: transparent !important;
+            }
+            .thank-content .gold-divider::before,
+            .thank-content .gold-divider::after {
+                content: "" !important;
+                position: static !important;
+                display: block !important;
+                flex: 1 1 auto !important;
+                width: auto !important;
+                height: 1px !important;
+            }
+            .thank-content .gold-divider::before {
+                background: linear-gradient(90deg, rgba(201,154,83,0) 0%, rgba(201,154,83,.4) 30%, #9b7642 100%) !important;
+            }
+            .thank-content .gold-divider::after {
+                background: linear-gradient(270deg, rgba(201,154,83,0) 0%, rgba(201,154,83,.4) 30%, #9b7642 100%) !important;
+            }
+            .thank-content .gold-divider span,
+            .thank-content .gold-divider span:last-child {
+                position: static !important;
+                flex: 0 0 7px !important;
+                width: 7px !important;
+                height: 7px !important;
+                margin: 0 6px !important;
+                padding: 0 !important;
+                background: transparent !important;
+                border: 1px solid #c99b58 !important;
+                transform: rotate(45deg) !important;
+                box-sizing: border-box !important;
+            }
+
+            /* ---- feature box: Figma er 2 ta inner shadow ---- */
+            .features-panel {
+                box-shadow:
+                    inset 0 10px 24px 0 rgba(255, 255, 255, .50),
+                    inset 0 -4px 4px 0 rgba(0, 0, 0, .25) !important;
+            }
+
+            /* ---- 4 ta icon: Figma er moto patla copper line ---- */
+            .feature-icon svg {
+                width: 44px !important;
+                height: 44px !important;
+                stroke: #c8823f !important;
+                stroke-width: 1.25 !important;
+            }
+            .feature-icon svg .dot {
+                fill: #c8823f !important;
+                stroke: none !important;
+            }
+
+            /* ---- selection box: nicher background er upor theke ektu niche ---- */
+            .selection-area {
+                padding-top: 64px !important;
+            }
+
+            /* ---- MIDNIGHT HOUR er nicher divider: line + majhe diamond ---- */
+            .selection-content .selection-line {
+                width: clamp(220px, 18vw, 262px) !important;
+                height: 9px !important;
+                margin: 12px 0 22px !important;
+                background:
+                    linear-gradient(90deg,
+                        rgba(201,154,83,.55) 0%,
+                        #9b7642 calc(50% - 11px),
+                        transparent calc(50% - 11px),
+                        transparent calc(50% + 11px),
+                        #9b7642 calc(50% + 11px),
+                        rgba(201,154,83,0) 100%) center / 100% 1px no-repeat !important;
+            }
+            .selection-content .selection-line::after {
+                top: 50% !important;
+                left: 50% !important;
+                width: 7px !important;
+                height: 7px !important;
+                box-sizing: border-box !important;
+                background: transparent !important;
+                border: 1px solid #c99b58 !important;
+                transform: translate(-50%, -50%) rotate(45deg) !important;
+            }
+
+            @media (max-width: 768px) {
+                .selection-area { padding-top: 40px !important; }
+            }
+        </style>
+        <!-- ===== 4 TA ICON: Figma er hubohu (size + line) ===== -->
+        <style>
+            .feature-item .feature-icon {
+                height: 46px !important;
+                margin-bottom: 18px !important;
+                display: flex !important;
+                align-items: center !important;
+            }
+            .feature-item .feature-icon svg.fi {
+                width: auto !important;
+                fill: none !important;
+                stroke: #c8823f !important;
+                stroke-width: 1.3 !important;
+                stroke-linecap: round !important;
+                stroke-linejoin: round !important;
+            }
+            .feature-item .feature-icon svg.fi * { vector-effect: non-scaling-stroke; }
+            .feature-item .feature-icon svg.fi .dot { fill: #c8823f !important; stroke: none !important; }
+            .feature-item .feature-icon svg.fi-woman { height: 44px !important; }
+            .feature-item .feature-icon svg.fi-lotus { height: 32px !important; }
+            .feature-item .feature-icon svg.fi-waves { height: 31px !important; }
+            .feature-item .feature-icon svg.fi-moon  { height: 29px !important; }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+        <!-- ===== FEATURE BOX + SELECTION BOX: Figma er moto 2 pashe faka (gap) =====
+             box gulo page er kinara theke 5.5% dure, dui box er bam-dan kinara ek line e -->
+        <style>
+            body .features-wrapper {
+                width: 89% !important;
+                max-width: 1282px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            body .selection-area {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+            body .selection-area .selection-box {
+                width: 89% !important;
+                max-width: 1282px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            @media (max-width: 768px) {
+                body .features-wrapper,
+                body .selection-area .selection-box {
+                    width: calc(100% - 36px) !important;
+                }
+            }
+        </style>
+    </head>
+    <body class="hero-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </button> -->
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
+             CENTER LOGO - logo1.png
+        ============================================== -->
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+         SIDE MENU
+    ========================================================== -->
+        <aside class="side-menu" id="sideMenu">
+            <div class="side-menu-head">
+                <span>RAAVE</span>
+                <button class="menu-close" id="menuClose">×</button>
+            </div>
+            <div class="side-links">
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Collections</a>
+                <a href="#">Private Access</a>
+                <a href="#">Private Advisory</a>
+                <a href="#">Journal</a>
+                <a href="#">Contact</a>
+            </div>
+        </aside>
+        <!-- =========================================================
+         NAVBAR
+    ========================================================== -->
+        <!-- =========================================================
+         SECTION 01
+         BACKGROUND IMAGE 01 + FOREGROUND IMAGE 01
+    ========================================================== -->
+        <section class="thank-section">
+            <!-- ==========================================
+             BACKGROUND IMAGE 01
+             Replace bg-1.jpg with your image
+        =========================================== -->
+            <img alt="" class="thank-bg" src="assets/images/picture92.png" />
+            <div class="thank-overlay"></div>
+            <!-- ==========================================
+             FOREGROUND IMAGE 01
+             Transparent PNG recommended
+             Replace person-1.png
+        =========================================== -->
+            <img alt="RAAVE Woman"
+                 class="thank-person"
+                 src="assets/images/picture93.png" />
+            <div class="thank-content">
+                <div class="thank-small">Request Received</div>
+                <h1 class="thank-title">THANK YOU</h1>
+                <div class="gold-divider">
+                    <span></span>
+                </div>
+                <p class="thank-description">
+                    Some Experiences Begin Before
+                    <br />
+                    They Arrive.
+                </p>
+                <!-- <a class="gold-button" href="#">Discover The Collection</a> -->
+            </div>
+        </section>
+        <!-- =========================================================
+         FEATURE PANEL
+    ========================================================== -->
+        <section class="features-wrapper">
+            <div class="features-panel">
+                <div class="feature-grid">
+                    <!-- FEATURE 01 : woman profile -->
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg class="fi fi-woman" viewBox="0 0 46 56" aria-hidden="true">
+                                <path d="M13.5 21C15 13 21 7.5 29 6.2C35.5 5.3 41 9 42.2 15.5" />
+                                <path d="M15.6 24.5C16 17 21 11.6 28 9.4C33.2 8 38 9.6 40.2 13" />
+                                <path d="M15.2 21.2C11 19.6 8.2 23.4 9.6 27C10.8 29.8 14 30.4 16.6 28.6" />
+                                <path d="M40.4 13.6C41 17.4 40.8 21 42 24.2C42.6 25.6 43.6 26.4 43.2 27.2C42.6 28 40.6 28.4 40.6 29.4C40.6 30.2 41.4 30.6 40.6 31.4C40 32 39.4 32.4 39.8 33.2C39.6 34.6 38 35.6 35.6 35.8C33.6 35.8 31 34.8 28.8 32.8" />
+                                <path d="M35 19.4C36.2 20.2 37.6 20.4 38.8 19.8" />
+                                <path d="M21.6 21.4C19.8 20.8 19 23.2 20 25.4C20.8 27 22 27.4 23 27" />
+                                <path d="M20.4 27.2C21.4 31.4 21.2 36.6 20 40.2C18 44.8 12.6 46.8 7.4 48.4C4.8 49.2 2.6 50.6 1.2 52.4" />
+                                <path d="M32.2 36C30.8 40.2 30.8 45.6 32.8 51.6" />
+                                <path d="M32.8 46.8C36.8 47.8 41 49.4 44.6 51.2" />
+                            </svg>
+                        </div>
+                        <h3>Quiet Confidence</h3>
+                        <p>
+                            You don't need to prove your
+                            presence. It already speaks.
+                        </p>
+                    </div>
+                    <!-- FEATURE 02 : lotus -->
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg class="fi fi-lotus" viewBox="0 0 49 44" aria-hidden="true">
+                                <circle cx="24.5" cy="7.6" r="1.6" />
+                                <path d="M24.5 34C18.3 27.4 18.3 17.6 24.5 11.6C30.7 17.6 30.7 27.4 24.5 34Z" />
+                                <path d="M24.5 34C15.6 31.4 10.6 24.4 11 14.6C18.6 15.6 24 21.6 24.5 29.6" />
+                                <path d="M24.5 34C33.4 31.4 38.4 24.4 38 14.6C30.4 15.6 25 21.6 24.5 29.6" />
+                                <path d="M24.5 34C15 34.6 8.8 29.6 8 22C12.6 21.4 16.6 22.6 19.6 25.2" />
+                                <path d="M24.5 34C34 34.6 40.2 29.6 41 22C36.4 21.4 32.4 22.6 29.4 25.2" />
+                                <path d="M24.5 34C19.4 33 14 35.2 11.4 39.8C16.8 41.4 22.2 39.2 24.5 34Z" />
+                                <path d="M24.5 34C29.6 33 35 35.2 37.6 39.8C32.2 41.4 26.8 39.2 24.5 34Z" />
+                            </svg>
+                        </div>
+                        <h3>Emotional Depth</h3>
+                        <p>
+                            You value connection that goes
+                            beyond appearance.
+                        </p>
+                    </div>
+                    <!-- FEATURE 03 : waves -->
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg class="fi fi-waves" viewBox="0 0 48 39" aria-hidden="true">
+                                <path class="dot" d="M24.6 6.6L25.2 8.9L27.5 9.5L25.2 10.1L24.6 12.4L24 10.1L21.7 9.5L24 8.9Z" />
+                                <path d="M18 16.4L22.4 11.6" />
+                                <path d="M23.4 12.2L25.4 19.6L28.6 15.6C30 16.6 31.4 17.2 33 17.4" />
+                                <path d="M26.6 11.4L28.6 15.6" />
+                                <path d="M7.6 23.6C12.4 20 17.6 20 23.2 22.6C28.4 25 34 26 41.6 24" />
+                                <path d="M7.6 29.2C12.4 26 17.6 25.8 23.2 28.4C28.8 31 34.4 31 40.6 27.8" />
+                                <path d="M8 35C12.4 31.6 17.4 31.2 23 34C28.6 36.6 32.6 36 35.6 33" />
+                            </svg>
+                        </div>
+                        <h3>Soft Power</h3>
+                        <p>
+                            You lead without noise.
+                            You attract without chasing.
+                        </p>
+                    </div>
+                    <!-- FEATURE 04 : moon + star -->
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <svg class="fi fi-moon" viewBox="0 0 40 38" aria-hidden="true">
+                                <path d="M23.4 5.4C13.2 5.8 6.6 14 7.8 23.2C9.2 31.6 17 36.6 25.4 34.6C29.6 33.6 33 30.8 35 27.2C28.4 29.4 21.6 26.6 18.6 20.6C16 15.2 17.8 8.8 23.4 5.4Z" />
+                                <path class="dot" d="M28.6 10.4L29.3 13.8L32.6 14.5L29.3 15.2L28.6 18.8L27.9 15.2L24.6 14.5L27.9 13.8Z" />
+                            </svg>
+                        </div>
+                        <h3>Private Femininity</h3>
+                        <p>
+                            You protect your world.
+                            And choose what enters it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- BLACK GAP -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         SECTION 02
+         BACKGROUND IMAGE 02 + FOREGROUND IMAGE 02
+    ========================================================== -->
+        <section class="selection-area">
+            <div class="selection-box">
+                <!-- LEFT IMAGE SIDE -->
+                <div class="selection-visual">
+                    <!-- ==========================================
+                     BACKGROUND IMAGE 02
+                =========================================== -->
+                    <img alt="" class="selection-bg" src="assets/images/picture94.png" />
+                    <div class="selection-dark"></div>
+                    <!-- ==========================================
+                     FOREGROUND IMAGE 02
+                     Example: product / rose / RAAVE box
+                =========================================== -->
+                    <img alt="RAAVE Selection"
+                         class="selection-product"
+                         src="assets/images/picture95.png" />
+                </div>
+                <!-- RIGHT CONTENT -->
+                <div class="selection-content">
+                    <div class="selection-label">Your Selection</div>
+                    <h2>MIDNIGHT HOUR</h2>
+                    <div class="selection-subtitle">Open Back Evening Dress</div>
+                    <div class="selection-line"></div>
+                    <p class="selection-message">
+                        We Will Be In Touch Shortly To Begin
+                        Your Private Experience.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- BLACK GAP -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         SECTION 03
+         BACKGROUND IMAGE 03 + FOREGROUND IMAGE 03
+    ========================================================== -->
+        <section class="meantime-section">
+            <!-- ==========================================
+             BACKGROUND IMAGE 03
+        =========================================== -->
+            <img alt="" class="meantime-bg" src="assets/images/picture96.png" />
+            <div class="meantime-overlay"></div>
+            <!-- ==========================================
+             FOREGROUND IMAGE 03
+             Woman transparent PNG
+        =========================================== -->
+            <img alt="RAAVE Woman"
+                 class="meantime-person"
+                 src="assets/images/picture97.png" />
+            <div class="meantime-content">
+                <!-- LEFT TEXT -->
+                <div class="meantime-left">
+                    <h3>
+                        RAAVE IS NOT FAST FASHION.
+                        <br />
+                        IT IS PERSONAL.
+                    </h3>
+                    <p>
+                        We Create For Women   Who Value
+                        <br />
+                        Presence Over Noise.
+                    </p>
+                </div>
+                <!-- RIGHT TEXT -->
+                <div class="meantime-right">
+                    <div class="small">In The Meantime</div>
+                    <p>
+                        Explore More From The World Of RAAVE
+                          While We Prepare Your Experience.
+                    </p>
+                    <!-- <a class="gold-button" href="#">Discover The Collection</a> -->
+                </div>
+            </div>
+        </section>
+        <!-- BLACK GAP -->
+        <div class="section-gap"></div>
+        <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+        <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+        <script>
+
+        /* =========================================================
+           SIDE MENU
+        ========================================================= */
+
+        const menuOpen = document.getElementById("menuOpen");
+        const menuClose = document.getElementById("menuClose");
+        const sideMenu = document.getElementById("sideMenu");
+        const menuOverlay = document.getElementById("menuOverlay");
+
+
+        function openMenu() {
+
+            sideMenu?.classList.add("active");
+            menuOverlay.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        function closeMenu() {
+
+            sideMenu?.classList.remove("active");
+            menuOverlay.classList.remove("active");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        menuOpen?.addEventListener("click", openMenu);
+
+        menuClose?.addEventListener("click", closeMenu);
+
+        menuOverlay?.addEventListener("click", closeMenu);
+
+
+
+        /* =========================================================
+           ESC CLOSE
+        ========================================================= */
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+
+                closeMenu();
+
+            }
+
+        });
+
+
+        /* =========================================================
+           NEWSLETTER
+        ========================================================= */
+
+        const newsletterForm =
+            document.getElementById("newsletterForm");
+
+
+        newsletterForm?.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById("newsletterEmail")
+                        .value
+                        .trim();
+
+
+                if (email === "") {
+
+                    alert("Please enter your email.");
+
+                    return;
+
+                }
+
+                alert(
+                    "Thank you for joining RAAVE."
+                );
+
+
+                newsletterForm.reset();
+
+            }
+        );
+
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
+             HELP
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
+             SERVICE
+        ================================================== -->
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
+             ABOUT US
+        ================================================== -->
+                <div class="footer-column">
+                    <!-- <h3>
+                        <u>
+                            ABOUT US
+                        </u>
+                    </h3> -->
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
+             EMAIL SIGN UP
+        ================================================== -->
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
+                        <u>
+                            Sign up
+                        </u>
+                        for Raave emails and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p> -->
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
+            </div>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- =================================================
+         FOOTER BOTTOM
+        ================================================== -->
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
+            </div>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
+            <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+    </body>
+</html>
