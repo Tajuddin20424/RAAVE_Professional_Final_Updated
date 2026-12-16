@@ -1,5 +1,7 @@
 # RAAVE — Private Luxury
 
+[Visit the live website](https://tajuddin20424.github.io/RAAVE_Professional_Final_Updated/)
+
 RAAVE is a static, multi-page fashion and lifestyle website. The project presents brand stories, collections, product pages, customer-care information, and account-related screens using HTML, CSS, and JavaScript.
 
 ## Highlights
