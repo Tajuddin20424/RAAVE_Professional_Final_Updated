@@ -151,7 +151,7 @@ const CONTENT={
 <div class="rp-options">
  <a class="rp-option" href="email.html" data-rp-open="email"><i class="fa-regular fa-envelope"></i><span>Send An Email</span></a>
  <a class="rp-option" href="#"><i class="fa-regular fa-calendar"></i><span>Apple Message</span></a>
- <a class="rp-option" href="#"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp Message</span></a>
+ <a class="rp-option" href="https://wa.me/8801867370111" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i><span>WhatsApp Message</span></a>
 </div>
 <div class="rp-help">
  <p class="rp-help-title">Need Help ?</p>
