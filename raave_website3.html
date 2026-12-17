@@ -2143,8 +2143,18 @@
 
 
     <style>
-        /* RAAVE REQUEST POPUP — layout matched to the supplied second reference */
-        .raave-modal { padding: 18px 12px !important; }
+        /* RAAVE REQUEST POPUP — spacing, visible blurred background and single-line title */
+        .raave-modal {
+            padding: 22px 18px !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        /* Keep the page visible behind the popup, with a light blur instead of a dark screen. */
+        .raave-modal-backdrop {
+            background: rgba(0,0,0,.38) !important;
+            -webkit-backdrop-filter: blur(4px) !important;
+            backdrop-filter: blur(4px) !important;
+        }
         .raave-modal-dialog {
             width: min(100%, 430px) !important;
             max-height: min(94vh, 760px) !important;
@@ -2172,10 +2182,15 @@
         }
         .raave-modal-heading { padding: 0 0 0 !important; text-align: center; }
         .raave-modal-heading h2 {
-            margin: 0 !important; padding: 0 12px !important;
-            font-size: clamp(27px, 5vw, 34px) !important;
-            line-height: 1.15 !important; letter-spacing: .2px !important;
-            white-space: nowrap;
+            display: block !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            padding: 0 !important;
+            font-size: clamp(21px, 4.2vw, 30px) !important;
+            line-height: 1.15 !important;
+            letter-spacing: .1px !important;
+            white-space: nowrap !important;
+            text-align: center !important;
         }
         .raave-modal-subtitle {
             margin: 7px 0 0 !important;
@@ -2217,9 +2232,145 @@
         }
         .raave-modal .raave-popup-form .raave-modal-submit:hover { filter: brightness(1.12); }
         @media (max-width: 480px) {
-            .raave-modal-dialog { width: min(100%, 430px) !important; padding: 25px 19px 23px !important; }
-            .raave-modal-heading h2 { font-size: clamp(23px, 6vw, 30px) !important; }
+            .raave-modal { padding: 14px 10px !important; }
+            .raave-modal-dialog {
+                width: min(100%, 430px) !important;
+                padding: 25px 19px 23px !important;
+            }
+            .raave-modal-heading h2 {
+                font-size: clamp(18px, 5.4vw, 25px) !important;
+                white-space: nowrap !important;
+                letter-spacing: 0 !important;
+            }
             .raave-popup-form { gap: 10px; }
+        }
+    </style>
+
+
+    <style id="raave-layout-refinement">
+        /* Desktop request section: balanced outer and inner spacing */
+        @media (min-width: 801px) {
+            .request-section {
+                width: min(92%, 1450px) !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+                align-items: stretch !important;
+            }
+
+            .request-image {
+                min-width: 0;
+                height: 100%;
+            }
+
+            .request-form-panel {
+                min-width: 0;
+                padding: 38px clamp(34px, 5.2vw, 78px) !important;
+            }
+
+            .request-form-heading h2 {
+                white-space: nowrap !important;
+                font-size: clamp(30px, 3.05vw, 45px) !important;
+                line-height: 1.12 !important;
+                letter-spacing: .4px !important;
+                text-align: center !important;
+            }
+        }
+
+        /* Wider request popup with a more visible page behind it */
+        .raave-modal {
+            padding: 24px 22px !important;
+        }
+
+        .raave-modal-backdrop {
+            background: rgba(0, 0, 0, .27) !important;
+            -webkit-backdrop-filter: blur(2.5px) !important;
+            backdrop-filter: blur(2.5px) !important;
+        }
+
+        .raave-modal-dialog {
+            width: min(100%, 620px) !important;
+            max-height: min(92vh, 820px) !important;
+            padding: 32px 42px 34px !important;
+        }
+
+        .raave-modal-heading {
+            padding-left: 8px !important;
+            padding-right: 8px !important;
+        }
+
+        .raave-modal-heading h2 {
+            width: 100% !important;
+            white-space: nowrap !important;
+            text-align: center !important;
+            font-size: clamp(25px, 3vw, 36px) !important;
+            line-height: 1.12 !important;
+            letter-spacing: 0 !important;
+        }
+
+        @media (max-width: 800px) {
+            .request-section {
+                width: 92% !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+
+            .request-form-panel {
+                padding: 38px 28px !important;
+            }
+
+            .request-form-heading h2 {
+                white-space: normal !important;
+                font-size: clamp(27px, 5.2vw, 36px) !important;
+                line-height: 1.12 !important;
+            }
+
+            .raave-modal-dialog {
+                width: min(100%, 560px) !important;
+                padding: 30px 30px 28px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .request-section {
+                width: 100% !important;
+            }
+
+            .request-form-panel {
+                padding: 32px 20px !important;
+            }
+
+            .raave-modal {
+                padding: 12px 10px !important;
+            }
+
+            .raave-modal-dialog {
+                width: 100% !important;
+                max-height: 94vh !important;
+                padding: 27px 18px 23px !important;
+            }
+
+            .raave-modal-heading h2 {
+                font-size: clamp(20px, 6vw, 27px) !important;
+                white-space: nowrap !important;
+            }
+        }
+    </style>
+
+    <!-- ===== TOP GAP REDUCTION: keep all existing layout and functionality ===== -->
+    <style>
+        /* Remove unintended blank spacing above the Private Access hero. */
+        body.hero-page {
+            padding-top: 0 !important;
+        }
+
+        body.hero-page > .raave-header {
+            margin-bottom: 0 !important;
+        }
+
+        body.hero-page > .private-access-hero {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
         }
     </style>
 
