@@ -2395,6 +2395,33 @@
         }
     </style>
 
+
+    <style id="black-background-only">
+        /* Background-only update: preserve all existing layout, typography, images and effects. */
+        :root {
+            --black: #000000;
+            --black2: #000000;
+            --section: #000000;
+        }
+        body,
+        body.hero-page,
+        .private-access-hero,
+        .black-gap,
+        .access-section,
+        .belonging-section,
+        .footer,
+        footer.footer {
+            background-color: #000000 !important;
+        }
+        .request-section,
+        .request-content {
+            background-color: transparent !important;
+        }
+        .footer-line::after {
+            background-color: #000000 !important;
+        }
+    </style>
+
 </head>
 
 <body class="hero-page">
