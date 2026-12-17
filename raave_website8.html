@@ -1164,7 +1164,60 @@
                 });
             })();
         </script>
-    </head>
+    
+    <!-- ===== USER REQUESTED UPDATE: PURE BLACK BACKGROUND + EDGE-ALIGNED GIFT IMAGES ===== -->
+    <style id="raave-black-background-and-gift-frame-fix">
+        /* Keep the existing layout, typography, colors, effects and functionality.
+           Only change the page background to pure black. */
+        html,
+        body,
+        .raave-header,
+        .navbar,
+        .hero,
+        .hero-content,
+        .gift-section,
+        .gift-card,
+        .gift-card-content,
+        .personal-section,
+        .personal-content,
+        .footer {
+            background-color: #000000 !important;
+        }
+
+        /* Keep all four perfume pictures aligned in equal square frames.
+           The source pictures are square, so a square frame removes the side gaps
+           while object-fit: contain keeps every part of each picture visible. */
+        .gift-card .gift-image {
+            position: relative !important;
+            overflow: hidden !important;
+            width: 100% !important;
+            height: auto !important;
+            aspect-ratio: 1 / 1 !important;
+            min-height: 0 !important;
+            background: #000000 !important;
+        }
+
+        .gift-card .gift-image .layer-front,
+        .gift-card:hover .gift-image .layer-front {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+            left: 0 !important;
+            top: 0 !important;
+            right: auto !important;
+            bottom: auto !important;
+            transform: none !important;
+            /* Show the complete perfume image; never crop its edges. */
+            object-fit: contain !important;
+            object-position: center center !important;
+            transition: none !important;
+        }
+    </style>
+
+</head>
 
 <body class="hero-page">
     <header class="raave-header">
@@ -1309,9 +1362,9 @@
             ================================================== -->
             <article class="gift-card">
                 <div class="gift-image layered-image card-one">
-                    <img alt="Intimate Pieces Background" class="layer-bg" src="assets/images/picture100.png" />
+                    <!-- <img alt="Intimate Pieces Background" class="layer-bg" src="assets/images/picture100.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Intimate Pieces" class="layer-front" src="assets/images/picture101.png" />
+                    <img alt="Intimate Pieces" class="layer-front" src="assets/images/Perfume1.png" />
                 </div>
                 <div class="gift-card-content">
                     <h3>
@@ -1335,9 +1388,9 @@
             ================================================== -->
             <article class="gift-card">
                 <div class="gift-image layered-image card-two">
-                    <img alt="Evening Layers Background" class="layer-bg" src="assets/images/picture102.png" />
+                    <!-- <img alt="Evening Layers Background" class="layer-bg" src="assets/images/picture102.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Evening Layers" class="layer-front" src="assets/images/picture103.png" />
+                    <img alt="Evening Layers" class="layer-front" src="assets/images/Perfume2.png" />
                 </div>
                 <div class="gift-card-content">
                     <h3>
@@ -1361,9 +1414,9 @@
             ================================================== -->
             <article class="gift-card">
                 <div class="gift-image layered-image card-three">
-                    <img alt="Signature Gifts Background" class="layer-bg" src="assets/images/picture104.png" />
+                    <!-- <img alt="Signature Gifts Background" class="layer-bg" src="assets/images/picture104.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Signature Gifts" class="layer-front" src="assets/images/picture105.png" />
+                    <img alt="Signature Gifts" class="layer-front" src="assets/images/Perfume3.png" />
                 </div>
                 <div class="gift-card-content">
                     <h3>
@@ -1387,9 +1440,9 @@
             ================================================== -->
             <article class="gift-card">
                 <div class="gift-image layered-image card-four">
-                    <img alt="Finishing Touches Background" class="layer-bg" src="assets/images/picture106.png" />
+                    <!-- <img alt="Finishing Touches Background" class="layer-bg" src="assets/images/picture106.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Finishing Touches" class="layer-front" src="assets/images/picture107.png" />
+                    <img alt="Finishing Touches" class="layer-front" src="assets/images/Perfume4.png" />
                 </div>
                 <div class="gift-card-content">
                     <h3>
