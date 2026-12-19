@@ -506,40 +506,6 @@
                 });
             })();
         </script>
-        <!-- ===== OUR SERVICES (Private Experiences): Figma design er moto 2 pashe tene boro =====
-             Figma (1440px frame): 2 pashe 80px faka, card er majhe 24px faka, chobi 411 x 380.
-             onno screen e eki onupat e boro/chhoto hoy (1905px screen e 2 pashe ~106px).
-             #services (ID) diye likha, tai home-fixes.css / onno kono CSS eta override korte parbe na. -->
-        <style>
-            @media (min-width: 801px) {
-                html body section#services.services-section {
-                    padding-left: 5.5556vw !important;   /* 1440px e = 80px */
-                    padding-right: 5.5556vw !important;
-                }
-                html body #services .services-grid {
-                    width: 100% !important;
-                    max-width: none !important;
-                    margin-left: 0 !important;
-                    margin-right: 0 !important;
-                    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                    gap: 1.6667vw !important;            /* 1440px e = 24px */
-                }
-                html body #services .service-card {
-                    width: auto !important;
-                    max-width: none !important;
-                }
-                html body #services .service-image {
-                    width: 100% !important;
-                    height: auto !important;
-                    max-height: none !important;
-                    aspect-ratio: 411 / 380;
-                }
-                html body #services .service-image img {
-                    width: 100% !important;
-                    height: 100% !important;
-                }
-            }
-        </style>
     </head>
     <body class="bg-[#080808] text-white">
         <header class="raave-header">
@@ -741,7 +707,7 @@
         <section class="atmosphere-section" id="atmosphere">
             <div class="section-heading">
                 <p>
-                    FOR WOMEN WHO DO NOT SEEK 
+                    FOR WOMEN WHO DO NOT SEEK 
                     <span>ATTENTION.</span>
                 </p>
                 <h2>
@@ -1188,48 +1154,6 @@
                 if (!btn) return;
                 try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
             }, true);
-        </script>
-        <script>
-            /* OUR SERVICES (Private Experiences) GAP - JS diye joor kore boshano (inline !important),
-               jate kono CSS / JS / cache er purono style eta bodlate na pare.
-               Figma (1440px): 2 pashe 80px, card er majhe 24px, chobi 411 x 380. onno screen e eki onupat. */
-            (function () {
-                function setI(el, prop, val) { if (el) el.style.setProperty(prop, val, "important"); }
-                function clearI(el, props) { if (!el) return; props.forEach(function (p) { el.style.removeProperty(p); }); }
-                function applyServicesGap() {
-                    var sec = document.getElementById("services");
-                    if (!sec) return;
-                    var grid = sec.querySelector(".services-grid");
-                    var cards = sec.querySelectorAll(".service-card");
-                    var imgs = sec.querySelectorAll(".service-image");
-                    if (window.innerWidth > 800) {
-                        setI(sec, "padding-left", "5.5556vw");
-                        setI(sec, "padding-right", "5.5556vw");
-                        setI(grid, "width", "100%");
-                        setI(grid, "max-width", "none");
-                        setI(grid, "margin-left", "0");
-                        setI(grid, "margin-right", "0");
-                        setI(grid, "grid-template-columns", "repeat(3, minmax(0, 1fr))");
-                        setI(grid, "gap", "1.6667vw");
-                        cards.forEach(function (c) { setI(c, "width", "auto"); setI(c, "max-width", "none"); });
-                        imgs.forEach(function (b) {
-                            setI(b, "width", "100%");
-                            setI(b, "height", "auto");
-                            setI(b, "max-height", "none");
-                            setI(b, "aspect-ratio", "411 / 380");
-                        });
-                    } else {
-                        clearI(sec, ["padding-left", "padding-right"]);
-                        clearI(grid, ["width", "max-width", "margin-left", "margin-right", "grid-template-columns", "gap"]);
-                        cards.forEach(function (c) { clearI(c, ["width", "max-width"]); });
-                        imgs.forEach(function (b) { clearI(b, ["width", "height", "max-height", "aspect-ratio"]); });
-                    }
-                }
-                applyServicesGap();
-                document.addEventListener("DOMContentLoaded", applyServicesGap);
-                window.addEventListener("load", function () { applyServicesGap(); setTimeout(applyServicesGap, 600); });
-                window.addEventListener("resize", applyServicesGap);
-            })();
         </script>
     </body>
 </html>
