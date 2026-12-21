@@ -1217,6 +1217,29 @@
         }
     </style>
 
+    <!-- ===== CARD 01 (Intimate Pieces): chobir jaigai VIDEO ===== -->
+    <style>
+        .gift-card .gift-image.card-one > img.layer-front { display: none !important; }
+        .gift-card .gift-image.card-one > .gift-video {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background: #000000;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        /* kichu browser e autoplay atke gele: page load hole abar play kora */
+        window.addEventListener("load", function () {
+            var v = document.querySelector(".card-one .gift-video");
+            if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+    </script>
 </head>
 
 <body class="hero-page">
@@ -1365,6 +1388,8 @@
                     <!-- <img alt="Intimate Pieces Background" class="layer-bg" src="assets/images/picture100.png" /> -->
                     <div class="layer-overlay"></div>
                     <img alt="Intimate Pieces" class="layer-front" src="assets/images/Perfume1.png" />
+                    <!-- VIDEO: assets/images/vedio.mp4 (Perfume1 chobir jaigai, nijei chole + loop, sound off) -->
+                    <video class="gift-video" src="assets/images/vedio.mp4" poster="assets/images/Perfume1.png" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="gift-card-content">
                     <h3>
@@ -1375,9 +1400,9 @@
                         Confident, Empowered And Beautiful.
                     </p>
                     <!-- Click -> Ravve_website2.html -->
-                    <a class="arrow-button" href="Ravve_website2.html">
+                    <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    </a> -->
                 </div>
             </article>
             <!-- =================================================
@@ -1394,16 +1419,16 @@
                 </div>
                 <div class="gift-card-content">
                     <h3>
-                        Evening Layers
+                        Jewelary Engraving
                     </h3>
                     <p>
                         Silk Robes, Slips And Nightwear
                         For Her Most Elegant Evenings.
                     </p>
                     <!-- Click -> Ravve_website2.html -->
-                    <a class="arrow-button" href="Ravve_website2.html">
+                    <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    </a> -->
                 </div>
             </article>
             <!-- =================================================
@@ -1420,16 +1445,16 @@
                 </div>
                 <div class="gift-card-content">
                     <h3>
-                        Signature Gifts
+                        Perfumes
                     </h3>
                     <p>
                         Curated Gift Sets With Our
                         Signature Touch.
                     </p>
                     <!-- Click -> Ravve_website2.html -->
-                    <a class="arrow-button" href="Ravve_website2.html">
+                    <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    </a> -->
                 </div>
             </article>
             <!-- =================================================
@@ -1453,9 +1478,9 @@
                         The Experience.
                     </p>
                     <!-- Click -> Ravve_website2.html -->
-                    <a class="arrow-button" href="Ravve_website2.html">
+                    <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+                    </a> -->
                 </div>
             </article>
         </div>
