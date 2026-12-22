@@ -787,6 +787,62 @@
                 margin-top: auto !important;
             }
         </style>
+        <!-- ===== NAVBAR: logo aro boro + kalo ongsho (navbar) aro uchu ===== -->
+        <style>
+            /* navbar uchu 70px -> 92px (mouse nile je kalo ongsho ashe, seta-o boro hoy) */
+            html body .raave-header {
+                height: 92px !important;
+            }
+            /* logo aro boro (age 150px chobi -> ekhon 200px) */
+            html body .raave-header .main-logo {
+                width: 200px !important;
+                height: 92px !important;
+            }
+            html body .raave-header .main-logo .main-logo-img {
+                width: 200px !important;
+                height: 200px !important;
+            }
+            /* kalo ongsher niche halka chaya (shadow) - aro boro + soft */
+            .raave-header:hover {
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+            }
+
+            @media (max-width: 992px) {
+                html body .raave-header { height: 80px !important; }
+                html body .raave-header .main-logo { width: 150px !important; height: 80px !important; }
+                html body .raave-header .main-logo .main-logo-img { width: 160px !important; height: 160px !important; }
+            }
+            @media (max-width: 700px) {
+                html body .raave-header { height: 72px !important; }
+                html body .raave-header .main-logo { width: 120px !important; height: 72px !important; }
+                html body .raave-header .main-logo .main-logo-img { width: 135px !important; height: 135px !important; }
+            }
+        </style>
+        <!-- ===== HERO: WOMAN + "Confidence Is True Beauty" bold na, patla (light) dekhabe =====
+             Times New Roman er kono patla (light) version nei, tai lekhar kinara te
+             halka kalo dag (text-stroke) diye akkhor ektu patla kora holo. -->
+        <style>
+            html body #home .hero-content .hero-small,
+            html body #home .hero-content h1 {
+                font-weight: 400 !important;
+                font-synthesis: none;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+                text-shadow: none !important;
+                paint-order: fill stroke;
+                color: #f4f0ea !important;
+            }
+            html body #home .hero-content h1 {
+                -webkit-text-stroke: 1.1px rgba(24, 18, 12, 0.9);
+                letter-spacing: 1.5px !important;
+            }
+            html body #home .hero-content .hero-small {
+                -webkit-text-stroke: 0.35px rgba(24, 18, 12, 0.9);
+            }
+            @media (max-width: 700px) {
+                html body #home .hero-content h1 { -webkit-text-stroke: 0.6px rgba(24, 18, 12, 0.9); }
+            }
+        </style>
     </head>
     <body class="bg-[#080808] text-white">
         <header class="raave-header">
