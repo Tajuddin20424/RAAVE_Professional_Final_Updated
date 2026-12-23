@@ -1302,6 +1302,87 @@
             if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         });
     </script>
+    <!-- ===== CARD 03 (Perfumes) + CARD 04 (Finishing Touches): chobir jaigai VIDEO (card 01/02 er moto) ===== -->
+    <style>
+        .gift-card .gift-image.card-three > img.layer-front,
+        .gift-card .gift-image.card-four > img.layer-front { display: none !important; }
+        .gift-card .gift-image.card-three > .gift-video,
+        .gift-card .gift-image.card-four > .gift-video {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background: #000000;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        /* card 03 + 04 er video: autoplay atke gele page load hole abar play */
+        window.addEventListener("load", function () {
+            document.querySelectorAll(".card-three .gift-video, .card-four .gift-video").forEach(function (v) {
+                v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {});
+            });
+        });
+    </script>
+    <!-- ===== EK LINE E SOB (navbar er "Menu" er bam line) =====
+         Hero lekha, Choose The Perfect Gift card, Make It Personal lekha, Footer -
+         sob kichu navbar er "Menu" je line theke shuru, oi line theke shuru hobe.
+         Dan pashe-o "Log In" er line porjonto. JS navbar mepe --raave-line boshay. -->
+    <style>
+        /* HERO lekha */
+        html body .hero .hero-content {
+            padding-left: var(--raave-line, 6%) !important;
+        }
+        /* CHOOSE THE PERFECT GIFT: 2 pashe navbar er line */
+        html body #gifts.gift-section {
+            padding-left: var(--raave-line, 6%) !important;
+            padding-right: var(--raave-line, 6%) !important;
+        }
+        html body #gifts .gift-grid {
+            width: 100% !important;
+            max-width: none !important;
+        }
+        /* MAKE IT PERSONAL lekha */
+        html body .personal-section .personal-content {
+            padding-left: var(--raave-line, 6%) !important;
+        }
+        /* FOOTER */
+        html body .footer {
+            padding-left: var(--raave-line, 6%) !important;
+            padding-right: var(--raave-line, 6%) !important;
+        }
+        html body .footer .footer-top-line,
+        html body .footer .footer-grid,
+        html body .footer .footer-bottom {
+            max-width: none !important;
+        }
+        /* mobile: hero / personal lekha dan pashe-o eki faka */
+        @media (max-width: 768px) {
+            html body .hero .hero-content,
+            html body .personal-section .personal-content {
+                padding-right: var(--raave-line, 6%) !important;
+            }
+        }
+    </style>
+    <script>
+        /* navbar er "Menu" kothay shuru (bam theke koto px) mepe --raave-line e rakhe */
+        (function () {
+            function setLine() {
+                var left = document.querySelector(".raave-header .header-left");
+                var right = document.querySelector(".raave-header .header-right");
+                if (!left) return;
+                var l = Math.round(left.getBoundingClientRect().left);
+                if (l > 0) document.documentElement.style.setProperty("--raave-line", l + "px");
+            }
+            document.addEventListener("DOMContentLoaded", setLine);
+            window.addEventListener("load", function () { setLine(); setTimeout(setLine, 500); });
+            window.addEventListener("resize", setLine);
+        })();
+    </script>
 </head>
 
 <body class="hero-page">
@@ -1505,7 +1586,9 @@
                 <div class="gift-image layered-image card-three">
                     <!-- <img alt="Signature Gifts Background" class="layer-bg" src="assets/images/picture104.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Signature Gifts" class="layer-front" src="assets/images/Perfume3.png" />
+                    <!-- <img alt="Signature Gifts" class="layer-front" src="assets/images/Perfume3.png" /> -->
+                    <!-- VIDEO: assets/vedio/Perfumes.mp4 (Perfume3 chobir jaigai, nijei chole + loop, sound off) -->
+                    <video class="gift-video" src="assets/vedio/Perfumes.mp4" poster="assets/vedio/Perfumes.mp4" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="gift-card-content">
                     <h3>
@@ -1531,7 +1614,9 @@
                 <div class="gift-image layered-image card-four">
                     <!-- <img alt="Finishing Touches Background" class="layer-bg" src="assets/images/picture106.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Finishing Touches" class="layer-front" src="assets/images/Perfume4.png" />
+                    <!-- <img alt="Finishing Touches" class="layer-front" src="assets/images/Perfume4.png" /> -->
+                    <!-- VIDEO: assets/vedio/Finishing Touches.mp4 (Perfume4 chobir jaigai, nijei chole + loop, sound off) -->
+                    <video class="gift-video" src="assets/vedio/Finishing%20Touches.mp4" poster="assets/vedio/Finishing%20Touches.mp4" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="gift-card-content">
                     <h3>
