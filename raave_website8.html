@@ -1240,6 +1240,68 @@
             if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         });
     </script>
+    <!-- ===== CHOOSE THE PERFECT GIFT: Figma er moto =====
+         1. 4 ta card 2 pashe tene boro (2 pashe faka kom, Figma: ~5.6%)
+         2. Video + chobi gulo niche lomba (Figma: chobi 211 x 236), pura frame bhore
+         3. Lekha chobir niche, card er niche faltu faka nei -->
+    <style>
+        @media (min-width: 769px) {
+            html body #gifts.gift-section {
+                padding-left: 5.6vw !important;
+                padding-right: 5.6vw !important;
+            }
+            html body #gifts .gift-grid {
+                width: 100% !important;
+                max-width: none !important;
+                gap: 1.9vw !important;
+            }
+        }
+
+        /* chobi / video: niche lomba (square theke uchu) */
+        html body #gifts .gift-card .gift-image {
+            aspect-ratio: 211 / 236 !important;
+        }
+        html body #gifts .gift-card .gift-image .layer-front,
+        html body #gifts .gift-card:hover .gift-image .layer-front {
+            object-fit: cover !important;
+            object-position: center center !important;
+        }
+        html body #gifts .gift-card .gift-image > .gift-video {
+            object-fit: cover !important;
+        }
+
+        /* lekha: chobir niche, card er niche faltu faka nei */
+        html body #gifts .gift-card-content {
+            min-height: 0 !important;
+            padding: 20px 18px 24px !important;
+        }
+        html body #gifts .gift-card p {
+            min-height: 0 !important;
+        }
+    </style>
+    <!-- ===== CARD 02 (Jewelary Engraving): chobir jaigai VIDEO (card 01 er moto) ===== -->
+    <style>
+        .gift-card .gift-image.card-two > img.layer-front { display: none !important; }
+        .gift-card .gift-image.card-two > .gift-video {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            background: #000000;
+            pointer-events: none;
+        }
+    </style>
+    <script>
+        /* card 02 er video: autoplay atke gele page load hole abar play */
+        window.addEventListener("load", function () {
+            var v = document.querySelector(".card-two .gift-video");
+            if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        });
+    </script>
 </head>
 
 <body class="hero-page">
@@ -1387,9 +1449,9 @@
                 <div class="gift-image layered-image card-one">
                     <!-- <img alt="Intimate Pieces Background" class="layer-bg" src="assets/images/picture100.png" /> -->
                     <div class="layer-overlay"></div>
-                    <img alt="Intimate Pieces" class="layer-front" src="assets/images/Perfume1.png" />
+                    <!-- <img alt="Intimate Pieces" class="layer-front" src="assets/images/Perfume1.png" /> -->
                     <!-- VIDEO: assets/images/vedio.mp4 (Perfume1 chobir jaigai, nijei chole + loop, sound off) -->
-                    <video class="gift-video" src="assets/images/vedio.mp4" poster="assets/images/Perfume1.png" autoplay muted loop playsinline preload="auto"></video>
+                    <video class="gift-video" src="assets/vedio/Intimate Pieces.mp4" poster="assets/vedio/Intimate Pieces.mp4" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="gift-card-content">
                     <h3>
@@ -1416,6 +1478,8 @@
                     <!-- <img alt="Evening Layers Background" class="layer-bg" src="assets/images/picture102.png" /> -->
                     <div class="layer-overlay"></div>
                     <img alt="Evening Layers" class="layer-front" src="assets/images/Perfume2.png" />
+                    <!-- VIDEO: assets/vedio/Jewelary Engraving.mp4 (Perfume2 chobir jaigai, nijei chole + loop, sound off) -->
+                    <video class="gift-video" src="assets/vedio/Jewelary%20Engraving.mp4" poster="assets/images/Perfume2.png" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="gift-card-content">
                     <h3>
