@@ -1,3 +1,5 @@
 assets/vedio/*.mp4 filter=lfs diff=lfs merge=lfs -text
 assets/vedio/Intimate?Pieces.mp4 -filter -diff -merge -text
 assets/vedio/Jewelary?Engraving.mp4 -filter -diff -merge -text
+assets/vedio/Perfumes.mp4 -filter -diff -merge -text
+assets/vedio/Finishing?Touches.mp4 -filter -diff -merge -text
