@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RAAVE | Jewelry</title>
+    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+         Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <!-- Browser Tab Logo / Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Browser favicon.png">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
+
+        <!-- ===== MENU (centered, stylish) ===== -->
+        <style>
+            .rx-overlay {
+                position: fixed;
+                inset: 0;
+                z-index: 5000;
+                padding: 28px 4%;
+                display: flex;
+                overflow-y: auto;
+                visibility: hidden;
+                opacity: 0;
+                background:
+                    radial-gradient(circle at 50% 35%, rgba(34, 25, 15, 0.94) 0%, rgba(8, 8, 8, 0.97) 70%);
+                -webkit-backdrop-filter: blur(6px);
+                backdrop-filter: blur(6px);
+                transition: opacity 0.35s ease, visibility 0.35s ease;
+            }
+            .rx-overlay.active { visibility: visible; opacity: 1; }
+
+            .rx-card {
+                width: 100%;
+                max-width: 560px;
+                margin: auto;
+                position: relative;
+                display: grid;
+                grid-template-columns: 1fr;
+                align-items: stretch;
+                background: rgba(9, 8, 7, 0.96);
+                border: 1px solid rgba(200, 154, 93, 0.38);
+                box-shadow: 0 35px 90px rgba(0, 0, 0, 0.65), 0 0 0 8px rgba(200, 154, 93, 0.04);
+                transform: translateY(18px) scale(0.98);
+                transition: transform 0.45s ease;
+            }
+            .rx-overlay.active .rx-card { transform: none; }
+
+            .rx-card::before,
+            .rx-card::after {
+                content: "";
+                width: 46px;
+                height: 46px;
+                position: absolute;
+                pointer-events: none;
+            }
+            .rx-card::before { top: -7px; left: -7px; border-top: 2px solid #c89a5d; border-left: 2px solid #c89a5d; }
+            .rx-card::after { right: -7px; bottom: -7px; border-right: 2px solid #c89a5d; border-bottom: 2px solid #c89a5d; }
+
+            .rx-close {
+                width: 40px;
+                height: 40px;
+                position: absolute;
+                top: 14px;
+                right: 14px;
+                z-index: 5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                border-radius: 50%;
+                background: rgba(8, 8, 8, 0.7);
+                color: #ffffff;
+                font-size: 16px;
+                transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+            }
+            .rx-close:hover { background: #c89a5d; color: #080808; transform: rotate(90deg); }
+
+            .rx-image {
+                padding: 34px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #0d0b09;
+                border-right: 1px solid rgba(200, 154, 93, 0.22);
+            }
+            .rx-image-frame {
+                width: 100%;
+                overflow: hidden;
+                border: 1px solid rgba(200, 154, 93, 0.45);
+                background: #0d0b09;
+            }
+            .rx-image-frame img {
+                display: block;
+                width: 100%;
+                height: auto;
+                max-height: calc(100vh - 140px);
+                object-fit: contain;
+                transition: transform 0.7s ease;
+            }
+            .rx-card:hover .rx-image-frame img { transform: scale(1.035); }
+
+            .rx-content {
+                padding: 64px 52px 48px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+            .rx-kicker {
+                margin: 0 0 14px;
+                color: #c89a5d;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+            .rx-title {
+                margin: 0;
+                color: #ffffff;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: clamp(30px, 3.2vw, 44px);
+                font-weight: 400;
+                line-height: 1.08;
+            }
+            .rx-title span { display: block; color: #c89a5d; }
+
+            .rx-divider {
+                width: 200px;
+                margin: 22px 0 26px;
+                display: flex;
+                align-items: center;
+                color: #c89a5d;
+            }
+            .rx-divider span { height: 1px; flex: 1; background: linear-gradient(to right, transparent, #795832); }
+            .rx-divider span:last-child { background: linear-gradient(to left, transparent, #795832); }
+            .rx-divider i { padding: 0 9px; font-style: normal; font-size: 13px; }
+
+            .rx-links { display: flex; flex-direction: column; }
+            .rx-links .rx-link {
+                position: relative;
+                padding: 14px 6px;
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                color: #f3efe9;
+                font-family: "Times New Roman", Tinos, Times, serif;
+                font-size: 20px;
+                border-bottom: 1px solid rgba(200, 154, 93, 0.22);
+                transition: color 0.35s ease, padding-left 0.35s ease;
+            }
+            .rx-links .rx-link:first-child { border-top: 1px solid rgba(200, 154, 93, 0.22); }
+            .rx-links .rx-link::after {
+                content: "";
+                width: 0;
+                height: 1px;
+                position: absolute;
+                left: 0;
+                bottom: -1px;
+                background: #ddb477;
+                transition: width 0.45s ease;
+            }
+            .rx-num { min-width: 26px; color: #c89a5d; font-size: 13px; letter-spacing: 2px; }
+            .rx-name { flex: 1; }
+            .rx-arrow {
+                color: #c89a5d;
+                font-size: 15px;
+                opacity: 0;
+                transform: translateX(-10px);
+                transition: opacity 0.35s ease, transform 0.35s ease;
+            }
+            .rx-links .rx-link:hover { color: #ddb477; padding-left: 16px; }
+            .rx-links .rx-link:hover::after { width: 100%; }
+            .rx-links .rx-link:hover .rx-arrow { opacity: 1; transform: translateX(0); }
+
+            @media (max-width: 900px) {
+                .rx-overlay { padding: 22px 5%; }
+                .rx-card { max-width: 520px; }
+                .rx-image { padding: 26px 26px 0; background: transparent; border-right: 0; }
+                .rx-image-frame img { max-height: 240px; }
+                .rx-content { padding: 58px 30px 34px; }
+                .rx-divider { margin: 18px auto 22px; }
+                .rx-links { width: 100%; }
+                .rx-links .rx-link { text-align: left; }
+            }
+            @media (max-width: 480px) {
+                .rx-overlay { padding: 16px 14px; }
+                .rx-image { padding: 18px 18px 0; }
+                .rx-image-frame img { max-height: 190px; }
+                .rx-content { padding: 54px 18px 24px; }
+                .rx-links .rx-link { padding: 12px 4px; font-size: 18px; }
+                .rx-arrow { opacity: 1; transform: none; }
+            }
+        </style>
+        <!-- ===== RESPONSIVE FIX (all devices) ===== -->
+        <style>
+        /* Mobile: "The Art Of Gifting" navbar er niche dhuke jacchilo, ekhon niche namano */
+        @media (max-width: 768px) {
+            body.hero-page > .hero > .hero-content {
+                padding-top: 100px !important;
+            }
+        }
+        </style>
+        <!-- ===== ARROW PAGE TRANSITION (professional slide + gold line, 2 dikei same) ===== -->
+        <style>
+            /* kalo porda + majhe sonali line (page bodlanor somoy) */
+            html::after {
+                content: "";
+                position: fixed;
+                inset: 0;
+                z-index: 9998;
+                pointer-events: none;
+                background: radial-gradient(circle at 50% 45%, #1a130b 0%, #080808 72%);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity .55s ease, visibility 0s linear .55s;
+            }
+            html.mbx-cover::after { opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s; }
+            html.mbx-instant::after { transition: none !important; }
+            html::before {
+                content: "";
+                position: fixed;
+                left: 0;
+                right: 0;
+                top: 50%;
+                height: 1px;
+                z-index: 9999;
+                pointer-events: none;
+                background: linear-gradient(90deg, transparent 0%, #c89a5d 30%, #f0d39c 50%, #c89a5d 70%, transparent 100%);
+                box-shadow: 0 0 12px rgba(221, 180, 119, .55);
+                opacity: 0;
+                transform: scaleX(0);
+                transform-origin: left center;
+            }
+            html.mbx-back::before { transform-origin: right center; }
+            html.mbx-leaving::before { animation: mbxSweepIn .6s cubic-bezier(.65, 0, .35, 1) .1s forwards; }
+            html.mbx-in::before { animation: mbxSweepOut .8s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+            /* card jawa (samne = bame, pichone = dane) */
+            .mbx-out-fwd { animation: mbxOutL .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            .mbx-out-back { animation: mbxOutR .5s cubic-bezier(.65, 0, .35, 1) forwards !important; pointer-events: none; }
+            /* card asha (samne = dan theke, pichone = bam theke) */
+            .mbx-in-fwd { animation: mbxInR .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            .mbx-in-back { animation: mbxInL .95s cubic-bezier(.22, 1, .36, 1) both !important; }
+            /* boro chobi parda soriye khule */
+            .mbx-in-fwd .rx-image-frame { animation: mbxWipeR 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            .mbx-in-back .rx-image-frame { animation: mbxWipeL 1.05s cubic-bezier(.77, 0, .18, 1) .12s both; }
+            /* lekha + dress gulo ek ek kore uthe ashe */
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker,
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title,
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider,
+            .mbx-in-fwd .rx-link, .mbx-in-back .rx-link { animation: mbxUp .75s cubic-bezier(.22, 1, .36, 1) both; }
+            .mbx-in-fwd .rx-kicker, .mbx-in-back .rx-kicker { animation-delay: .28s; }
+            .mbx-in-fwd .rx-title, .mbx-in-back .rx-title { animation-delay: .36s; }
+            .mbx-in-fwd .rx-divider, .mbx-in-back .rx-divider { animation-delay: .44s; }
+            .mbx-in-fwd .rx-link:nth-child(1), .mbx-in-back .rx-link:nth-child(1) { animation-delay: .52s; }
+            .mbx-in-fwd .rx-link:nth-child(2), .mbx-in-back .rx-link:nth-child(2) { animation-delay: .59s; }
+            .mbx-in-fwd .rx-link:nth-child(3), .mbx-in-back .rx-link:nth-child(3) { animation-delay: .66s; }
+            .mbx-in-fwd .rx-link:nth-child(4), .mbx-in-back .rx-link:nth-child(4) { animation-delay: .73s; }
+            .mbx-in-fwd .mb-side-arrow, .mbx-in-back .mb-side-arrow,
+            .mbx-in-fwd .rx-close, .mbx-in-back .rx-close { animation: mbxFade .6s ease .75s both; }
+            .mbx-out-fwd .mb-side-arrow, .mbx-out-back .mb-side-arrow,
+            .mbx-out-fwd .rx-close, .mbx-out-back .rx-close { opacity: 0; transition: opacity .18s ease; }
+
+            @keyframes mbxOutL { to { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxOutR { to { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } }
+            @keyframes mbxInR { from { opacity: 0; transform: translateX(90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxInL { from { opacity: 0; transform: translateX(-90px) scale(.96); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+            @keyframes mbxWipeR { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxWipeL { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+            @keyframes mbxUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+            @keyframes mbxFade { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes mbxSweepIn { 0% { opacity: 0; transform: scaleX(0); } 25% { opacity: 1; } 100% { opacity: 1; transform: scaleX(1); } }
+            @keyframes mbxSweepOut { 0% { opacity: 1; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(0); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                .mbx-out-fwd, .mbx-out-back, .mbx-in-fwd, .mbx-in-back,
+                .mbx-in-fwd *, .mbx-in-back *, html::before { animation: none !important; }
+            }
+        </style>
+        <script>
+            /* ARROW PAGE TRANSITION: mbxGo = onno page e jay, mbxLeave/mbxEnter = ek page er bhetore */
+            (function () {
+                var h = document.documentElement;
+                var d = null;
+                try { d = sessionStorage.getItem("mbxDir"); sessionStorage.removeItem("mbxDir"); } catch (e) {}
+                if (d === "fwd" || d === "back") {
+                    h.classList.add("mbx-cover", "mbx-instant", "mbx-" + d);
+                    window.__mbxEnter = d;
+                }
+                window.mbxEnter = function (el, dir) {
+                    if (!el) return;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back", "mbx-out-fwd", "mbx-out-back");
+                    void el.offsetWidth;
+                    el.classList.add("mbx-in-" + dir);
+                    setTimeout(function () { el.classList.remove("mbx-in-" + dir); }, 1700);
+                };
+                window.mbxLeave = function (el, dir, cb) {
+                    if (!el) { if (cb) cb(); return; }
+                    if (el.__mbxBusy) return;
+                    el.__mbxBusy = true;
+                    el.classList.remove("mbx-in-fwd", "mbx-in-back");
+                    el.classList.add("mbx-out-" + dir);
+                    setTimeout(function () {
+                        if (cb) cb();
+                        setTimeout(function () { el.classList.remove("mbx-out-" + dir); el.__mbxBusy = false; }, 450);
+                    }, 470);
+                };
+                window.mbxGo = function (url, dir, el) {
+                    if (h.classList.contains("mbx-busy")) return;
+                    h.classList.add("mbx-busy");
+                    try { sessionStorage.setItem("mbxDir", dir); } catch (e) {}
+                    h.classList.remove("mbx-fwd", "mbx-back", "mbx-in");
+                    h.classList.add("mbx-" + dir, "mbx-leaving");
+                    if (el) { el.classList.remove("mbx-in-fwd", "mbx-in-back"); el.classList.add("mbx-out-" + dir); }
+                    setTimeout(function () { h.classList.add("mbx-cover"); }, 160);
+                    setTimeout(function () { window.location.href = url; }, 640);
+                };
+                document.addEventListener("DOMContentLoaded", function () {
+                    var dir = window.__mbxEnter;
+                    if (!dir) return;
+                    var el = document.querySelector(".rx-main .rx-card");
+                    requestAnimationFrame(function () {
+                        requestAnimationFrame(function () {
+                            h.classList.remove("mbx-instant", "mbx-cover");
+                            h.classList.add("mbx-in");
+                            window.mbxEnter(el, dir);
+                            setTimeout(function () { h.classList.remove("mbx-in", "mbx-fwd", "mbx-back"); }, 1000);
+                        });
+                    });
+                });
+                /* browser er back button e fire ashle sob thik thakbe */
+                window.addEventListener("pageshow", function (e) {
+                    if (!e.persisted) return;
+                    h.classList.remove("mbx-busy", "mbx-leaving", "mbx-cover", "mbx-instant", "mbx-fwd", "mbx-back", "mbx-in");
+                    document.querySelectorAll(".mbx-out-fwd, .mbx-out-back").forEach(function (x) { x.classList.remove("mbx-out-fwd", "mbx-out-back"); });
+                });
+            })();
+        </script>
+    <!-- ===== JEWELRY PAGE (Figma design) =====
+         Chobi: assets/images/jewelry_img/
+         Frame_intimate-pieces.png = card er pichoner background
+         img1 - img35 + img_10 = card er chobi, img36 = niche "FINISHING TOUCHES" banner
+         Video: assets/vedio/Jewelary Engraving.mp4 -->
+    <style>
+        /* ---------- BASIC (intimate_pieces er moto) ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #000000;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            overflow-x: hidden;
+        }
+        img { display: block; width: 100%; }
+        a { text-decoration: none; color: inherit; }
+        :root {
+            --gold: #c99a52;
+            --gold2: #e1b467;
+        }
+        html body .raave-header,
+        html body .footer { background-color: #000000; }
+
+        /* ---------- 01. HERO: lekha + Play Video + video ---------- */
+        .ft-hero {
+            position: relative;
+            min-height: 600px;
+            height: 78vh;
+            padding: 92px var(--raave-line, 6%) 70px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: #050505;
+        }
+        .ft-hero-video {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 62%;
+            z-index: 1;
+            background: #000000;
+        }
+        .ft-hero-video video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+        /* video er bam pash kalo te mishe jay */
+        .ft-hero-video::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.55) 25%, rgba(5, 5, 5, 0) 55%);
+        }
+        .ft-hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 560px;
+            padding-bottom: 20px;
+        }
+        .ft-hero-content h1 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(40px, 4.4vw, 70px);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+        .ft-hero-content p {
+            max-width: 430px;
+            color: #dedede;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        /* Play Video button (majhkhane) */
+        .ip-play {
+            position: absolute;
+            left: 57%;
+            top: 34%;
+            z-index: 4;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            border: 0;
+            background: transparent;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 22px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+        .ip-play-circle {
+            width: 76px;
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #ffffff;
+            border-radius: 50%;
+            font-size: 24px;
+            transition: background .3s ease, color .3s ease, transform .3s ease;
+        }
+        .ip-play-circle i { margin-left: 4px; }
+        .ip-play.is-playing .ip-play-circle i { margin-left: 0; }
+        .ip-play:hover .ip-play-circle {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #000000;
+            transform: scale(1.06);
+        }
+
+        /* ---------- 02. CHOOSE THE PERFECT GIFT ---------- */
+        .ft-gifts {
+            padding: 70px var(--raave-line, 6%) 90px;
+            background: #000000;
+        }
+        .ft-title {
+            text-align: center;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(32px, 3.6vw, 56px);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+        /* 4 column grid (Figma: 4 ta soman column) */
+        .ft-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.7vw;
+            margin-bottom: 1.7vw;
+        }
+        /* boro card: bame 2 column + 2 row jure */
+        .ft-card.ft-big {
+            grid-column: 1 / span 2;
+            grid-row: 1 / span 2;
+        }
+
+        .ft-card {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        /* chobi: pichone Frame_intimate-pieces.png, upore jinish (mouse nile dui ta eksathe zoom) */
+        .ft-card-image {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 170 / 180;
+            background: #1a120b;
+        }
+        .ft-card-image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            background: url("assets/images/jewelry_img/Frame_intimate-pieces.png") center / cover no-repeat;
+            transform: scale(1);
+            transition: transform .6s ease;
+        }
+        .ft-card-image img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            padding: 6%;
+            object-fit: contain;
+            object-position: center;
+            transform: scale(1);
+            transition: transform .6s ease;
+        }
+        .ft-card:hover .ft-card-image::before,
+        .ft-card:hover .ft-card-image img {
+            transform: scale(1.06);
+        }
+        /* lomba card (Figma: 170 x 275) */
+        .ft-tall .ft-card-image { aspect-ratio: 170 / 275; }
+        .ft-tall .ft-card-image img { padding: 10%; }
+        /* boro card: model er chobi pura frame bhore */
+        .ft-big .ft-card-image {
+            flex: 1 1 auto;
+            aspect-ratio: auto;
+            min-height: 300px;
+        }
+        .ft-big .ft-card-image img {
+            padding: 0;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .ft-card h3 {
+            padding: 16px 8px 4px;
+            text-align: center;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(16px, 1.35vw, 22px);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---------- 03. FINISHING TOUCHES banner (img19) ---------- */
+        .ft-banner {
+            position: relative;
+            min-height: 480px;
+            margin-top: 60px;
+            padding: 80px var(--raave-line, 6%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: #000000 url("assets/images/jewelry_img/img36.png") center / cover no-repeat;
+        }
+        .ft-banner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0) 100%);
+        }
+        .ft-banner-content {
+            position: relative;
+            z-index: 2;
+        }
+        .ft-banner-content span {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .ft-banner-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(40px, 4.4vw, 70px);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+        .ft-banner-content p {
+            color: var(--gold);
+            font-size: clamp(18px, 1.5vw, 24px);
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        /* ---------- FOOTER: navbar er line e ---------- */
+        html body .footer {
+            padding-left: var(--raave-line, 6%) !important;
+            padding-right: var(--raave-line, 6%) !important;
+        }
+        html body .footer .footer-top-line,
+        html body .footer .footer-grid,
+        html body .footer .footer-bottom {
+            max-width: none !important;
+        }
+
+        /* ---------- TABLET ---------- */
+        @media (max-width: 1000px) {
+            .ft-grid { gap: 16px; margin-bottom: 16px; }
+            .ft-hero-video { width: 70%; }
+            .ip-play { left: 60%; }
+        }
+
+        /* ---------- MOBILE ---------- */
+        @media (max-width: 700px) {
+            .ft-hero {
+                height: auto;
+                min-height: 0;
+                padding: 100px var(--raave-line, 6%) 0;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .ft-hero-video {
+                position: relative;
+                width: calc(100% + 2 * var(--raave-line, 6%));
+                height: 420px;
+                margin: 40px calc(-1 * var(--raave-line, 6%)) 0;
+            }
+            .ft-hero-video::before {
+                background: linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0) 30%);
+            }
+            .ip-play {
+                top: auto;
+                bottom: 150px;
+                left: 50%;
+                font-size: 18px;
+            }
+            .ip-play-circle { width: 62px; height: 62px; font-size: 20px; }
+            .ft-gifts { padding-top: 55px; padding-bottom: 60px; }
+            .ft-title { margin-bottom: 35px; }
+            .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .ft-card.ft-big { grid-column: 1 / span 2; grid-row: auto; }
+            .ft-big .ft-card-image { aspect-ratio: 353 / 408; flex: 0 0 auto; }
+            .ft-banner { min-height: 380px; }
+        }
+    </style>
+    <script>
+        /* navbar er "Menu" kothay shuru (bam theke koto px) mepe --raave-line e rakhe:
+           page er sob lekha / card oi line theke shuru hoy */
+        (function () {
+            function setLine() {
+                var left = document.querySelector(".raave-header .header-left");
+                if (!left) return;
+                var l = Math.round(left.getBoundingClientRect().left);
+                if (l > 0) document.documentElement.style.setProperty("--raave-line", l + "px");
+            }
+            document.addEventListener("DOMContentLoaded", setLine);
+            window.addEventListener("load", function () { setLine(); setTimeout(setLine, 500); });
+            window.addEventListener("resize", setLine);
+        })();
+    </script>
+    <!-- ===== JEWELRY: filter bar + Gold/Diamond/Silver/Pearl title + See More ===== -->
+    <style>
+        .jw-filter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .jw-tabs { display: flex; flex-wrap: wrap; gap: 26px; }
+        .jw-tab {
+            padding: 4px 0;
+            border: 0;
+            border-bottom: 1px solid transparent;
+            background: transparent;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color .3s ease, border-color .3s ease;
+        }
+        .jw-tab:hover,
+        .jw-tab.is-active { color: var(--gold2); border-bottom-color: var(--gold2); }
+        .jw-filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 26px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            background: linear-gradient(180deg, #a57a3d 0%, #7a5626 100%);
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: filter .3s ease;
+        }
+        .jw-filter-btn:hover { filter: brightness(1.15); }
+        .jw-section + .jw-section { margin-top: 70px; }
+        .jw-section .ft-title {
+            text-transform: none;
+            letter-spacing: 1px;
+            margin-bottom: 36px;
+        }
+        .jw-section.is-hidden { display: none; }
+        .jw-more-wrap { display: flex; justify-content: center; margin-top: 30px; }
+        .jw-more {
+            padding: 12px 34px;
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            background: linear-gradient(180deg, #a57a3d 0%, #7a5626 100%);
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 15px;
+            letter-spacing: .5px;
+            transition: filter .3s ease, transform .3s ease;
+        }
+        .jw-more:hover { filter: brightness(1.15); transform: translateY(-2px); }
+        @media (max-width: 700px) {
+            .jw-filter { flex-direction: column; align-items: flex-start; }
+            .jw-tabs { gap: 14px 20px; }
+            .jw-tab, .jw-filter-btn { font-size: 15px; }
+            .jw-section + .jw-section { margin-top: 55px; }
+        }
+    </style>
+    <!-- ===== HERO FULL SCREEN VIDEO (midnight authority er video section er moto) =====
+         - Video pura hero jure (16:9, screen er ek pash theke onno pash)
+         - Upore bame "JEWELRY" lekha thake
+         - Video chalay assets/js/main.js (#videoContainer): muted play, loop,
+           niche Pause + Sound button
+         - Video change korte: data-video-src er file er nam bodlan -->
+    <style>
+        html body .ft-hero {
+            height: auto;
+            min-height: 600px;
+            aspect-ratio: 16 / 9;
+            align-items: center;
+        }
+        /* purono dan pasher video + majher Play Video button ar dekhabe na */
+        html body .ft-hero .ft-hero-video,
+        html body .ft-hero .ip-play {
+            display: none !important;
+        }
+        /* demo er moto full screen video, hero er pichone */
+        html body .ft-hero #videoContainer {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: #000000;
+            border: 0;
+            border-radius: 0;
+        }
+        /* bam pashe halka kalo, jate lekha sposto pora jay */
+        html body .ft-hero #videoContainer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.35) 32%, rgba(0, 0, 0, 0) 60%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 22%);
+        }
+        /* lekha video er upore */
+        html body .ft-hero .ft-hero-content {
+            z-index: 4;
+        }
+        @media (max-width: 700px) {
+            html body .ft-hero {
+                aspect-ratio: auto;
+                min-height: 560px;
+                padding-bottom: 90px;
+                justify-content: flex-end;
+            }
+            html body .ft-hero #videoContainer::after {
+                background: linear-gradient(0deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.45) 100%);
+            }
+        }
+    </style>
+</head>
+
+<body class="hero-page">
+    <header class="raave-header">
+        <div class="header-inner">
+            <!-- LEFT SIDE -->
+            <div class="header-left">
+                <button class="header-link" id="menuButton" type="button">
+                    <i class="fa-solid fa-bars"></i>
+                    <span>Menu</span>
+                </button>
+                <!-- <button class="header-link" id="searchButton" type="button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </button> -->
+                <a class="header-link" href="midnight__authoraty.html">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+            </div>
+            <!-- =============================================
+         CENTER LOGO - logo1.png
+    ============================================== -->
+            <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+            </a>
+            <!-- RIGHT SIDE -->
+            <div class="header-right">
+                <button aria-label="Wishlist" class="header-icon" type="button">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button aria-label="Shopping Bag" class="header-icon" type="button">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+                <a class="login-link" href="login.html">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Log In</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <div class="rx-overlay" id="menuOverlay">
+            <section class="rx-card">
+                <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- CONTENT + MENU LINKS -->
+                <div class="rx-content">
+                    <nav class="rx-links">
+                        <a class="rx-link" href="raave_website8.html">
+                            <span class="rx-num">01</span>
+                            <span class="rx-name">Art Of Gifting</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="midnight-authority2.html">
+                            <span class="rx-num">02</span>
+                            <span class="rx-name">Signature Dress</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                        <a class="rx-link" href="raave_website3.html">
+                            <span class="rx-num">03</span>
+                            <span class="rx-name">Private Access</span>
+                            <i class="fa-solid fa-arrow-right-long rx-arrow"></i>
+                        </a>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    <!-- =========================================================
+         01. HERO
+         Bame lekha, majhe Play Video, dane video (Jewelary Engraving.mp4)
+    ========================================================= -->
+    <section class="ft-hero" id="jewelryHero">
+        <div class="ft-hero-content">
+            <h1>Jewelry</h1>
+            <p>
+                Adorn Yourself With Pieces That
+                Speak Elegance, Confidence And Love.
+            </p>
+        </div>
+        <!-- PLAY VIDEO: click korle video cholbe / thambe -->
+        <button aria-label="Play video" class="ip-play" id="ipPlay" type="button">
+            <span class="ip-play-circle"><i class="fa-solid fa-play"></i></span>
+            <span class="ip-play-text">Play Video</span>
+        </button>
+        <div class="ft-hero-video">
+            <video id="ipVideo" src="assets/vedio/Jewelary%20Engraving.mp4" poster="assets/images/jewelry_img/Frame_intimate-pieces.png" muted loop playsinline preload="auto"></video>
+        </div>
+        <!-- =================================================
+             FULL SCREEN VIDEO (midnight authority er moto, LV style)
+             - Ekhon cholche: assets/vedio/jewelary.mp4 (data-video-src)
+             - Video change korte: data-video-src er file er nam bodlan
+             - Code: assets/js/main.js -> "VIDEO (FULL SCREEN, LV STYLE)"
+        ================================================== -->
+        <div class="video-container" id="videoContainer" data-video-id="mNUEAw_2v6A" data-video-poster="frame" data-video-src="assets/vedio/jewelary.mp4">
+            <!-- YOUTUBE PLAYER: main.js ekhane iframe boshabe -->
+            <div class="youtube-player">
+                <div id="youtubePlayer"></div>
+            </div>
+            <!-- KALO PORDA: YouTube er title/logo/button dheke rakhe -->
+            <div class="video-veil"></div>
+            <!-- NICHER HALKA SHADE: button gulo sposto dekhay -->
+            <div class="video-shade"></div>
+            <!-- CONTROLS (dan-niche) -->
+            <div class="video-controls">
+                <button aria-label="Pause video"
+                        class="video-control-btn"
+                        id="videoPlayPause"
+                        type="button">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+                <button aria-label="Turn sound on"
+                        class="video-control-btn"
+                        id="videoSound"
+                        type="button">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- =========================================================
+         02. JEWELRY: filter + Gold / Diamond / Silver / Pearl
+         Pichone: Frame_intimate-pieces.png, upore: img1 - img35 + img_10
+    ========================================================= -->
+    <section class="ft-gifts" id="gifts">
+        <!-- FILTER BAR -->
+        <div class="jw-filter">
+            <div class="jw-tabs">
+                <button class="jw-tab is-active" data-show="all" type="button">View All</button>
+                <button class="jw-tab" data-show="gold" type="button">Necklaces and Pendants</button>
+                <button class="jw-tab" data-show="diamond" type="button">Earrings</button>
+                <button class="jw-tab" data-show="silver" type="button">Bracelets</button>
+                <button class="jw-tab" data-show="pearl" type="button">Ring</button>
+            </div>
+            <button class="jw-filter-btn" type="button">
+                Filter <i class="fa-solid fa-filter"></i>
+            </button>
+        </div>
+        <!-- ===== GOLD ===== -->
+        <div class="jw-section" id="gold">
+        <h2 class="ft-title">Gold</h2>
+        <div class="ft-grid">
+            <article class="ft-card ft-big">
+                <div class="ft-card-image">
+                    <img alt="Robes" src="assets/images/jewelry_img/img1.png" />
+                </div>
+                <h3>Robes</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Silk Scrunchie" src="assets/images/jewelry_img/img2.png" />
+                </div>
+                <h3>Silk Scrunchie</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Pearl Hair Clip" src="assets/images/jewelry_img/img3.png" />
+                </div>
+                <h3>Pearl Hair Clip</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Luxury Claw Clip" src="assets/images/jewelry_img/img4.png" />
+                </div>
+                <h3>Luxury Claw Clip</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Silk Eye Mask" src="assets/images/jewelry_img/img5.png" />
+                </div>
+                <h3>Silk Eye Mask</h3>
+            </article>
+        </div>
+        <div class="ft-grid">
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Crystal Hairpin" src="assets/images/jewelry_img/img6.png" />
+                </div>
+                <h3>Crystal Hairpin</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Crystal Hairpin" src="assets/images/jewelry_img/img7.png" />
+                </div>
+                <h3>Crystal Hairpin</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Satin Beauty Pouch" src="assets/images/jewelry_img/img8.png" />
+                </div>
+                <h3>Satin Beauty Pouch</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Pearl Necklace" src="assets/images/jewelry_img/img9.png" />
+                </div>
+                <h3>Pearl Necklace</h3>
+            </article>
+        </div>
+        <div class="jw-more-wrap">
+            <a class="jw-more" href="#gold">See More</a>
+        </div>
+        </div>
+        <!-- ===== DIAMOND ===== -->
+        <div class="jw-section" id="diamond">
+        <h2 class="ft-title">Diamond</h2>
+        <div class="ft-grid">
+            <article class="ft-card ft-big">
+                <div class="ft-card-image">
+                    <img alt="Blazer Dresses" src="assets/images/jewelry_img/img_10.png" />
+                </div>
+                <h3>Blazer Dresses</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Crystal Bracelet" src="assets/images/jewelry_img/img10.png" />
+                </div>
+                <h3>Crystal Bracelet</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Satin Beauty Pouch" src="assets/images/jewelry_img/img11.png" />
+                </div>
+                <h3>Satin Beauty Pouch</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Elegant Hair Comb" src="assets/images/jewelry_img/img12.png" />
+                </div>
+                <h3>Elegant Hair Comb</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Layered Bracelet" src="assets/images/jewelry_img/img13.png" />
+                </div>
+                <h3>Layered Bracelet</h3>
+            </article>
+        </div>
+        <div class="ft-grid">
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Beauty Essentials" src="assets/images/jewelry_img/img14.png" />
+                </div>
+                <h3>Beauty Essentials</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Luxury Lipstick" src="assets/images/jewelry_img/img15.png" />
+                </div>
+                <h3>Luxury Lipstick</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Gift Box" src="assets/images/jewelry_img/img16.png" />
+                </div>
+                <h3>Gift Box</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Gift Box" src="assets/images/jewelry_img/img17.png" />
+                </div>
+                <h3>Gift Box</h3>
+            </article>
+        </div>
+        <div class="jw-more-wrap">
+            <a class="jw-more" href="#diamond">See More</a>
+        </div>
+        </div>
+        <!-- ===== SILVER ===== -->
+        <div class="jw-section" id="silver">
+        <h2 class="ft-title">Silver</h2>
+        <div class="ft-grid">
+            <article class="ft-card ft-big">
+                <div class="ft-card-image">
+                    <img alt="Blazer Dresses" src="assets/images/jewelry_img/img18.png" />
+                </div>
+                <h3>Blazer Dresses</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Crystal Bracelet" src="assets/images/jewelry_img/img19.png" />
+                </div>
+                <h3>Crystal Bracelet</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Satin Beauty Pouch" src="assets/images/jewelry_img/img20.png" />
+                </div>
+                <h3>Satin Beauty Pouch</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Elegant Hair Comb" src="assets/images/jewelry_img/img21.png" />
+                </div>
+                <h3>Elegant Hair Comb</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Layered Bracelet" src="assets/images/jewelry_img/img22.png" />
+                </div>
+                <h3>Layered Bracelet</h3>
+            </article>
+        </div>
+        <div class="ft-grid">
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Beauty Essentials" src="assets/images/jewelry_img/img23.png" />
+                </div>
+                <h3>Beauty Essentials</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Luxury Lipstick" src="assets/images/jewelry_img/img24.png" />
+                </div>
+                <h3>Luxury Lipstick</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Gift Box" src="assets/images/jewelry_img/img25.png" />
+                </div>
+                <h3>Gift Box</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Gift Box" src="assets/images/jewelry_img/img26.png" />
+                </div>
+                <h3>Gift Box</h3>
+            </article>
+        </div>
+        <div class="jw-more-wrap">
+            <a class="jw-more" href="#silver">See More</a>
+        </div>
+        </div>
+        <!-- ===== PEARL ===== -->
+        <div class="jw-section" id="pearl">
+        <h2 class="ft-title">Pearl</h2>
+        <div class="ft-grid">
+            <article class="ft-card ft-big">
+                <div class="ft-card-image">
+                    <img alt="Blazer Dresses" src="assets/images/jewelry_img/img27.png" />
+                </div>
+                <h3>Blazer Dresses</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Crystal Bracelet" src="assets/images/jewelry_img/img28.png" />
+                </div>
+                <h3>Crystal Bracelet</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Satin Beauty Pouch" src="assets/images/jewelry_img/img29.png" />
+                </div>
+                <h3>Satin Beauty Pouch</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Elegant Hair Comb" src="assets/images/jewelry_img/img30.png" />
+                </div>
+                <h3>Elegant Hair Comb</h3>
+            </article>
+            <article class="ft-card">
+                <div class="ft-card-image">
+                    <img alt="Layered Bracelet" src="assets/images/jewelry_img/img31.png" />
+                </div>
+                <h3>Layered Bracelet</h3>
+            </article>
+        </div>
+        <div class="ft-grid">
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Beauty Essentials" src="assets/images/jewelry_img/img32.png" />
+                </div>
+                <h3>Beauty Essentials</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Luxury Lipstick" src="assets/images/jewelry_img/img33.png" />
+                </div>
+                <h3>Luxury Lipstick</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Gift Box" src="assets/images/jewelry_img/img34.png" />
+                </div>
+                <h3>Gift Box</h3>
+            </article>
+            <article class="ft-card ft-tall">
+                <div class="ft-card-image">
+                    <img alt="Gift Box" src="assets/images/jewelry_img/img35.png" />
+                </div>
+                <h3>Gift Box</h3>
+            </article>
+        </div>
+        <div class="jw-more-wrap">
+            <a class="jw-more" href="#pearl">See More</a>
+        </div>
+        </div>
+    </section>
+    <!-- =========================================================
+         03. FINISHING TOUCHES banner (img36.png)
+    ========================================================= -->
+    <section class="ft-banner">
+        <div class="ft-banner-content">
+            <span>Raave</span>
+            <h2>
+                Finishing<br />
+                Touches
+            </h2>
+            <p>It's not just an accessory,<br />it's a feeling.</p>
+        </div>
+    </section>
+    <footer class="footer" id="footer">
+        <!-- TOP DECORATION -->
+        <div class="footer-top-line">
+            <span></span>
+            <i>✦</i>
+            <span></span>
+        </div>
+        <div class="footer-grid">
+            <!-- =================================================
+         HELP
+    ================================================== -->
+            <div class="footer-column">
+                <h3>HELP</h3>
+                <p class="footer-help-text">
+                    You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                </p>
+                <a href="Ravve_website4.html">
+                    <i class="fa-regular fa-circle-question"></i>
+                    Faq's
+                </a>
+                <a href="raave_website9.html">
+                    <i class="fa-solid fa-cube"></i>
+                    Product care
+                </a>
+                <a href="raave_website10.html">
+                    <i class="fa-solid fa-headphones"></i>
+                    Client Care
+                </a>
+            </div>
+            <!-- =================================================
+         SERVICE
+    ================================================== -->
+            <div class="footer-column">
+                <h3>SERVICE</h3>
+                <a href="raave_website2.html">
+                    <i class="fa-regular fa-user"></i>
+                    Private Consultation
+                </a>
+                <a href="raave_website8.html">
+                    <i class="fa-solid fa-gift"></i>
+                    Art Of Gifting
+                </a>
+                <a href="raave_website3.html">
+                    <i class="fa-solid fa-key"></i>
+                    Private Access
+                </a>
+            </div>
+            <!-- =================================================
+         ABOUT US
+    ================================================== -->
+            <div class="footer-column">
+                <!-- <h3>
+                    <u>
+                        ABOUT US
+                    </u>
+                </h3> -->
+                <h3>
+                    <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                        <u>ABOUT US</u>
+                    </a>
+                </h3>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-map"></i>
+                    Our Story
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-solid fa-lines-leaning"></i>
+                    Behind the Brand
+                </a>
+                <a href="#" onclick="return false;">
+                    <i class="fa-regular fa-newspaper"></i>
+                    Journal
+                </a>
+            </div>
+            <!-- =================================================
+         EMAIL SIGN UP
+    ================================================== -->
+            <div class="footer-column email-column">
+                <h3>EMAIL SIGN UP</h3>
+                <!-- <p>
+                    <u>
+                        Sign up
+                    </u>
+                    for Raave emails and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p> -->
+                <p>
+                    <a href="email1.html" class="footer-hover-link">Sign up</a>
+                    for Raave
+                    <a href="email1.html" class="footer-hover-link">emails</a>
+                    and
+                    <br />
+                    receive the latest news from
+                    <br />
+                    the exclusive online pre-
+                    <br />
+                    launches and new collections
+                </p>
+                <button aria-controls="followSocial"
+                        aria-expanded="false"
+                        class="follow-toggle"
+                        id="followToggle"
+                        type="button">Follow Us</button>
+            </div>
+        </div>
+        <div class="footer-social" id="followSocial" hidden>
+            <button aria-label="Close Follow Us" class="follow-close" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a aria-label="Instagram"
+                   href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a aria-label="Facebook"
+                   href="https://www.facebook.com/profile.php?id=61585353377336"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a aria-label="YouTube"
+                   href="https://www.youtube.com/@CustomizeYourLifestyle"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+                <a aria-label="LinkedIn"
+                   href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                   rel="noopener noreferrer"
+                   target="_blank">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+        <!-- =================================================
+     FOOTER BOTTOM
+    ================================================== -->
+        <div class="footer-bottom">
+            <!-- <p>© International English</p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p> -->
+            <p>
+                <i class="fa-solid fa-globe"></i>
+                International (English)
+            </p>
+            <p>© 2026 Raave Life. All Rights Reserved.</p>
+            <div>
+                <a href="home.html#footer">Sitemap</a>
+                <a href="home.html#footer">Legal &amp; Privacy</a>
+                <a href="home.html#footer">Cookies</a>
+            </div>
+        </div>
+        <!-- Developer Credit -->
+        <div class="developer-credit">
+            <span>Designed &amp; Developed by</span>
+            <a class="developer-name"
+               href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+               rel="noopener noreferrer"
+               target="_blank">Md. Tajuddin</a>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/raave-final-fixes.js" defer></script>
+        <script>
+            /* PLAY VIDEO button: video chalu / bondho (shuru te muted autoplay) */
+            (function () {
+                var v = document.getElementById("ipVideo");
+                var btn = document.getElementById("ipPlay");
+                if (!v || !btn) return;
+                var icon = btn.querySelector("i");
+                var text = btn.querySelector(".ip-play-text");
+                function show(playing) {
+                    btn.classList.toggle("is-playing", playing);
+                    icon.className = playing ? "fa-solid fa-pause" : "fa-solid fa-play";
+                    text.textContent = playing ? "Pause Video" : "Play Video";
+                    btn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+                }
+                v.addEventListener("play", function () { show(true); });
+                v.addEventListener("pause", function () { show(false); });
+                var p = v.play(); if (p && p.catch) p.catch(function () { show(false); });
+                btn.addEventListener("click", function () {
+                    if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+                    else { v.pause(); }
+                });
+            })();
+        </script>
+        <script>
+            /* Menu: close overlay when a menu link is clicked */
+            (function () {
+                document.querySelectorAll(".rx-link").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        var o = document.getElementById("menuOverlay");
+                        if (o) o.classList.remove("active");
+                        document.body.classList.remove("no-scroll");
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* NAVBAR "Menu" chaple: manu_bar.html (Evening Authority) page e jabe - home.html er moto */
+            document.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                if (window.mbxGo) { mbxGo("manu_bar.html", "fwd", null); } else { window.location.href = "manu_bar.html"; }
+            }, true);
+        </script>
+        <script>
+            /* MENU THEKE FERA: "Menu" chaple ei page er thikana mone rakhe, manu_bar er X chaple ekhane-i fire ashbe */
+            window.addEventListener("click", function (e) {
+                var btn = e.target.closest ? e.target.closest("#menuButton") : null;
+                if (!btn) return;
+                try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
+            }, true);
+        </script>
+        <script>
+            /* FILTER TAB: click korle oi tab sonali (active) hoy */
+            (function () {
+                var tabs = document.querySelectorAll(".jw-tab");
+                tabs.forEach(function (tab) {
+                    tab.addEventListener("click", function () {
+                        tabs.forEach(function (x) { x.classList.toggle("is-active", x === tab); });
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* purono dan pasher video (ipVideo) lukano, tai ota bondho kore dei
+               (net er data bache, shudhu full screen video chole) */
+            (function () {
+                var old = document.getElementById("ipVideo");
+                if (!old) return;
+                old.pause();
+                old.removeAttribute("src");
+                old.load();
+            })();
+        </script>
+    </body>
+
+</html>
