@@ -1383,6 +1383,80 @@
             window.addEventListener("resize", setLine);
         })();
     </script>
+    <!-- ===== CHOOSE THE PERFECT GIFT: 4 ta video te click korle nijer page e jabe =====
+         card 01 -> intimate_pieces.html, card 02 -> jewelry.html,
+         card 03 -> perfume.html, card 04 -> finishing_touches.html
+         Mouse nile: hat (pointer) cursor + halka kalo + "View Collection" lekha -->
+    <style>
+        html body #gifts .gift-card .gift-image {
+            cursor: pointer;
+        }
+        html body #gifts .gift-card .gift-image > .gift-video {
+            transition: transform .6s ease;
+        }
+        html body #gifts .gift-card:hover .gift-image > .gift-video {
+            transform: scale(1.05);
+        }
+        html body #gifts .gift-card .gift-image::after {
+            content: "View Collection";
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.35);
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 18px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 6px;
+            opacity: 0;
+            transition: opacity .35s ease;
+            pointer-events: none;
+        }
+        html body #gifts .gift-card:hover .gift-image::after {
+            opacity: 1;
+        }
+        html body #gifts .gift-card h3 {
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        /* 4 ta video (ar card er nam) e click korle oi page e jabe (page bodlanor animation shoho) */
+        document.addEventListener("DOMContentLoaded", function () {
+            var pages = {
+                "card-one": "intimate_pieces.html",
+                "card-two": "jewelry.html",
+                "card-three": "perfume.html",
+                "card-four": "finishing_touches.html"
+            };
+            document.querySelectorAll("#gifts .gift-card").forEach(function (card) {
+                var box = card.querySelector(".gift-image");
+                if (!box) return;
+                var url = null;
+                Object.keys(pages).forEach(function (k) { if (box.classList.contains(k)) url = pages[k]; });
+                if (!url) return;
+                function go() {
+                    if (window.mbxGo) { window.mbxGo(url, "fwd", null); } else { window.location.href = url; }
+                }
+                box.addEventListener("click", go);
+                var title = card.querySelector("h3");
+                if (title) title.addEventListener("click", go);
+            });
+        });
+    </script>
+    <!-- ===== 4 ta video te "View Collection" lekha ar halka kalo dekhabe na
+         (click korle page e jawa + hat cursor + halka zoom thakbe) ===== -->
+    <style>
+        html body #gifts .gift-card .gift-image::after,
+        html body #gifts .gift-card:hover .gift-image::after {
+            content: none !important;
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body class="hero-page">
