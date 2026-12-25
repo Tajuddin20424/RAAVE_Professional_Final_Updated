@@ -843,6 +843,24 @@
                 html body #home .hero-content h1 { -webkit-text-stroke: 0.6px rgba(24, 18, 12, 0.9); }
             }
         </style>
+        <!-- ===== NAVBAR aro uchu (niche'r dike) =====
+             Navbar 92px -> 110px (kalo ongsho niche'r dike boro), logo majhkhane thake -->
+        <style>
+            html body .raave-header {
+                height: 110px !important;
+            }
+            html body .raave-header .main-logo {
+                height: 110px !important;
+            }
+            @media (max-width: 992px) {
+                html body .raave-header { height: 92px !important; }
+                html body .raave-header .main-logo { height: 92px !important; }
+            }
+            @media (max-width: 700px) {
+                html body .raave-header { height: 80px !important; }
+                html body .raave-header .main-logo { height: 80px !important; }
+            }
+        </style>
     </head>
     <body class="bg-[#080808] text-white">
         <header class="raave-header">

@@ -767,6 +767,124 @@
             }
         }
     </style>
+    <!-- ===== INTIMATE LUXURY: chobir banner er jaygay VIDEO (intimate_prices1.mp4) =====
+         - Perfume page er Velvet Hour / Crisp Horizon / More Than A Fragrance er moto (eki class: pf-vsec)
+         - Purono chobir banner (img11.png) ar dekhabe na -->
+    <style>
+        html body .ip-luxury {
+            display: none !important;
+        }
+        /* ---------- VIDEO SECTION (hero er video er moto, full screen 16:9) ---------- */
+        .pf-vsec {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 520px;
+            padding: 80px var(--raave-line, 6%);
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: #000000;
+        }
+        .pf-video {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            background: #000000;
+        }
+        .pf-video video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        /* kalo porda: video cholle dhire dhire soray */
+        .pf-veil {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: #000000;
+            opacity: 1;
+            pointer-events: none;
+            transition: opacity 0.1s linear;
+        }
+        .pf-video.is-clear .pf-veil { opacity: 0; transition: opacity 0.8s ease; }
+        .pf-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0) 60%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 40%);
+        }
+        /* Pause (bam-niche) + Sound (dan-niche) */
+        .pf-controls {
+            position: absolute;
+            left: clamp(18px, 4vw, 60px);
+            right: clamp(18px, 4vw, 60px);
+            bottom: clamp(18px, 6vh, 60px);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .pf-video.is-ready .pf-controls { opacity: 1; visibility: visible; }
+        .pf-btn {
+            pointer-events: auto;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #ffffff;
+            font-size: 17px;
+            cursor: pointer;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .pf-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ddb477; }
+        /* Pause button bame thake, tai lekha ektu upore */
+        .pf-vsec-content {
+            position: relative;
+            z-index: 4;
+            max-width: 560px;
+            margin-bottom: 60px;
+        }
+        .pf-vsec-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(30px, 2.8vw, 46px);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .pf-vsec-content p {
+            color: #e6e6e6;
+            font-size: clamp(15px, 1.1vw, 18px);
+            line-height: 1.5;
+        }
+        @media (max-width: 700px) {
+            .pf-vsec {
+                aspect-ratio: auto;
+                min-height: 520px;
+                padding: 80px var(--raave-line, 6%) 40px;
+            }
+            .pf-vsec-content { margin-bottom: 50px; }
+            .pf-controls { left: 16px; right: 16px; bottom: 16px; }
+            .pf-btn { width: 36px; height: 36px; font-size: 15px; }
+        }
+    </style>
 </head>
 
 <body class="hero-page">
@@ -1012,6 +1130,30 @@
             <p>Because you deserve to feel extraordinary.</p>
         </div>
     </section>
+    <!-- =========================================================
+         VIDEO SECTION: full screen video (intimate_prices1.mp4) + lekha
+         - Hero er video er moto: muted play, loop, niche Pause + Sound
+         - Video change korte: data-src er file er nam bodlan
+    ========================================================= -->
+    <section class="pf-vsec">
+        <div class="pf-video" data-src="assets/vedio/intimate_prices1.mp4">
+            <video muted loop playsinline preload="metadata"></video>
+            <div class="pf-veil"></div>
+            <div class="pf-shade"></div>
+            <div class="pf-controls">
+                <button aria-label="Pause video" class="pf-btn pf-pause" type="button">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+                <button aria-label="Turn sound on" class="pf-btn pf-sound" type="button">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div class="pf-vsec-content">
+            <h2>Intimate Luxury</h2>
+            <p>Because you deserve to feel extraordinary.</p>
+        </div>
+    </section>
     <footer class="footer" id="footer">
         <!-- TOP DECORATION -->
         <div class="footer-top-line">
@@ -1244,6 +1386,54 @@
                 old.pause();
                 old.removeAttribute("src");
                 old.load();
+            })();
+        </script>
+        <script>
+            /* VIDEO SECTION (Intimate Luxury): hero er video er moto
+               - screen e ashle muted play, loop; screen theke gele thame
+               - Pause / Play button + Sound on / off button */
+            (function () {
+                document.querySelectorAll(".pf-video").forEach(function (box) {
+                    var v = box.querySelector("video");
+                    var pauseBtn = box.querySelector(".pf-pause");
+                    var soundBtn = box.querySelector(".pf-sound");
+                    var userPaused = false;
+                    v.src = box.getAttribute("data-src");
+                    v.muted = true;
+
+                    function setPauseIcon() {
+                        var paused = v.paused;
+                        pauseBtn.querySelector("i").className = paused ? "fa-solid fa-play" : "fa-solid fa-pause";
+                        pauseBtn.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+                    }
+                    function setSoundIcon() {
+                        soundBtn.querySelector("i").className = v.muted ? "fa-solid fa-volume-xmark" : "fa-solid fa-volume-high";
+                        soundBtn.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
+                    }
+                    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+                    v.addEventListener("loadeddata", function () { box.classList.add("is-ready"); });
+                    v.addEventListener("playing", function () { box.classList.add("is-clear"); setPauseIcon(); });
+                    v.addEventListener("pause", setPauseIcon);
+
+                    pauseBtn.addEventListener("click", function () {
+                        if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+                    });
+                    soundBtn.addEventListener("click", function () {
+                        v.muted = !v.muted;
+                        setSoundIcon();
+                        if (!v.muted && v.paused) { userPaused = false; play(); }
+                    });
+
+                    if ("IntersectionObserver" in window) {
+                        new IntersectionObserver(function (entries) {
+                            entries.forEach(function (en) {
+                                if (en.isIntersecting) { if (!userPaused) play(); }
+                                else if (!v.paused) { v.pause(); }
+                            });
+                        }, { threshold: 0.25 }).observe(box);
+                    } else { play(); }
+                });
             })();
         </script>
     </body>

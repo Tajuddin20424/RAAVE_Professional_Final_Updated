@@ -914,6 +914,14 @@
             }
         }
     </style>
+    <!-- ===== MORE THAN A FRAGRANCE: chobir banner er jaygay VIDEO (perfumes4.mp4) =====
+         - Velvet Hour / Crisp Horizon er video section er moto (eki class: pf-vsec)
+         - Purono chobir banner (img28.png) ar dekhabe na -->
+    <style>
+        html body .ft-banner.pf-banner {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body class="hero-page">
@@ -1286,6 +1294,30 @@
         </div>
     </section>
     <!-- =========================================================
+         VIDEO SECTION 3: full screen video (perfumes4.mp4) + lekha
+         - Hero er video er moto: muted play, loop, niche Pause + Sound
+         - Video change korte: data-src er file er nam bodlan
+    ========================================================= -->
+    <section class="pf-vsec">
+        <div class="pf-video" data-src="https://media.githubusercontent.com/media/Tajuddin20424/RAAVE_Professional_Final_Updated/main/assets/vedio/perfumes4.mp4">
+            <video muted loop playsinline preload="metadata"></video>
+            <div class="pf-veil"></div>
+            <div class="pf-shade"></div>
+            <div class="pf-controls">
+                <button aria-label="Pause video" class="pf-btn pf-pause" type="button">
+                    <i class="fa-solid fa-pause"></i>
+                </button>
+                <button aria-label="Turn sound on" class="pf-btn pf-sound" type="button">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div class="pf-vsec-content">
+            <h2>More Than A Fragrance</h2>
+            <p>A feeling that stays with you.</p>
+        </div>
+    </section>
+    <!-- =========================================================
          06. RAAVE lekha + Read More
     ========================================================= -->
     <section class="pf-about">
@@ -1556,6 +1588,40 @@
                     var open = box.classList.toggle("is-open");
                     btn.textContent = open ? "Read Less" : "Read More";
                 });
+            })();
+        </script>
+        <script>
+            /* VIDEO BACKUP: GitHub er link e video na thakle (push kora na hole)
+               nijer folder theke chalay: assets/vedio/<file er nam> */
+            (function () {
+                document.querySelectorAll(".pf-video video, #videoContainer").forEach(function (el) {
+                    if (el.id === "videoContainer") {
+                        var src = el.getAttribute("data-video-src") || "";
+                        if (src.indexOf("http") !== 0) return;
+                        var t = setInterval(function () {
+                            var v = el.querySelector("video");
+                            if (!v) return;
+                            clearInterval(t);
+                            addBackup(v);
+                        }, 300);
+                        setTimeout(function () { clearInterval(t); }, 15000);
+                        return;
+                    }
+                    addBackup(el);
+                });
+                function addBackup(v) {
+                    function fix() {
+                        if (v.__raaveBackup) return;
+                        var src = v.currentSrc || v.src || "";
+                        if (src.indexOf("http") !== 0 || src.indexOf(location.host) !== -1) return;
+                        v.__raaveBackup = true;
+                        v.src = "assets/vedio/" + src.split("/").pop();
+                        v.muted = true;
+                        var p = v.play(); if (p && p.catch) p.catch(function () {});
+                    }
+                    v.addEventListener("error", fix);
+                    if (v.error) fix();
+                }
             })();
         </script>
     </body>
