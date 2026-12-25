@@ -719,6 +719,46 @@
             }
         }
     </style>
+    <!-- ===== HERO VIDEO er lekha: "Crisp Horizon" video section er moto =====
+         - Lekha bam-niche (Pause button er upore), eki size + eki jayga
+         - Boro lekha: 30px - 46px, choto lekha: 15px - 18px -->
+    <style>
+        html body .ft-hero {
+            padding-top: 80px !important;
+            padding-bottom: 80px !important;
+            align-items: flex-end !important;
+        }
+        html body .ft-hero .ft-hero-content {
+            max-width: 560px !important;
+            margin-bottom: 60px !important;
+            padding-bottom: 0 !important;
+        }
+        html body .ft-hero .ft-hero-content h1 {
+            font-size: clamp(30px, 2.8vw, 46px) !important;
+            font-weight: 400 !important;
+            line-height: 1.15 !important;
+            letter-spacing: 0.5px !important;
+            text-transform: none !important;
+            margin-bottom: 16px !important;
+        }
+        html body .ft-hero .ft-hero-content p {
+            max-width: none !important;
+            color: #e6e6e6;
+            font-size: clamp(15px, 1.1vw, 18px) !important;
+            line-height: 1.5 !important;
+        }
+        @media (max-width: 700px) {
+            html body .ft-hero {
+                padding-top: 80px !important;
+                padding-bottom: 40px !important;
+                justify-content: flex-end !important;
+                align-items: flex-start !important;
+            }
+            html body .ft-hero .ft-hero-content {
+                margin-bottom: 50px !important;
+            }
+        }
+    </style>
 </head>
 
 <body class="hero-page">
