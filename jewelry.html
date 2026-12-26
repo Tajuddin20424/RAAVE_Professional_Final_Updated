@@ -942,6 +942,237 @@
             .pf-btn { width: 36px; height: 36px; font-size: 15px; }
         }
     </style>
+    <!-- ===== FILTER PANEL (Louis Vuitton er moto, RAAVE er kalo + sonali rong e) =====
+         - "Filter" button 4 dike gol (pill shape)
+         - Click korle dan dik theke panel ashe: Collections / Metal / Gender (khule / bondho hoy)
+         - "Show products" chaple: Metal e je gulo tick, shudhu oi section (Gold / Diamond / Silver / Pearl) dekhay -->
+    <style>
+        /* ---------- Filter button: 4 dike gol ---------- */
+        html body .jw-filter-btn {
+            border-radius: 999px !important;
+            padding: 11px 30px !important;
+        }
+        /* ---------- See More button gula: 4 dike gol ---------- */
+        html body .jw-more {
+            border-radius: 999px !important;
+            padding: 12px 40px !important;
+        }
+
+        /* ---------- kalo porda + panel ---------- */
+        .jf-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 6000;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .jf-overlay.active { visibility: visible; pointer-events: auto; }
+        .jf-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            opacity: 0;
+            transition: opacity .45s ease;
+        }
+        .jf-overlay.active .jf-backdrop { opacity: 1; }
+        .jf-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(640px, 100%);
+            display: flex;
+            flex-direction: column;
+            padding: 48px 60px 36px;
+            background: radial-gradient(circle at 30% 20%, #1d160f 0%, #100d09 45%, #080808 100%);
+            border-left: 1px solid rgba(200, 154, 93, 0.35);
+            box-shadow: -30px 0 80px rgba(0, 0, 0, 0.6);
+            transform: translateX(100%);
+            transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+        }
+        .jf-overlay.active .jf-panel { transform: none; }
+
+        .jf-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        .jf-head h3 {
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        .jf-close {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(200, 154, 93, 0.45);
+            border-radius: 50%;
+            background: transparent;
+            color: #ffffff;
+            font-size: 17px;
+            cursor: pointer;
+            transition: background .3s ease, color .3s ease, transform .3s ease;
+        }
+        .jf-close:hover { background: var(--gold); color: #080808; transform: rotate(90deg); }
+
+        .jf-body { flex: 1 1 auto; overflow-y: auto; }
+
+        /* ---------- Collections / Metal / Gender ---------- */
+        .jf-group { border-bottom: 1px solid rgba(200, 154, 93, 0.25); }
+        .jf-group:first-child { border-top: 1px solid rgba(200, 154, 93, 0.25); }
+        .jf-toggle {
+            width: 100%;
+            padding: 26px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 0;
+            background: transparent;
+            color: #f3efe9;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 20px;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: color .3s ease;
+        }
+        .jf-toggle:hover,
+        .jf-group.open .jf-toggle { color: var(--gold2); }
+        .jf-toggle i { font-size: 14px; color: var(--gold); transition: transform .35s ease; }
+        .jf-group.open .jf-toggle i { transform: rotate(180deg); }
+        .jf-options {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+        }
+        .jf-group.open .jf-options { max-height: 700px; }
+        .jf-options-inner { padding: 4px 4px 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+        /* chip (Collections / Gender): gol tick-ghor + lekha, halka box */
+        .jf-option {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 18px 10px 14px;
+            border: 1px solid rgba(200, 154, 93, 0.18);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.04);
+            color: #d9d4cd;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: border-color .25s ease, background .25s ease, color .25s ease;
+        }
+        .jf-option input { position: absolute; opacity: 0; pointer-events: none; }
+        /* gol ghor: faka thakbe, click korle sonali hoye tick mark uthbe */
+        .jf-check {
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+            border: 1px solid #d9d4cd;
+            border-radius: 50%;
+            background: transparent;
+            position: relative;
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .jf-check i { display: none !important; }
+        .jf-check::before { content: none !important; }
+        .jf-check::after {
+            content: "" !important;
+            position: absolute;
+            inset: auto;
+            left: 6.5px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid #0b0907;
+            border-width: 0 2px 2px 0;
+            border-radius: 0;
+            background: transparent !important;
+            transform: rotate(45deg) scale(0);
+            transition: transform .25s ease;
+        }
+        .jf-option:hover { border-color: rgba(200, 154, 93, 0.5); color: #ffffff; }
+        .jf-option:hover .jf-check { border-color: var(--gold); }
+        .jf-option:has(input:checked) { border-color: var(--gold); background: rgba(200, 154, 93, 0.12); color: #ffffff; }
+        .jf-option input:checked + .jf-check { border-color: var(--gold); background: var(--gold); }
+        .jf-option input:checked + .jf-check::after { transform: rotate(45deg) scale(1); }
+
+        /* Metal: rong er card (4 ta pashapashi) */
+        .jf-swatches {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .jf-swatch {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 7px 7px 10px;
+            border: 1px solid rgba(200, 154, 93, 0.2);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #d9d4cd;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: border-color .25s ease, transform .25s ease, color .25s ease;
+        }
+        .jf-swatch input { position: absolute; opacity: 0; pointer-events: none; }
+        .jf-swatch .jf-color { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 2px; }
+        .jf-swatch:hover { border-color: rgba(200, 154, 93, 0.6); transform: translateY(-2px); color: #ffffff; }
+        .jf-swatch:has(input:checked) { border-color: var(--gold2); color: #ffffff; box-shadow: 0 0 0 1px var(--gold2); }
+        .jf-c-gold    { background: linear-gradient(135deg, #c9a24c 0%, #e8cd85 45%, #f6e8bd 60%, #d7b064 100%); }
+        .jf-c-diamond { background: linear-gradient(135deg, #f4f6f8 0%, #ffffff 35%, #cfd6de 55%, #ffffff 75%, #e3e8ee 100%); }
+        .jf-c-silver  { background: linear-gradient(90deg, #a9a9a9 0%, #d6d6d6 45%, #f2f2f2 70%, #bdbdbd 100%); }
+        .jf-c-pearl   { background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f6eee6 35%, #e8d9cc 70%, #d9c6b6 100%); }
+
+        /* ---------- niche: Clear all + Show products ---------- */
+        .jf-foot { padding-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+        .jf-show {
+            width: 100%;
+            padding: 18px 24px;
+            border: 1px solid var(--gold);
+            border-radius: 999px;
+            background: linear-gradient(180deg, #a57a3d 0%, #7a5626 100%);
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: filter .3s ease, transform .3s ease;
+        }
+        .jf-show:hover { filter: brightness(1.15); transform: translateY(-2px); }
+        .jf-clear {
+            align-self: center;
+            border: 0;
+            background: transparent;
+            color: #bcb5ad;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: 15px;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            cursor: pointer;
+        }
+        .jf-clear:hover { color: var(--gold2); }
+
+        html.jf-lock, html.jf-lock body { overflow: hidden; }
+
+        @media (max-width: 700px) {
+            .jf-panel { padding: 32px 24px 24px; }
+            .jf-head { margin-bottom: 26px; }
+            .jf-head h3 { font-size: 22px; }
+            .jf-toggle { padding: 20px 2px; font-size: 18px; }
+            .jf-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+    </style>
 </head>
 
 <body class="hero-page">
@@ -1378,6 +1609,54 @@
             <p>It's not just an accessory,<br />it's a feeling.</p>
         </div>
     </section>
+    <!-- =========================================================
+         FILTER PANEL ("Filter" button e click korle dan dik theke ashe)
+    ========================================================= -->
+    <div class="jf-overlay" id="jfOverlay" aria-hidden="true">
+        <div class="jf-backdrop"></div>
+        <aside class="jf-panel" role="dialog" aria-modal="true" aria-label="Show filters">
+            <div class="jf-head">
+                <h3>Show filters</h3>
+                <button aria-label="Close filters" class="jf-close" id="jfClose" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="jf-body">
+                <div class="jf-group open">
+                    <button class="jf-toggle" type="button">Collections <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="jf-options"><div class="jf-options-inner">
+                        <label class="jf-option"><input type="checkbox" name="collection" value="necklaces" /><span class="jf-check"></span>Necklaces and Pendants</label>
+                        <label class="jf-option"><input type="checkbox" name="collection" value="earrings" /><span class="jf-check"></span>Earrings</label>
+                        <label class="jf-option"><input type="checkbox" name="collection" value="bracelets" /><span class="jf-check"></span>Bracelets</label>
+                        <label class="jf-option"><input type="checkbox" name="collection" value="rings" /><span class="jf-check"></span>Ring</label>
+                    </div></div>
+                </div>
+                <div class="jf-group open">
+                    <button class="jf-toggle" type="button">Metal <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="jf-options"><div class="jf-options-inner">
+                        <div class="jf-swatches">
+                            <label class="jf-swatch"><input type="checkbox" name="metal" value="gold" /><span class="jf-color jf-c-gold"></span>Gold</label>
+                            <label class="jf-swatch"><input type="checkbox" name="metal" value="diamond" /><span class="jf-color jf-c-diamond"></span>Diamond</label>
+                            <label class="jf-swatch"><input type="checkbox" name="metal" value="silver" /><span class="jf-color jf-c-silver"></span>Silver</label>
+                            <label class="jf-swatch"><input type="checkbox" name="metal" value="pearl" /><span class="jf-color jf-c-pearl"></span>Pearl</label>
+                        </div>
+                    </div></div>
+                </div>
+                <div class="jf-group open">
+                    <button class="jf-toggle" type="button">Gender <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="jf-options"><div class="jf-options-inner">
+                        <!-- <label class="jf-option"><input type="checkbox" name="gender" value="men" /><span class="jf-check"></span>Men</label> -->
+                        <label class="jf-option"><input type="checkbox" name="gender" value="unisex" /><span class="jf-check"></span>Unisex</label>
+                        <label class="jf-option"><input type="checkbox" name="gender" value="women" /><span class="jf-check"></span>Women</label>
+                    </div></div>
+                </div>
+            </div>
+            <div class="jf-foot">
+                <button class="jf-show" id="jfShow" type="button">Show products</button>
+                <button class="jf-clear" id="jfClear" type="button">Clear all</button>
+            </div>
+        </aside>
+    </div>
     <footer class="footer" id="footer">
         <!-- TOP DECORATION -->
         <div class="footer-top-line">
@@ -1668,6 +1947,51 @@
                             });
                         }, { threshold: 0.25 }).observe(box);
                     } else { play(); }
+                });
+            })();
+        </script>
+        <script>
+            /* FILTER PANEL: khola / bondho, Collections / Metal / Gender khule-bondho,
+               "Show products" = Metal e tick deya section gulo dekhay */
+            (function () {
+                var btn = document.querySelector(".jw-filter-btn");
+                var overlay = document.getElementById("jfOverlay");
+                if (!btn || !overlay) return;
+                var root = document.documentElement;
+
+                function openPanel() {
+                    overlay.classList.add("active");
+                    overlay.setAttribute("aria-hidden", "false");
+                    root.classList.add("jf-lock");
+                }
+                function closePanel() {
+                    overlay.classList.remove("active");
+                    overlay.setAttribute("aria-hidden", "true");
+                    root.classList.remove("jf-lock");
+                }
+
+                btn.addEventListener("click", openPanel);
+                document.getElementById("jfClose").addEventListener("click", closePanel);
+                overlay.querySelector(".jf-backdrop").addEventListener("click", closePanel);
+                document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
+
+                overlay.querySelectorAll(".jf-toggle").forEach(function (t) {
+                    t.addEventListener("click", function () { t.parentNode.classList.toggle("open"); });
+                });
+
+                document.getElementById("jfClear").addEventListener("click", function () {
+                    overlay.querySelectorAll("input[type=checkbox]").forEach(function (c) { c.checked = false; });
+                });
+
+                document.getElementById("jfShow").addEventListener("click", function () {
+                    var metals = [];
+                    overlay.querySelectorAll("input[name=metal]:checked").forEach(function (c) { metals.push(c.value); });
+                    document.querySelectorAll(".jw-section").forEach(function (sec) {
+                        sec.classList.toggle("is-hidden", metals.length > 0 && metals.indexOf(sec.id) === -1);
+                    });
+                    closePanel();
+                    var gifts = document.getElementById("gifts");
+                    if (gifts) gifts.scrollIntoView({ behavior: "smooth", block: "start" });
                 });
             })();
         </script>
