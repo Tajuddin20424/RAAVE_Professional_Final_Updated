@@ -1172,6 +1172,102 @@
             .jf-toggle { padding: 20px 2px; font-size: 18px; }
             .jf-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
+        /* ---------- update: boro "Show filters", scrollbar lukano, boro Metal card (puro width) ---------- */
+        html body .jf-head h3 {
+            font-size: 40px !important;
+            line-height: 1.1;
+            font-weight: 400 !important;
+        }
+        .jf-body {
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            overscroll-behavior: contain;
+        }
+        .jf-body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+        .jf-swatches {
+            width: 100%;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+        .jf-swatch { padding: 8px 8px 12px; gap: 10px; font-size: 15px; }
+        .jf-swatch:hover { transform: none; }
+        @media (max-width: 700px) {
+            html body .jf-head h3 { font-size: 32px !important; }
+            .jf-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+            .jf-swatch { font-size: 12px; }
+        }
+    </style>
+    <!-- ===== FILTER PANEL update: Metal er 4 ta box boro + nicher dike lomba, scrollbar lukano =====
+         - panel ektu choura (640px -> 760px), dui pasher faka jayga kom
+         - box er majher faka kom, tai rong er box gulo boro hoy -->
+    <style>
+        html body .jf-panel {
+            width: min(760px, 100%);
+            padding-left: 44px;
+            padding-right: 44px;
+        }
+        html body .jf-options-inner { padding-left: 0; padding-right: 0; }
+        html body .jf-swatches {
+            width: 100%;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        html body .jf-swatch {
+            padding: 8px 8px 14px;
+            gap: 12px;
+            font-size: 17px;
+        }
+        /* box gulo nicher dike lomba (choura 3 : lomba 5) */
+        html body .jf-swatch .jf-color { aspect-ratio: 3 / 5 !important; }
+        /* pasher lomba scrollbar ekdom lukano (onno css theke ashleo) */
+        html body .jf-panel .jf-body {
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+        html body .jf-panel .jf-body::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            background: transparent !important;
+        }
+        @media (max-width: 700px) {
+            html body .jf-panel { padding-left: 18px; padding-right: 18px; }
+            html body .jf-swatches { gap: 8px; }
+            html body .jf-swatch { padding: 5px 5px 9px; gap: 8px; font-size: 13px; }
+        }
+    </style>
+    <!-- ===== FILTER PANEL update: scrollbar puro lukano, Metal er 4 ta box dan pash porjonto =====
+         - onno css (raave-final-fixes.css) scrollbar dekhacchilo, tai !important diye lukano
+         - scrollbar er jayga khali hoye gele box gulo dan pasher line porjonto lomba hoy -->
+    <style>
+        html body .jf-panel .jf-body {
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+            scrollbar-gutter: auto !important;
+            padding-right: 0 !important;
+            margin-right: 0 !important;
+        }
+        html body .jf-panel .jf-body::-webkit-scrollbar,
+        html body .jf-panel .jf-body::-webkit-scrollbar-track,
+        html body .jf-panel .jf-body::-webkit-scrollbar-thumb {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            background: transparent !important;
+        }
+        html body .jf-panel .jf-options-inner {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            align-items: stretch;
+        }
+        html body .jf-panel .jf-options-inner .jf-option { align-self: flex-start; }
+        html body .jf-panel .jf-swatches {
+            width: 100% !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        }
     </style>
 </head>
 
