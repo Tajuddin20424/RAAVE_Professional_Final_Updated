@@ -1334,6 +1334,40 @@
                target="_blank">Md. Tajuddin</a>
         </div>
     </footer>
+    <!-- ===== VIDEO BACKUP (main.js er AGE chole) =====
+         - Nijer PC te (127.0.0.1 / localhost / file): GitHub er link er bodole
+           sorasori assets/vedio/ folder er video chalay (druto, net lage na)
+         - Online e: GitHub er link e video na ashle (push na thakle / LFS limit sesh hole)
+           assets/vedio/<file er nam> theke chalay. Tai video kalo hoye thakbe na -->
+    <script>
+        (function () {
+            var GH = "https://media.githubusercontent.com/media/Tajuddin20424/RAAVE_Professional_Final_Updated/main/";
+            function localOf(url) {
+                return (url && url.indexOf(GH) === 0) ? url.slice(GH.length) : "";
+            }
+            var h = location.hostname;
+            var isLocal = location.protocol === "file:" || h === "localhost" || h === "127.0.0.1" || h === "";
+            if (isLocal) {
+                document.querySelectorAll("#videoContainer[data-video-src], .pf-video[data-src]").forEach(function (el) {
+                    var attr = el.hasAttribute("data-video-src") ? "data-video-src" : "data-src";
+                    var local = localOf(el.getAttribute(attr));
+                    if (local) el.setAttribute(attr, local);
+                });
+            }
+            /* GitHub link e error hole: local file e chalay (YouTube e jabe na) */
+            window.addEventListener("error", function (e) {
+                var v = e.target;
+                if (!v || v.tagName !== "VIDEO" || v.__rvBackup) return;
+                var local = localOf(v.currentSrc || v.src);
+                if (!local) return;
+                v.__rvBackup = true;
+                e.stopImmediatePropagation();
+                v.src = local;
+                v.load();
+                var p = v.play(); if (p && p.catch) p.catch(function () {});
+            }, true);
+        })();
+    </script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/raave-final-fixes.js" defer></script>
         <script>
