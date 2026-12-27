@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>RAAVE | Art of Gifting</title>
-    <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
+    <head>
+        <meta charset="utf-8" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>RAAVE | Art of Gifting</title>
+        <!-- FONT: Figma er moto "Times New Roman" (Windows/Mac/iPhone e age theke ache).
          Android e Times New Roman nei, tai Tinos (same map er free font) load hoy. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-    <!-- Browser Tab Logo / Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/Browser favicon.png">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
-    <style>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+              rel="stylesheet">
+        <!-- Browser Tab Logo / Favicon -->
+        <link rel="icon"
+              type="image/png"
+              sizes="32x32"
+              href="assets/images/Browser favicon.png">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+              rel="stylesheet" />
+        <style>
         /* =========================================================
            RESET
         ========================================================= */
@@ -835,10 +838,9 @@
                 font-size: min(52px, calc((100vw - 50px) / 10.4)) !important;
             }
         }
-    </style>
-    <link href="assets/css/styles.css" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
-
+        </style>
+        <link href="assets/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" href="assets/css/raave-final-fixes.css">
         <!-- ===== MENU (centered, stylish) ===== -->
         <style>
             .rx-overlay {
@@ -1164,9 +1166,8 @@
                 });
             })();
         </script>
-    
-    <!-- ===== USER REQUESTED UPDATE: PURE BLACK BACKGROUND + EDGE-ALIGNED GIFT IMAGES ===== -->
-    <style id="raave-black-background-and-gift-frame-fix">
+        <!-- ===== USER REQUESTED UPDATE: PURE BLACK BACKGROUND + EDGE-ALIGNED GIFT IMAGES ===== -->
+        <style id="raave-black-background-and-gift-frame-fix">
         /* Keep the existing layout, typography, colors, effects and functionality.
            Only change the page background to pure black. */
         html,
@@ -1215,10 +1216,9 @@
             object-position: center center !important;
             transition: none !important;
         }
-    </style>
-
-    <!-- ===== CARD 01 (Intimate Pieces): chobir jaigai VIDEO ===== -->
-    <style>
+        </style>
+        <!-- ===== CARD 01 (Intimate Pieces): chobir jaigai VIDEO ===== -->
+        <style>
         .gift-card .gift-image.card-one > img.layer-front { display: none !important; }
         .gift-card .gift-image.card-one > .gift-video {
             position: absolute;
@@ -1232,19 +1232,19 @@
             background: #000000;
             pointer-events: none;
         }
-    </style>
-    <script>
+        </style>
+        <script>
         /* kichu browser e autoplay atke gele: page load hole abar play kora */
         window.addEventListener("load", function () {
             var v = document.querySelector(".card-one .gift-video");
             if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         });
-    </script>
-    <!-- ===== CHOOSE THE PERFECT GIFT: Figma er moto =====
+        </script>
+        <!-- ===== CHOOSE THE PERFECT GIFT: Figma er moto =====
          1. 4 ta card 2 pashe tene boro (2 pashe faka kom, Figma: ~5.6%)
          2. Video + chobi gulo niche lomba (Figma: chobi 211 x 236), pura frame bhore
          3. Lekha chobir niche, card er niche faltu faka nei -->
-    <style>
+        <style>
         @media (min-width: 769px) {
             html body #gifts.gift-section {
                 padding-left: 5.6vw !important;
@@ -1278,9 +1278,9 @@
         html body #gifts .gift-card p {
             min-height: 0 !important;
         }
-    </style>
-    <!-- ===== CARD 02 (Jewelary Engraving): chobir jaigai VIDEO (card 01 er moto) ===== -->
-    <style>
+        </style>
+        <!-- ===== CARD 02 (Jewelary Engraving): chobir jaigai VIDEO (card 01 er moto) ===== -->
+        <style>
         .gift-card .gift-image.card-two > img.layer-front { display: none !important; }
         .gift-card .gift-image.card-two > .gift-video {
             position: absolute;
@@ -1294,16 +1294,16 @@
             background: #000000;
             pointer-events: none;
         }
-    </style>
-    <script>
+        </style>
+        <script>
         /* card 02 er video: autoplay atke gele page load hole abar play */
         window.addEventListener("load", function () {
             var v = document.querySelector(".card-two .gift-video");
             if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
         });
-    </script>
-    <!-- ===== CARD 03 (Perfumes) + CARD 04 (Finishing Touches): chobir jaigai VIDEO (card 01/02 er moto) ===== -->
-    <style>
+        </script>
+        <!-- ===== CARD 03 (Perfumes) + CARD 04 (Finishing Touches): chobir jaigai VIDEO (card 01/02 er moto) ===== -->
+        <style>
         .gift-card .gift-image.card-three > img.layer-front,
         .gift-card .gift-image.card-four > img.layer-front { display: none !important; }
         .gift-card .gift-image.card-three > .gift-video,
@@ -1319,20 +1319,20 @@
             background: #000000;
             pointer-events: none;
         }
-    </style>
-    <script>
+        </style>
+        <script>
         /* card 03 + 04 er video: autoplay atke gele page load hole abar play */
         window.addEventListener("load", function () {
             document.querySelectorAll(".card-three .gift-video, .card-four .gift-video").forEach(function (v) {
                 v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {});
             });
         });
-    </script>
-    <!-- ===== EK LINE E SOB (navbar er "Menu" er bam line) =====
+        </script>
+        <!-- ===== EK LINE E SOB (navbar er "Menu" er bam line) =====
          Hero lekha, Choose The Perfect Gift card, Make It Personal lekha, Footer -
          sob kichu navbar er "Menu" je line theke shuru, oi line theke shuru hobe.
          Dan pashe-o "Log In" er line porjonto. JS navbar mepe --raave-line boshay. -->
-    <style>
+        <style>
         /* HERO lekha */
         html body .hero .hero-content {
             padding-left: var(--raave-line, 6%) !important;
@@ -1367,8 +1367,8 @@
                 padding-right: var(--raave-line, 6%) !important;
             }
         }
-    </style>
-    <script>
+        </style>
+        <script>
         /* navbar er "Menu" kothay shuru (bam theke koto px) mepe --raave-line e rakhe */
         (function () {
             function setLine() {
@@ -1382,12 +1382,12 @@
             window.addEventListener("load", function () { setLine(); setTimeout(setLine, 500); });
             window.addEventListener("resize", setLine);
         })();
-    </script>
-    <!-- ===== CHOOSE THE PERFECT GIFT: 4 ta video te click korle nijer page e jabe =====
+        </script>
+        <!-- ===== CHOOSE THE PERFECT GIFT: 4 ta video te click korle nijer page e jabe =====
          card 01 -> intimate_pieces.html, card 02 -> jewelry.html,
          card 03 -> perfume.html, card 04 -> finishing_touches.html
          Mouse nile: hat (pointer) cursor + halka kalo + "View Collection" lekha -->
-    <style>
+        <style>
         html body #gifts .gift-card .gift-image {
             cursor: pointer;
         }
@@ -1423,8 +1423,8 @@
         html body #gifts .gift-card h3 {
             cursor: pointer;
         }
-    </style>
-    <script>
+        </style>
+        <script>
         /* 4 ta video (ar card er nam) e click korle oi page e jabe (page bodlanor animation shoho) */
         document.addEventListener("DOMContentLoaded", function () {
             var pages = {
@@ -1447,58 +1447,276 @@
                 if (title) title.addEventListener("click", go);
             });
         });
-    </script>
-    <!-- ===== 4 ta video te "View Collection" lekha ar halka kalo dekhabe na
+        </script>
+        <!-- ===== 4 ta video te "View Collection" lekha ar halka kalo dekhabe na
          (click korle page e jawa + hat cursor + halka zoom thakbe) ===== -->
-    <style>
+        <style>
         html body #gifts .gift-card .gift-image::after,
         html body #gifts .gift-card:hover .gift-image::after {
             content: none !important;
             display: none !important;
         }
-    </style>
-</head>
+        </style>
+        <!-- ===== ART OF GIFTING: Figma er moto update =====
+         1. Upore: purono hero (lekha + picture98/99) lukano, notun full width chobi
+            (assets/images/Art_off_gifting_img.png) + upore 3 ta tab + niche sonali lekha
+         2. "Discover The Gift Edit" er 4 ta card (marks kora part) age er motoi
+         3. "Make It Personal" lukano, oi jaygay VIDEO section
+            (assets/vedio/Art_off_gifting_Vedio.mp4) - perfume / jewelry page er video section er moto
+         4. Navbar + footer age er motoi -->
+        <style>
+        /* purono hero + Make It Personal ar dekhabe na */
+        html body .hero,
+        html body .personal-section {
+            display: none !important;
+        }
 
-<body class="hero-page">
-    <header class="raave-header">
-        <div class="header-inner">
-            <!-- LEFT SIDE -->
-            <div class="header-left">
-                <button class="header-link" id="menuButton" type="button">
-                    <i class="fa-solid fa-bars"></i>
-                    <span>Menu</span>
-                </button>
-                <!-- <button class="header-link" id="searchButton" type="button">
+        /* ---------- 01. NOTUN HERO: full width chobi ---------- */
+        .ag-hero {
+            position: relative;
+            width: 100%;
+            margin-top: var(--rv-head, 70px);
+            aspect-ratio: 1266 / 483;
+            min-height: 420px;
+            overflow: hidden;
+            background: #0b0b0d;
+        }
+        .ag-hero-img {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        /* upore-niche halka kalo, jate lekha sposto pora jay */
+        .ag-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 26%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 24%);
+        }
+        /* upore 3 ta tab */
+        .ag-tabs {
+            position: absolute;
+            top: clamp(26px, 3.6vw, 52px);
+            left: 0;
+            right: 0;
+            z-index: 3;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px clamp(30px, 5.4vw, 68px);
+            padding: 0 var(--raave-line, 6%);
+        }
+        .ag-tab {
+            padding: 4px 0;
+            border: 0;
+            border-bottom: 1px solid transparent;
+            background: transparent;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(14px, 1.25vw, 19px);
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color .3s ease, border-color .3s ease;
+        }
+        .ag-tab:hover,
+        .ag-tab.is-active { color: var(--gold); }
+        .ag-tab.is-active { border-bottom-color: rgba(201, 154, 82, 0.6); }
+        /* niche sonali lekha */
+        .ag-caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: clamp(16px, 2vw, 30px);
+            z-index: 3;
+            padding: 0 var(--raave-line, 6%);
+            text-align: center;
+            color: var(--gold);
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(15px, 1.35vw, 21px);
+            letter-spacing: 0.8px;
+        }
+
+        /* ---------- 03. VIDEO SECTION (onno page er moto: pf-vsec) ---------- */
+        .pf-vsec {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            min-height: 520px;
+            padding: 80px var(--raave-line, 6%);
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+            background: #000000;
+        }
+        .pf-video {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            background: #000000;
+        }
+        .pf-video video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        /* kalo porda: video cholle dhire dhire soray */
+        .pf-veil {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: #000000;
+            opacity: 1;
+            pointer-events: none;
+            transition: opacity 0.1s linear;
+        }
+        .pf-video.is-clear .pf-veil { opacity: 0; transition: opacity 0.8s ease; }
+        .pf-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0) 60%),
+                linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 40%);
+        }
+        /* Pause (bam-niche) + Sound (dan-niche) */
+        .pf-controls {
+            position: absolute;
+            left: clamp(18px, 4vw, 60px);
+            right: clamp(18px, 4vw, 60px);
+            bottom: clamp(18px, 6vh, 60px);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .pf-video.is-ready .pf-controls { opacity: 1; visibility: visible; }
+        .pf-btn {
+            pointer-events: auto;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: #ffffff;
+            font-size: 17px;
+            cursor: pointer;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .pf-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ddb477; }
+        /* Pause button bame thake, tai lekha ektu upore */
+        .pf-vsec-content {
+            position: relative;
+            z-index: 4;
+            max-width: 560px;
+            margin-bottom: 60px;
+        }
+        .pf-vsec-content h2 {
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(30px, 2.8vw, 46px);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+        .pf-vsec-content p {
+            color: #e6e6e6;
+            font-size: clamp(15px, 1.1vw, 18px);
+            line-height: 1.5;
+        }
+
+        /* ---------- 02. "Discover The Gift Edit" er niche choto lekha (Figma: majhe, halka) ---------- */
+        html body #gifts.gift-section { padding-top: clamp(60px, 7vw, 105px) !important; }
+        html body #gifts .section-title { margin-bottom: 18px !important; }
+        html body #gifts > h3 {
+            margin: 0 0 clamp(34px, 3.6vw, 56px);
+            text-align: center;
+            color: #ffffff;
+            font-family: "Times New Roman", Tinos, Times, serif;
+            font-size: clamp(15px, 1.2vw, 18px);
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        @media (max-width: 768px) {
+            .ag-hero { aspect-ratio: auto; min-height: 380px; }
+            .ag-tabs { gap: 8px 22px; }
+            .ag-tab { font-size: 13px; }
+            .ag-caption { font-size: 15px; }
+        }
+        @media (max-width: 700px) {
+            .pf-vsec {
+                aspect-ratio: auto;
+                min-height: 520px;
+                padding: 80px var(--raave-line, 6%) 40px;
+            }
+            .pf-vsec-content { margin-bottom: 50px; }
+            .pf-controls { left: 16px; right: 16px; bottom: 16px; }
+            .pf-btn { width: 36px; height: 36px; font-size: 15px; }
+        }
+        </style>
+    </head>
+    <body class="hero-page">
+        <header class="raave-header">
+            <div class="header-inner">
+                <!-- LEFT SIDE -->
+                <div class="header-left">
+                    <button class="header-link" id="menuButton" type="button">
+                        <i class="fa-solid fa-bars"></i>
+                        <span>Menu</span>
+                    </button>
+                    <!-- <button class="header-link" id="searchButton" type="button">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     <span>Search</span>
                 </button> -->
-                <a class="header-link" href="midnight__authoraty.html">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <span>Search</span>
-                </a>
-            </div>
-            <!-- =============================================
+                    <a class="header-link" href="midnight__authoraty.html">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </a>
+                </div>
+                <!-- =============================================
          CENTER LOGO - logo1.png
     ============================================== -->
-            <a aria-label="RAAVE Home" class="main-logo" href="home.html">
-                <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
-            </a>
-            <!-- RIGHT SIDE -->
-            <div class="header-right">
-                <button aria-label="Wishlist" class="header-icon" type="button">
-                    <i class="fa-regular fa-heart"></i>
-                </button>
-                <button aria-label="Shopping Bag" class="header-icon" type="button">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                </button>
-                <a class="login-link" href="login.html">
-                    <i class="fa-regular fa-user"></i>
-                    <span>Log In</span>
+                <a aria-label="RAAVE Home" class="main-logo" href="home.html">
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
                 </a>
+                <!-- RIGHT SIDE -->
+                <div class="header-right">
+                    <button aria-label="Wishlist" class="header-icon" type="button">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button aria-label="Shopping Bag" class="header-icon" type="button">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </button>
+                    <a class="login-link" href="login.html">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Log In</span>
+                    </a>
+                </div>
             </div>
-        </div>
-    </header>
-    <div class="rx-overlay" id="menuOverlay">
+        </header>
+        <div class="rx-overlay" id="menuOverlay">
             <section class="rx-card">
                 <button aria-label="Close Menu" class="rx-close" id="closeMenu" type="button">
                     <i class="fa-solid fa-xmark"></i>
@@ -1525,261 +1743,322 @@
                 </div>
             </section>
         </div>
-    <!-- =========================================================
+        <!-- =========================================================
          SIDE MENU
     ========================================================= -->
-
-    <aside class="side-menu" id="sideMenu">
-        <div class="side-menu-head">
-            <span>RAAVE</span>
-            <button class="menu-close" id="menuClose">
-                ×
-            </button>
-        </div>
-        <div class="side-links">
-            <a href="#">Home</a>
-            <a href="#">About Us</a>
-            <a href="#">Collections</a>
-            <a href="#">Private Consultation</a>
-            <a href="#">Art Of Gifting</a>
-            <a href="#">Private Access</a>
-            <a href="#">Journal</a>
-        </div>
-    </aside>
-    <!-- =========================================================
+        <aside class="side-menu" id="sideMenu">
+            <div class="side-menu-head">
+                <span>RAAVE</span>
+                <button class="menu-close" id="menuClose">×</button>
+            </div>
+            <div class="side-links">
+                <a href="#">Home</a>
+                <a href="#">About Us</a>
+                <a href="#">Collections</a>
+                <a href="#">Private Consultation</a>
+                <a href="#">Art Of Gifting</a>
+                <a href="#">Private Access</a>
+                <a href="#">Journal</a>
+            </div>
+        </aside>
+        <!-- =========================================================
          NAVBAR
     ========================================================= -->
-
-    <!-- =========================================================
+        <!-- =========================================================
          01. HERO
 
          BACKGROUND = picture98.png
          FOREGROUND = picture99.png
     ========================================================= -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-label">
-                The Art Of Gifting
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-label">The Art Of Gifting</div>
+                <h1 class="hero-title">
+                    Thoughtful
+                    <br />
+                    Pieces For
+                    <br />
+                    Unforgettable
+                    <br />
+                    Moments
+                </h1>
+                <p class="hero-description">
+                    From Intimate Pieces To Signature Gifts,
+                    Every Detail Is Chosen With Care And
+                    Presented With Intention.
+                </p>
+                <div>
+                    <a class="gold-btn" href="#gifts">Explore The Collection</a>
+                </div>
             </div>
-            <h1 class="hero-title">
-                Thoughtful<br />
-                Pieces For<br />
-                Unforgettable<br />
-                Moments
-            </h1>
-            <p class="hero-description">
-                From Intimate Pieces To Signature Gifts,
-                Every Detail Is Chosen With Care And
-                Presented With Intention.
-            </p>
-            <div>
-                <a class="gold-btn" href="#gifts">
-                    Explore The Collection
-                </a>
+            <div class="hero-image layered-image">
+                <!-- BACKGROUND 01 -->
+                <img alt="RAAVE Gifting Background"
+                     class="layer-bg"
+                     src="assets/images/picture98.png" />
+                <div class="layer-overlay"></div>
+                <!-- FOREGROUND 01 -->
+                <img alt="RAAVE Gift"
+                     class="layer-front"
+                     src="assets/images/picture99.png" />
             </div>
-        </div>
-        <div class="hero-image layered-image">
-            <!-- BACKGROUND 01 -->
-            <img alt="RAAVE Gifting Background" class="layer-bg" src="assets/images/picture98.png" />
-            <div class="layer-overlay"></div>
-            <!-- FOREGROUND 01 -->
-            <img alt="RAAVE Gift" class="layer-front" src="assets/images/picture99.png" />
-        </div>
-    </section>
-    <!-- =========================================================
+        </section>
+        <!-- =========================================================
+         01. HERO (Figma): full width chobi + 3 ta tab + sonali lekha
+         Chobi: assets/images/Art_off_gifting_img.png
+    ========================================================= -->
+        <section class="ag-hero" id="agHero">
+            <img alt="RAAVE Art Of Gifting" class="ag-hero-img" src="assets/images/Art_off_gifting_img.png" />
+            <div class="ag-tabs">
+                <button class="ag-tab is-active" type="button">Someone Special</button>
+                <button class="ag-tab" type="button">Moment Of Celebrate</button>
+                <button class="ag-tab" type="button">Quiet Hours</button>
+            </div>
+            <p class="ag-caption">Some Feelings Deserve A Beautiful Expression</p>
+        </section>
+        <!-- =========================================================
          CHOOSE THE PERFECT GIFT
     ========================================================= -->
-    <section class="gift-section" id="gifts">
-        <h2 class="section-title">
-            Choose The Perfect Gift
-        </h2>
-        <div class="gift-grid">
-            <!-- =================================================
+        <section class="gift-section" id="gifts">
+            <h2 class="section-title">DISCOVER THE GIFT EDIT</h2>
+            <h3>A considered selection for every meaningful moment</h3>
+            <div class="gift-grid">
+                <!-- =================================================
                  CARD 01
 
                  picture100 = background
                  picture101 = foreground
             ================================================== -->
-            <article class="gift-card">
-                <div class="gift-image layered-image card-one">
-                    <!-- <img alt="Intimate Pieces Background" class="layer-bg" src="assets/images/picture100.png" /> -->
-                    <div class="layer-overlay"></div>
-                    <!-- <img alt="Intimate Pieces" class="layer-front" src="assets/images/Perfume1.png" /> -->
-                    <!-- VIDEO: assets/images/vedio.mp4 (Perfume1 chobir jaigai, nijei chole + loop, sound off) -->
-                    <video class="gift-video" src="assets/vedio/Intimate Pieces.mp4" poster="assets/vedio/Intimate Pieces.mp4" autoplay muted loop playsinline preload="auto"></video>
-                </div>
-                <div class="gift-card-content">
-                    <h3>
-                        Intimate Pieces
-                    </h3>
-                    <p>
-                        Lingerie That Makes Her Feel
-                        Confident, Empowered And Beautiful.
-                    </p>
-                    <!-- Click -> Ravve_website2.html -->
-                    <!-- <a class="arrow-button" href="Ravve_website2.html">
+                <article class="gift-card">
+                    <div class="gift-image layered-image card-one">
+                        <!-- <img alt="Intimate Pieces Background" class="layer-bg" src="assets/images/picture100.png" /> -->
+                        <div class="layer-overlay"></div>
+                        <!-- <img alt="Intimate Pieces" class="layer-front" src="assets/images/Perfume1.png" /> -->
+                        <!-- VIDEO: assets/images/vedio.mp4 (Perfume1 chobir jaigai, nijei chole + loop, sound off) -->
+                        <video class="gift-video"
+                               src="assets/vedio/Intimate Pieces.mp4"
+                               poster="assets/vedio/Intimate Pieces.mp4"
+                               autoplay
+                               muted
+                               loop
+                               playsinline
+                               preload="auto">
+                        </video>
+                    </div>
+                    <div class="gift-card-content">
+                        <h3>Intimate Pieces</h3>
+                        <p>Thoughtfully selected pieces for personal comfort and confidence</p>
+                        <!-- Click -> Ravve_website2.html -->
+                        <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
                     </a> -->
-                </div>
-            </article>
-            <!-- =================================================
+                    </div>
+                </article>
+                <!-- =================================================
                  CARD 02
 
                  picture102 = background
                  picture103 = foreground
             ================================================== -->
-            <article class="gift-card">
-                <div class="gift-image layered-image card-two">
-                    <!-- <img alt="Evening Layers Background" class="layer-bg" src="assets/images/picture102.png" /> -->
-                    <div class="layer-overlay"></div>
-                    <!-- <img alt="Evening Layers" class="layer-front" src="assets/images/Perfume2.png" /> -->
-                    <!-- VIDEO: assets/vedio/Jewelary Engraving.mp4 (Perfume2 chobir jaigai, nijei chole + loop, sound off) -->
-                    <video class="gift-video" src="assets/vedio/Jewelary%20Engraving.mp4" poster="assets/vedio/Jewelary%20Engraving.mp4" autoplay muted loop playsinline preload="auto"></video>
-                </div>
-                <div class="gift-card-content">
-                    <h3>
-                        Jewelary Engraving
-                    </h3>
-                    <p>
-                        Silk Robes, Slips And Nightwear
-                        For Her Most Elegant Evenings.
-                    </p>
-                    <!-- Click -> Ravve_website2.html -->
-                    <!-- <a class="arrow-button" href="Ravve_website2.html">
+                <article class="gift-card">
+                    <div class="gift-image layered-image card-two">
+                        <!-- <img alt="Evening Layers Background" class="layer-bg" src="assets/images/picture102.png" /> -->
+                        <div class="layer-overlay"></div>
+                        <!-- <img alt="Evening Layers" class="layer-front" src="assets/images/Perfume2.png" /> -->
+                        <!-- VIDEO: assets/vedio/Jewelary Engraving.mp4 (Perfume2 chobir jaigai, nijei chole + loop, sound off) -->
+                        <video class="gift-video"
+                               src="assets/vedio/Jewelary%20Engraving.mp4"
+                               poster="assets/vedio/Jewelary%20Engraving.mp4"
+                               autoplay
+                               muted
+                               loop
+                               playsinline
+                               preload="auto">
+                        </video>
+                    </div>
+                    <div class="gift-card-content">
+                        <h3>Jewelary Engraving</h3>
+                        <p>Engraved jewellery, personalised accessories and keepsakes</p>
+                        <!-- Click -> Ravve_website2.html -->
+                        <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
                     </a> -->
-                </div>
-            </article>
-            <!-- =================================================
+                    </div>
+                </article>
+                <!-- =================================================
                  CARD 03
 
                  picture104 = background
                  picture105 = foreground
             ================================================== -->
-            <article class="gift-card">
-                <div class="gift-image layered-image card-three">
-                    <!-- <img alt="Signature Gifts Background" class="layer-bg" src="assets/images/picture104.png" /> -->
-                    <div class="layer-overlay"></div>
-                    <!-- <img alt="Signature Gifts" class="layer-front" src="assets/images/Perfume3.png" /> -->
-                    <!-- VIDEO: assets/vedio/Perfumes.mp4 (Perfume3 chobir jaigai, nijei chole + loop, sound off) -->
-                    <video class="gift-video" src="assets/vedio/Perfumes.mp4" poster="assets/vedio/Perfumes.mp4" autoplay muted loop playsinline preload="auto"></video>
-                </div>
-                <div class="gift-card-content">
-                    <h3>
-                        Perfumes
-                    </h3>
-                    <p>
-                        Curated Gift Sets With Our
-                        Signature Touch.
-                    </p>
-                    <!-- Click -> Ravve_website2.html -->
-                    <!-- <a class="arrow-button" href="Ravve_website2.html">
+                <article class="gift-card">
+                    <div class="gift-image layered-image card-three">
+                        <!-- <img alt="Signature Gifts Background" class="layer-bg" src="assets/images/picture104.png" /> -->
+                        <div class="layer-overlay"></div>
+                        <!-- <img alt="Signature Gifts" class="layer-front" src="assets/images/Perfume3.png" /> -->
+                        <!-- VIDEO: assets/vedio/Perfumes.mp4 (Perfume3 chobir jaigai, nijei chole + loop, sound off) -->
+                        <video class="gift-video"
+                               src="assets/vedio/Perfumes.mp4"
+                               poster="assets/vedio/Perfumes.mp4"
+                               autoplay
+                               muted
+                               loop
+                               playsinline
+                               preload="auto">
+                        </video>
+                    </div>
+                    <div class="gift-card-content">
+                        <h3>Perfumes</h3>
+                        <p>
+                            Curated Gift Sets With Our
+                            Signature Touch.
+                        </p>
+                        <!-- Click -> Ravve_website2.html -->
+                        <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
                     </a> -->
-                </div>
-            </article>
-            <!-- =================================================
+                    </div>
+                </article>
+                <!-- =================================================
                  CARD 04
 
                  picture106 = background
                  picture107 = foreground
             ================================================== -->
-            <article class="gift-card">
-                <div class="gift-image layered-image card-four">
-                    <!-- <img alt="Finishing Touches Background" class="layer-bg" src="assets/images/picture106.png" /> -->
-                    <div class="layer-overlay"></div>
-                    <!-- <img alt="Finishing Touches" class="layer-front" src="assets/images/Perfume4.png" /> -->
-                    <!-- VIDEO: assets/vedio/Finishing Touches.mp4 (Perfume4 chobir jaigai, nijei chole + loop, sound off) -->
-                    <video class="gift-video" src="assets/vedio/Finishing%20Touches.mp4" poster="assets/vedio/Finishing%20Touches.mp4" autoplay muted loop playsinline preload="auto"></video>
-                </div>
-                <div class="gift-card-content">
-                    <h3>
-                        Finishing Touches
-                    </h3>
-                    <p>
-                        Little Luxuries That Complete
-                        The Experience.
-                    </p>
-                    <!-- Click -> Ravve_website2.html -->
-                    <!-- <a class="arrow-button" href="Ravve_website2.html">
+                <article class="gift-card">
+                    <div class="gift-image layered-image card-four">
+                        <!-- <img alt="Finishing Touches Background" class="layer-bg" src="assets/images/picture106.png" /> -->
+                        <div class="layer-overlay"></div>
+                        <!-- <img alt="Finishing Touches" class="layer-front" src="assets/images/Perfume4.png" /> -->
+                        <!-- VIDEO: assets/vedio/Finishing Touches.mp4 (Perfume4 chobir jaigai, nijei chole + loop, sound off) -->
+                        <video class="gift-video"
+                               src="assets/vedio/Finishing%20Touches.mp4"
+                               poster="assets/vedio/Finishing%20Touches.mp4"
+                               autoplay
+                               muted
+                               loop
+                               playsinline
+                               preload="auto">
+                        </video>
+                    </div>
+                    <div class="gift-card-content">
+                        <h3>Finishing Touches</h3>
+                        <p>
+                            Little Luxuries That Complete
+                            The Experience.
+                        </p>
+                        <!-- Click -> Ravve_website2.html -->
+                        <!-- <a class="arrow-button" href="Ravve_website2.html">
                         <i class="fa-solid fa-arrow-right"></i>
                     </a> -->
-                </div>
-            </article>
-        </div>
-    </section>
-    <!-- =========================================================
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- =========================================================
          06. MAKE IT PERSONAL
 
          picture106 = background
          picture107 = foreground
     ========================================================= -->
-    <section class="personal-section">
-        <!-- LEFT -->
-        <div class="personal-content">
-            <h2>
-                Make It<br />
-                Personal
-            </h2>
-            <p class="personal-description">
-                Add A Heartfelt Note And We'll Take Care
-                Of The Rest. Every Gift Is Hand-Wrapped
-                And Delivered With Care.
-            </p>
-            <!-- ITEM 01 -->
-            <div class="personal-feature">
-                <div class="personal-feature-icon">
-                    <i class="fa-solid fa-gift"></i>
-                </div>
-                <p>
-                    Beautifully Wrapped<br />
-                    Hand-Wrapped With Our<br />
-                    Signature Ribbon,
+        <section class="personal-section">
+            <!-- LEFT -->
+            <div class="personal-content">
+                <h2>
+                    Make It
+                    <br />
+                    Personal
+                </h2>
+                <p class="personal-description">
+                    Add A Heartfelt Note And We'll Take Care
+                    Of The Rest. Every Gift Is Hand-Wrapped
+                    And Delivered With Care.
                 </p>
-            </div>
-            <!-- ITEM 02 -->
-            <div class="personal-feature">
-                <div class="personal-feature-icon">
-                    <i class="fa-regular fa-envelope"></i>
+                <!-- ITEM 01 -->
+                <div class="personal-feature">
+                    <div class="personal-feature-icon">
+                        <i class="fa-solid fa-gift"></i>
+                    </div>
+                    <p>
+                        Beautifully Wrapped
+                        <br />
+                        Hand-Wrapped With Our
+                        <br />
+                        Signature Ribbon,
+                    </p>
                 </div>
-                <p>
-                    Personal Message   Add A<br />
-                    Personal Note   To Make It<br />
-                    Special.
-                </p>
-            </div>
-            <!-- ITEM 03 -->
-            <div class="personal-feature">
-                <div class="personal-feature-icon">
-                    <i class="fa-solid fa-lock"></i>
+                <!-- ITEM 02 -->
+                <div class="personal-feature">
+                    <div class="personal-feature-icon">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <p>
+                        Personal Message   Add A
+                        <br />
+                        Personal Note   To Make It
+                        <br />
+                        Special.
+                    </p>
                 </div>
-                <p>
-                    Discreet Delivery   Secure,<br />
-                    Discreet And   Always On<br />
-                    Time.
-                </p>
+                <!-- ITEM 03 -->
+                <div class="personal-feature">
+                    <div class="personal-feature-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <p>
+                        Discreet Delivery   Secure,
+                        <br />
+                        Discreet And   Always On
+                        <br />
+                        Time.
+                    </p>
+                </div>
+                <a class="gold-btn" href="#gifts">Explore The Collection</a>
             </div>
-            <a class="gold-btn" href="#gifts">
-                Explore The Collection
-            </a>
-        </div>
-        <!-- RIGHT IMAGE -->
-        <div class="personal-image layered-image">
-            <!-- BACKGROUND 06 -->
-            <img alt="Gift Background" class="layer-bg" src="assets/images/picture106.png" />
-            <div class="layer-overlay"></div>
-            <!-- FOREGROUND 06 -->
-            <img alt="RAAVE Gift Box" class="layer-front" src="assets/images/picture107.png" />
-        </div>
-    </section>
-    <!-- =========================================================
+            <!-- RIGHT IMAGE -->
+            <div class="personal-image layered-image">
+                <!-- BACKGROUND 06 -->
+                <img alt="Gift Background"
+                     class="layer-bg"
+                     src="assets/images/picture106.png" />
+                <div class="layer-overlay"></div>
+                <!-- FOREGROUND 06 -->
+                <img alt="RAAVE Gift Box"
+                     class="layer-front"
+                     src="assets/images/picture107.png" />
+            </div>
+        </section>
+        <!-- =========================================================
+         VIDEO SECTION: full screen video (Art_off_gifting_Vedio.mp4) + lekha
+         - Onno page er video er moto: muted play, loop, niche Pause + Sound
+         - Video change korte: data-src er file er nam bodlan
+    ========================================================= -->
+        <section class="pf-vsec">
+            <div class="pf-video" data-src="assets/vedio/Art_off_gifting_Vedio.mp4">
+                <video muted loop playsinline preload="metadata"></video>
+                <div class="pf-veil"></div>
+                <div class="pf-shade"></div>
+                <div class="pf-controls">
+                    <button aria-label="Pause video" class="pf-btn pf-pause" type="button">
+                        <i class="fa-solid fa-pause"></i>
+                    </button>
+                    <button aria-label="Turn sound on" class="pf-btn pf-sound" type="button">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="pf-vsec-content">
+                <h2>Your Thought To<br />Their Hands.</h2>
+                <p>Every Gift Is Hand-Wrapped And Delivered With Care.</p>
+            </div>
+        </section>
+        <!-- =========================================================
          FOOTER
     ========================================================= -->
-
-    <!-- =========================================================
+        <!-- =========================================================
          JAVASCRIPT
     ========================================================== -->
-    <script>
+        <script>
 
         /* =========================================================
            SIDE MENU
@@ -1934,87 +2213,87 @@
 
         });
 
-    </script>
-    <footer class="footer" id="footer">
-        <!-- TOP DECORATION -->
-        <div class="footer-top-line">
-            <span></span>
-            <i>✦</i>
-            <span></span>
-        </div>
-        <div class="footer-grid">
-            <!-- =================================================
+        </script>
+        <footer class="footer" id="footer">
+            <!-- TOP DECORATION -->
+            <div class="footer-top-line">
+                <span></span>
+                <i>✦</i>
+                <span></span>
+            </div>
+            <div class="footer-grid">
+                <!-- =================================================
          HELP
     ================================================== -->
-            <div class="footer-column">
-                <h3>HELP</h3>
-                <p class="footer-help-text">
-                    You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
-                </p>
-                <a href="Ravve_website4.html">
-                    <i class="fa-regular fa-circle-question"></i>
-                    Faq's
-                </a>
-                <a href="raave_website9.html">
-                    <i class="fa-solid fa-cube"></i>
-                    Product care
-                </a>
-                <a href="raave_website10.html">
-                    <i class="fa-solid fa-headphones"></i>
-                    Client Care
-                </a>
-            </div>
-            <!-- =================================================
+                <div class="footer-column">
+                    <h3>HELP</h3>
+                    <p class="footer-help-text">
+                        You can <a href="call.html">call</a> or <a href="email_us.html">email</a>
+                    </p>
+                    <a href="Ravve_website4.html">
+                        <i class="fa-regular fa-circle-question"></i>
+                        Faq's
+                    </a>
+                    <a href="raave_website9.html">
+                        <i class="fa-solid fa-cube"></i>
+                        Product care
+                    </a>
+                    <a href="raave_website10.html">
+                        <i class="fa-solid fa-headphones"></i>
+                        Client Care
+                    </a>
+                </div>
+                <!-- =================================================
          SERVICE
     ================================================== -->
-            <div class="footer-column">
-                <h3>SERVICE</h3>
-                <a href="raave_website2.html">
-                    <i class="fa-regular fa-user"></i>
-                    Private Consultation
-                </a>
-                <a href="raave_website8.html">
-                    <i class="fa-solid fa-gift"></i>
-                    Art Of Gifting
-                </a>
-                <a href="raave_website3.html">
-                    <i class="fa-solid fa-key"></i>
-                    Private Access
-                </a>
-            </div>
-            <!-- =================================================
+                <div class="footer-column">
+                    <h3>SERVICE</h3>
+                    <a href="raave_website2.html">
+                        <i class="fa-regular fa-user"></i>
+                        Private Consultation
+                    </a>
+                    <a href="raave_website8.html">
+                        <i class="fa-solid fa-gift"></i>
+                        Art Of Gifting
+                    </a>
+                    <a href="raave_website3.html">
+                        <i class="fa-solid fa-key"></i>
+                        Private Access
+                    </a>
+                </div>
+                <!-- =================================================
          ABOUT US
     ================================================== -->
-            <div class="footer-column">
-                <!-- <h3>
+                <div class="footer-column">
+                    <!-- <h3>
                     <u>
                         ABOUT US
                     </u>
                 </h3> -->
-                <h3>
-                    <a href="aboutus.html" style="color: inherit; text-decoration: none;">
-                        <u>ABOUT US</u>
+                    <h3>
+                        <a href="aboutus.html" style="color: inherit; text-decoration: none;">
+                            <u>ABOUT US</u>
+                        </a>
+                    </h3>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-map"></i>
+                        Our Story
                     </a>
-                </h3>
-                <a href="#" onclick="return false;">
-                    <i class="fa-regular fa-map"></i>
-                    Our Story
-                </a>
-                <a href="#" onclick="return false;">
-                    <i class="fa-solid fa-lines-leaning"></i>
-                    Behind the Brand
-                </a>
-                <a href="#" onclick="return false;">
-                    <i class="fa-regular fa-newspaper"></i>
-                    Journal
-                </a>
-            </div>
-            <!-- =================================================
+                    <a href="#" onclick="return false;">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        Behind the Brand
+                    </a>
+                    <a href="#" onclick="return false;">
+                        <i class="fa-regular fa-newspaper"></i>
+                        Journal
+                    </a>
+                </div>
+                <!-- =================================================
          EMAIL SIGN UP
     ================================================== -->
-            <div class="footer-column email-column">
-                <h3>EMAIL SIGN UP</h3>
-                <!-- <p>
+                <div class="footer-column email-column">
+                    <h3>EMAIL SIGN UP</h3>
+                    <!-- <p>
                     <u>
                         Sign up
                     </u>
@@ -2026,85 +2305,85 @@
                     <br />
                     launches and new collections
                 </p> -->
-                <p>
-                    <a href="email1.html" class="footer-hover-link">Sign up</a>
-                    for Raave
-                    <a href="email1.html" class="footer-hover-link">emails</a>
-                    and
-                    <br />
-                    receive the latest news from
-                    <br />
-                    the exclusive online pre-
-                    <br />
-                    launches and new collections
-                </p>
-                <button aria-controls="followSocial"
-                        aria-expanded="false"
-                        class="follow-toggle"
-                        id="followToggle"
-                        type="button">Follow Us</button>
+                    <p>
+                        <a href="email1.html" class="footer-hover-link">Sign up</a>
+                        for Raave
+                        <a href="email1.html" class="footer-hover-link">emails</a>
+                        and
+                        <br />
+                        receive the latest news from
+                        <br />
+                        the exclusive online pre-
+                        <br />
+                        launches and new collections
+                    </p>
+                    <button aria-controls="followSocial"
+                            aria-expanded="false"
+                            class="follow-toggle"
+                            id="followToggle"
+                            type="button">Follow Us</button>
+                </div>
             </div>
-        </div>
-        <div class="footer-social" id="followSocial" hidden>
-            <button aria-label="Close Follow Us" class="follow-close" type="button">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h4>Follow Us</h4>
-            <div class="social-icons">
-                <a aria-label="Instagram"
-                   href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
-                   rel="noopener noreferrer"
-                   target="_blank">
-                    <i class="fa-brands fa-instagram"></i>
-                </a>
-                <a aria-label="Facebook"
-                   href="https://www.facebook.com/profile.php?id=61585353377336"
-                   rel="noopener noreferrer"
-                   target="_blank">
-                    <i class="fa-brands fa-facebook-f"></i>
-                </a>
-                <a aria-label="YouTube"
-                   href="https://www.youtube.com/@CustomizeYourLifestyle"
-                   rel="noopener noreferrer"
-                   target="_blank">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
-                <a aria-label="LinkedIn"
-                   href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
-                   rel="noopener noreferrer"
-                   target="_blank">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                </a>
+            <div class="footer-social" id="followSocial" hidden>
+                <button aria-label="Close Follow Us" class="follow-close" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a aria-label="Instagram"
+                       href="https://www.instagram.com/raave.life?stkn=MXFna2lyZGt5aW9jdA=="
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a aria-label="Facebook"
+                       href="https://www.facebook.com/profile.php?id=61585353377336"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a aria-label="YouTube"
+                       href="https://www.youtube.com/@CustomizeYourLifestyle"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a aria-label="LinkedIn"
+                       href="https://www.linkedin.com/company/linkedin.com-company-wanexa-studio/"
+                       rel="noopener noreferrer"
+                       target="_blank">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                </div>
             </div>
-        </div>
-        <!-- =================================================
+            <!-- =================================================
      FOOTER BOTTOM
     ================================================== -->
-        <div class="footer-bottom">
-            <!-- <p>© International English</p>
+            <div class="footer-bottom">
+                <!-- <p>© International English</p>
             <p>© 2026 Raave Life. All Rights Reserved.</p> -->
-            <p>
-                <i class="fa-solid fa-globe"></i>
-                International (English)
-            </p>
-            <p>© 2026 Raave Life. All Rights Reserved.</p>
-            <div>
-                <a href="home.html#footer">Sitemap</a>
-                <a href="home.html#footer">Legal &amp; Privacy</a>
-                <a href="home.html#footer">Cookies</a>
+                <p>
+                    <i class="fa-solid fa-globe"></i>
+                    International (English)
+                </p>
+                <p>© 2026 Raave Life. All Rights Reserved.</p>
+                <div>
+                    <a href="home.html#footer">Sitemap</a>
+                    <a href="home.html#footer">Legal &amp; Privacy</a>
+                    <a href="home.html#footer">Cookies</a>
+                </div>
             </div>
-        </div>
-        <!-- Developer Credit -->
-        <div class="developer-credit">
-            <span>Designed &amp; Developed by</span>
-            <a class="developer-name"
-               href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
-               rel="noopener noreferrer"
-               target="_blank">Md. Tajuddin</a>
-        </div>
-    </footer>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/raave-final-fixes.js" defer></script>
+            <!-- Developer Credit -->
+            <div class="developer-credit">
+                <span>Designed &amp; Developed by</span>
+                <a class="developer-name"
+                   href="https://www.linkedin.com/in/md-tajuddin-08134022b/?isSelfProfile=true"
+                   rel="noopener noreferrer"
+                   target="_blank">Md. Tajuddin</a>
+            </div>
+        </footer>
+        <script src="assets/js/main.js"></script>
+        <script src="assets/js/raave-final-fixes.js" defer></script>
         <script>
             /* Menu: close overlay when a menu link is clicked */
             (function () {
@@ -2135,6 +2414,74 @@
                 try { sessionStorage.setItem("raaveMenuFrom", window.location.href); sessionStorage.setItem("raaveMenuDepth", "0"); } catch (err) {}
             }, true);
         </script>
-    </body>
+        <script>
+            /* HERO: navbar er uchchota mepe chobi navbar er nichey shuru hoy */
+            (function () {
+                function setHead() {
+                    var h = document.querySelector(".raave-header");
+                    if (h && h.offsetHeight) document.documentElement.style.setProperty("--rv-head", h.offsetHeight + "px");
+                }
+                document.addEventListener("DOMContentLoaded", setHead);
+                window.addEventListener("load", setHead);
+                window.addEventListener("resize", setHead);
+            })();
+            /* HERO TAB: click korle oi tab sonali (active) hoy */
+            (function () {
+                var tabs = document.querySelectorAll(".ag-tab");
+                tabs.forEach(function (tab) {
+                    tab.addEventListener("click", function () {
+                        tabs.forEach(function (x) { x.classList.toggle("is-active", x === tab); });
+                    });
+                });
+            })();
+        </script>
+        <script>
+            /* VIDEO SECTION: onno page er video er moto
+               - screen e ashle muted play, loop; screen theke gele thame
+               - Pause / Play button + Sound on / off button */
+            (function () {
+                document.querySelectorAll(".pf-video").forEach(function (box) {
+                    var v = box.querySelector("video");
+                    var pauseBtn = box.querySelector(".pf-pause");
+                    var soundBtn = box.querySelector(".pf-sound");
+                    var userPaused = false;
+                    v.src = box.getAttribute("data-src");
+                    v.muted = true;
 
+                    function setPauseIcon() {
+                        var paused = v.paused;
+                        pauseBtn.querySelector("i").className = paused ? "fa-solid fa-play" : "fa-solid fa-pause";
+                        pauseBtn.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+                    }
+                    function setSoundIcon() {
+                        soundBtn.querySelector("i").className = v.muted ? "fa-solid fa-volume-xmark" : "fa-solid fa-volume-high";
+                        soundBtn.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
+                    }
+                    function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+                    v.addEventListener("loadeddata", function () { box.classList.add("is-ready"); });
+                    v.addEventListener("playing", function () { box.classList.add("is-clear"); setPauseIcon(); });
+                    v.addEventListener("pause", setPauseIcon);
+
+                    pauseBtn.addEventListener("click", function () {
+                        if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+                    });
+                    soundBtn.addEventListener("click", function () {
+                        v.muted = !v.muted;
+                        setSoundIcon();
+                        if (!v.muted && v.paused) { userPaused = false; play(); }
+                    });
+
+                    if ("IntersectionObserver" in window) {
+                        new IntersectionObserver(function (entries) {
+                            entries.forEach(function (en) {
+                                if (en.isIntersecting) { if (!userPaused) play(); }
+                                else if (!v.paused) { v.pause(); }
+                            });
+                        }, { threshold: 0.25 }).observe(box);
+                    } else { play(); }
+                });
+            })();
+        </script>
+    </body>
 </html>
