@@ -2483,5 +2483,18 @@
                 });
             })();
         </script>
+        <script>
+            /* HERO TAB: "SOMEONE SPECIAL" e click korle someone_special.html page e jabe (page bodlanor animation shoho)
+               - shuru te kono tab er niche underline thakbe na, click korlei oi tab sonali + underline hobe (3 ta tab e eki) */
+            (function () {
+                document.querySelectorAll(".ag-tab").forEach(function (x) { x.classList.remove("is-active"); });
+                document.querySelectorAll(".ag-tab").forEach(function (tab) {
+                    if (tab.textContent.trim().toLowerCase() !== "someone special") return;
+                    tab.addEventListener("click", function () {
+                        if (window.mbxGo) { window.mbxGo("someone_special.html", "fwd", null); } else { window.location.href = "someone_special.html"; }
+                    });
+                });
+            })();
+        </script>
     </body>
 </html>
