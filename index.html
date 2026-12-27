@@ -932,6 +932,37 @@
                 }
             }
         </style>
+        <!-- ===== NAVBAR LOGO thik (raave_navbar_logo.png) =====
+             - Notun logo te charpashe faka nei, tai age er 200px boro chobi + overflow hidden e
+               "RAAVE" lekha kete jacchilo
+             - Ekhon pura logo (chinho + RAAVE lekha) navbar er bhetore, majhkhane, kichu kate na -->
+        <style>
+            html body .raave-header .main-logo {
+                width: auto !important;
+                height: 110px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                overflow: visible !important;
+                padding: 12px 0 !important;
+            }
+            html body .raave-header .main-logo .main-logo-img {
+                width: auto !important;
+                height: 100% !important;
+                max-width: 220px !important;
+                max-height: 86px !important;
+                object-fit: contain !important;
+                object-position: center !important;
+            }
+            @media (max-width: 992px) {
+                html body .raave-header .main-logo { height: 92px !important; padding: 10px 0 !important; }
+                html body .raave-header .main-logo .main-logo-img { max-height: 72px !important; max-width: 180px !important; }
+            }
+            @media (max-width: 700px) {
+                html body .raave-header .main-logo { height: 80px !important; padding: 10px 0 !important; }
+                html body .raave-header .main-logo .main-logo-img { max-height: 60px !important; max-width: 140px !important; }
+            }
+        </style>
     </head>
     <body class="bg-[#080808] text-white">
         <header class="raave-header">
@@ -956,7 +987,8 @@
         ============================================== -->
                 <!-- <a aria-label="RAAVE Home" class="main-logo" href="home.html"> -->
                 <a aria-label="RAAVE Home" class="main-logo" href="">
-                    <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" />
+                    <!-- <img alt="RAAVE" class="main-logo-img" src="assets/images/logo1.png" /> -->
+                    <img alt="RAAVE" class="main-logo-img" src="assets/images/raave_navbar_logo.png" />
                 </a>
                 <!-- RIGHT SIDE -->
                 <div class="header-right">
