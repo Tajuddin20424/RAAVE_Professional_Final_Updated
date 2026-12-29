@@ -2496,5 +2496,16 @@
                 });
             })();
         </script>
+        <script>
+            /* HERO TAB: "MOMENT OF CELEBRATE" e click korle moment_of_celebrate.html page e jabe (Someone Special er moto, page bodlanor animation shoho) */
+            (function () {
+                document.querySelectorAll(".ag-tab").forEach(function (tab) {
+                    if (tab.textContent.trim().toLowerCase() !== "moment of celebrate") return;
+                    tab.addEventListener("click", function () {
+                        if (window.mbxGo) { window.mbxGo("moment_of_celebrate.html", "fwd", null); } else { window.location.href = "moment_of_celebrate.html"; }
+                    });
+                });
+            })();
+        </script>
     </body>
 </html>
