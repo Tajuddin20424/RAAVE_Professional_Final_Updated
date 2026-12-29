@@ -1039,6 +1039,38 @@
                 window.addEventListener("resize", setHead);
             })();
         </script>
+        <!-- ===== SOB CHOBI te click korle moment_of_celebrate1.html page e jabe (page bodlanor animation shoho)
+             - 4 ta card er chobi: oi page er oi part e jabe (ETERNEL / AUREL / SOIREE / ALLURE)
+             - upore + niche'r boro chobi: page er shurute jabe (button gulo age er motoi kaj kore) -->
+        <style>
+            .mc-card-img,
+            .mc-card h3,
+            .mc-banner { cursor: pointer; }
+        </style>
+        <script>
+            (function () {
+                var page = "moment_of_celebrate1.html";
+                function go(url) {
+                    if (window.mbxGo) { window.mbxGo(url, "fwd", null); } else { window.location.href = url; }
+                }
+                /* 4 ta card: chobi ba nam e click */
+                var parts = ["#eternel", "#aurel", "#soiree", "#allure"];
+                document.querySelectorAll(".mc-card").forEach(function (card, i) {
+                    var url = page + (parts[i] || "");
+                    var img = card.querySelector(".mc-card-img");
+                    var title = card.querySelector("h3");
+                    if (img) img.addEventListener("click", function () { go(url); });
+                    if (title) title.addEventListener("click", function () { go(url); });
+                });
+                /* upore (Art Of Confection) + niche (Considered In Every Detail) er boro chobi */
+                document.querySelectorAll(".mc-banner").forEach(function (banner) {
+                    banner.addEventListener("click", function (e) {
+                        if (e.target.closest && e.target.closest(".mc-btn")) return;
+                        go(page);
+                    });
+                });
+            })();
+        </script>
     </body>
 
 </html>
